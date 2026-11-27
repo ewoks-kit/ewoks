@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `ewoks draw` CLI command to generate a SVG representation of a workflow (requires Python 3.10 and `pip install ewoks[draw]`)
+
 ### Fixed
 
 - `load_graph`: `help(load_graph)` shows its docstring.

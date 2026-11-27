@@ -132,6 +132,19 @@ ewoks lint
     :prog: ewoks
     :path: lint
 
-    **Checks if a workflow is conform to the Ewoks specification**.
+    Checks if a workflow is conform to the Ewoks specification.
 
     Validation errors will be printed in the console if any.
+
+ewoks draw
+----------
+
+.. argparse::
+    :module: ewoks.__main__
+    :func: create_argument_parser
+    :prog: ewoks
+    :path: draw
+
+    Generates a SVG representation of a :term:`workflow`
+
+    Requires Python 3.10 or newer and the ``draw`` extra: ``pip install ewoks[draw]``.
