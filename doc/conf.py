@@ -34,7 +34,7 @@ extensions = [
     "sphinx_tabs.tabs",
 ]
 templates_path = ["_templates"]
-exclude_patterns = ["build", "**.ipynb_checkpoints"]
+exclude_patterns = ["build", "_snippets", "**.ipynb_checkpoints"]
 
 always_document_param_types = True
 

@@ -34,20 +34,9 @@ In ``demo.json``, the environment is in the ``requirements`` field of the ``grap
 .. literalinclude:: ../_snippets/requirements.json
     :language: json
 
-* ``bootstrap`` contains the versions of :term:`ewoks` and of the engine that saved the
-  :term:`workflow`: ``ewokscore`` for a ``.json`` or ``.yaml`` file and ``ewoksorange`` for an
-  ``.ows`` file.
-* ``python`` is the python interpreter: its version, implementation, compiler and build.
-* ``system`` is the operating system and the hardware: its name, release, version, machine
-  and processor.
-* ``distributions`` lists the installed python packages. Any :term:`package manager` can
-  recreate the environment from this list.
-* ``manager`` is the :term:`package manager` that generated the requirements. Its ``files``
-  are what the package manager needs to recreate the environment exactly. pip-venv and
-  conda store what the environment reports (``pip freeze``, ``conda env export``). uv,
-  poetry and pixi store the project files of the environment, for example a
-  ``pyproject.toml`` and a lock file, and store nothing when there are none. Without
-  ``files``, the ``distributions`` list describes the environment.
+Its fields are
+
+.. include:: ../_snippets/requirements_fields.rst
 
 Use ``ewoks convert --exclude-requirements`` to store nothing.
 
