@@ -1,0 +1,48 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {
+    "id": "saved",
+    "schema_version": "1.1"
+  },
+  "nodes": [
+    {
+      "task_type": "class",
+      "task_identifier": "ewokscore.tests.examples.tasks.sumtask.SumTask",
+      "default_inputs": [
+        {
+          "name": "a",
+          "value": 1
+        },
+        {
+          "name": "b",
+          "value": 2
+        }
+      ],
+      "id": "sum1"
+    },
+    {
+      "task_type": "class",
+      "task_identifier": "ewokscore.tests.examples.tasks.sumtask.SumTask",
+      "default_inputs": [
+        {
+          "name": "b",
+          "value": 3
+        }
+      ],
+      "id": "sum2"
+    }
+  ],
+  "links": [
+    {
+      "data_mapping": [
+        {
+          "source_output": "result",
+          "target_input": "a"
+        }
+      ],
+      "source": "sum1",
+      "target": "sum2"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+name: Save workflows
+
+# Run by hand for a new workflow schema version. Save a workflow with the requirements
+# of each package manager and upload the files for
+# src/ewoks/tests/requirements/saved_workflows as the "saved-workflows" artifact. See
+# https://ewokscore.readthedocs.io/en/stable/howtoguides/change_schema.html
+on:
+  workflow_dispatch:
+    inputs:
+      ewoks-version:
+        description: "ewoks version on PyPI"
+        required: true
+      ewokscore-version:
+        description: "ewokscore version on PyPI"
+        required: true
+      ewoksorange-version:
+        description: "ewoksorange version on PyPI"
+        required: true
+
+jobs:
+  build:
+    uses: ewoks-kit/.github/.github/workflows/python-build.yml@main
+
+  save:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package-manager: [pip-venv, uv, poetry, conda, pixi]
+    env:
+      MANAGER: ${{ matrix.package-manager }}
+      REQUIREMENTS: >-
+        ["ewoks==${{ inputs.ewoks-version }}",
+        "ewokscore==${{ inputs.ewokscore-version }}",
+        "ewoksorange==${{ inputs.ewoksorange-version }}",
+        "pyqt5"]
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      # Install the ewoks wheel: it creates the environment with "ewoks install"
+      - uses: ewoks-kit/.github/.github/actions/setup-python-package@main
+        with:
+          python-version: "3.12"
+
+      - uses: ewoks-kit/.github/.github/actions/setup-package-managers@main
+        with:
+          package-managers: ${{ matrix.package-manager }}
+
+      - name: Install Qt runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1
+
+      # Install a workflow without nodes that requires the distributions to save
+      # with. They come from PyPI: the saved requirements must not contain local paths.
+      - name: Create environment
+        run: |
+          set -e
+          python -m ewoks install --yes --package-manager-name "$MANAGER" \
+            --env-root "$RUNNER_TEMP" --env-name saved --python-version 3.12 \
+            "{\"graph\": {\"id\": \"saved\", \"requirements\": $REQUIREMENTS}, \"nodes\": [], \"links\": []}"
+          python -c "import sys; from ewokscore.requirements.environment import Environment; print('PYTHON=' + str(Environment.from_location(sys.argv[1]).python))" \
+            "$RUNNER_TEMP/saved" >> "$GITHUB_ENV"
+
+      # The ewoks of the environment saves the workflows
+      - name: Save workflows
+        run: |
+          "$PYTHON" -m ewoks.tests.requirements.saved_workflows \
+            --package-manager-name "$MANAGER" --output-dir "$RUNNER_TEMP/out"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: saved-workflows-${{ matrix.package-manager }}
+          path: ${{ runner.temp }}/out/
+
+  merge:
+    needs: save
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/upload-artifact/merge@v7
+        with:
+          name: saved-workflows
+          pattern: saved-workflows-*
+          delete-merged: true
