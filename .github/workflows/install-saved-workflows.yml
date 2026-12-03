@@ -1,0 +1,26 @@
+name: Install saved workflows
+
+# Each week, install each workflow in src/ewoks/tests/requirements/saved_workflows in a
+# new environment with "ewoks install" and with the bootstrap scripts. It fails when
+# a saved workflow of an older schema version can no longer be installed.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ewoks-kit/.github/.github/workflows/python-build.yml@main
+
+  install:
+    needs: build
+    uses: ewoks-kit/.github/.github/workflows/python-tests.yml@main
+    with:
+      os: ${{ matrix.os }}
+      python-version: "3.12"
+      pytest-args: -v -ra -m install_saved_workflows
+      package-managers: "uv poetry pixi conda"
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
