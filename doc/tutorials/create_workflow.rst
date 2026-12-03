@@ -19,9 +19,9 @@ These :term:`tasks <Task>` are part of the ``ewoksxrpd`` package.
 
 .. note::
 
-   The `Ewoks Task Catalog <https://ewoks.esrf.fr/en/latest/tasks/index.html>`_ lists :term:`Ewoks` :term:`tasks <Task>` provided by Python packages published on `PyPI <https://pypi.org/>`_.
+   The `Ewoks Task Catalog <https://catalog.ewoks.esrf.fr>`_ lists :term:`Ewoks` :term:`tasks <Task>` provided by Python packages published on `PyPI <https://pypi.org/>`_.
 
-   The :term:`tasks <Task>` used in this tutorial are described on the `SAXS/WAXS page <https://ewoks.esrf.fr/en/latest/tasks/saxs_waxs.html>`_ of the catalog.
+   The :term:`tasks <Task>` used in this tutorial are described on the `SAXS/WAXS page <https://catalog.ewoks.esrf.fr/en/latest/tasks/saxs_waxs.html>`_ of the catalog.
 
 
 Requirements
@@ -70,9 +70,9 @@ The Python ``dict`` contain three fields:
 
 The first field ``id`` is mandatory: it serves as a unique identifier of the node in the :term:`workflow`. It will be used to define :term:`links` later.
 
-The second field ``task_identifier`` defines which :term:`task <Task>` is used when this :term:`node <Nodes>` is executed. The identifier can be found in the `Task catalog <https://ewoks.esrf.fr/en/latest/tasks/saxs_waxs.html>`_.
+The second field ``task_identifier`` defines which :term:`task <Task>` is used when this :term:`node <Nodes>` is executed. The identifier can be found in the `Task catalog <https://catalog.ewoks.esrf.fr/en/latest/tasks/saxs_waxs.html>`_.
 
-The third field ``task_type`` defines the type of the :term:`task <Task>` defined by the ``task_identifier``. Almost all :term:`tasks <Task>` found in the `Task catalog <https://ewoks.esrf.fr/en/latest/tasks/index.html>`_ are ``class`` :term:`task <Task>` types.
+The third field ``task_type`` defines the type of the :term:`task <Task>` defined by the ``task_identifier``. Almost all :term:`tasks <Task>` found in the `Task catalog <https://catalog.ewoks.esrf.fr>`_ are ``class`` :term:`task <Task>` types.
 
 ----
 
