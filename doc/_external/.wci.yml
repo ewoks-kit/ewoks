@@ -17,8 +17,8 @@ language: Python
 
 documentation:
   general: https://ewoks.esrf.fr/
-  installation: https://ewoks.esrf.fr/en/latest/getting_started.html#quick-start
-  tutorial: https://ewoks.esrf.fr/en/latest/tutorials.html
+  installation: https://ewoks.readthedocs.io/en/latest/tutorials/install.html
+  tutorial: https://ewoks.readthedocs.io/en/latest/tutorials.html
 
 execution_environment:
   interfaces:
