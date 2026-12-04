@@ -1,0 +1,26 @@
+directed: true
+graph:
+  id: saved
+  schema_version: '1.1'
+links:
+- data_mapping:
+  - source_output: result
+    target_input: a
+  source: sum1
+  target: sum2
+multigraph: false
+nodes:
+- default_inputs:
+  - name: a
+    value: 1
+  - name: b
+    value: 2
+  id: sum1
+  task_identifier: ewokscore.tests.examples.tasks.sumtask.SumTask
+  task_type: class
+- default_inputs:
+  - name: b
+    value: 3
+  id: sum2
+  task_identifier: ewokscore.tests.examples.tasks.sumtask.SumTask
+  task_type: class
