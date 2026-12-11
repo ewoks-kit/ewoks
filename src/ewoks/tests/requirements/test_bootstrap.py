@@ -196,6 +196,23 @@ def test_installed_manager_with_spaces(
     assert shlex.split(manager_command) == [str(uv)]
 
 
+def test_native_dirs(
+    script, workflow, bootstrap_dir, bootstrap_python, failing_install
+):
+    """With `--native-dirs` the bootstrap environment is where the package manager
+    creates environments, which is the current directory for pip-venv, and
+    `ewoks install` gets the flag."""
+    arguments = [str(workflow), *_pip_venv_arguments(), "--native-dirs"]
+
+    result = _run(
+        script, [*arguments, *failing_install], None, cwd=bootstrap_dir / "pip-venv"
+    )
+
+    command = _printed_command(result)
+    assert str(bootstrap_python) in command
+    assert "--native-dirs" in command
+
+
 @pytest.mark.parametrize("after_workflow", [False, True])
 def test_help(script, workflow, bootstrap_dir, bootstrap_python, after_workflow):
     """The help after the workflow is the help of `ewoks install`."""
@@ -280,6 +297,36 @@ def test_argument_error(script, workflow, bootstrap_dir, arguments, error):
 
     assert result.returncode != 0
     assert error in _error_text(result.stderr)
+
+
+@pytest.mark.parametrize("manager", _INSTALLABLE_MANAGERS)
+def test_native_bootstrap_environment(
+    script, workflow, failing_install, manager, tmp_path
+):
+    """With `--native-dirs` the package manager decides where the bootstrap
+    environment is, like for `ewoks install --native-dirs`. The isolated home
+    directory of the tests configures conda and poetry."""
+    if not shutil.which(manager):
+        pytest.skip(f"{manager} is not installed")
+    root = {
+        "conda": Path(os.environ["CONDA_ENVS_DIRS"]),
+        "poetry": Path(os.environ["POETRY_VIRTUALENVS_PATH"]),
+    }.get(manager, tmp_path)
+    arguments = [
+        "--native-dirs",
+        "--bootstrap-requirement",
+        "pip",
+        str(workflow),
+        "--package-manager-name",
+        manager,
+        *failing_install,
+    ]
+
+    result = _run(script, arguments, None, timeout=1800, cwd=tmp_path)
+
+    command = _printed_command(result)
+    assert str(root) in command.split(" -m ewoks install ")[0]
+    assert "--native-dirs" in command
 
 
 def test_manager_not_installed(script, workflow, no_managers_env, bootstrap_dir):
@@ -551,13 +598,15 @@ def _printed_command(result: "subprocess.CompletedProcess[str]") -> str:
 def _run(
     script: List[str],
     arguments: List[str],
-    bootstrap_dir: Path,
+    bootstrap_dir: Optional[Path],
     env: Optional[Dict[str, str]] = None,
     timeout: float = 300,
     cwd: Optional[Path] = None,
 ) -> "subprocess.CompletedProcess[str]":
+    if bootstrap_dir is not None:
+        arguments = ["--bootstrap-dir", str(bootstrap_dir), *arguments]
     return subprocess.run(  # noqa: S603 - Script under test
-        [*script, "--bootstrap-dir", str(bootstrap_dir), *arguments],
+        [*script, *arguments],
         capture_output=True,
         text=True,
         env=env,
