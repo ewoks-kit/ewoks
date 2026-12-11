@@ -24,32 +24,12 @@ from ewokscore.tests.requirements.utils import PYTHON_MINOR_VERSION
 
 from ...bindings import convert_graph
 from ...bindings import load_graph
+from .saved_workflows import bootstrap_distributions
+from .saved_workflows import saved_workflows
 
 _SCRIPTS = Path(__file__).parents[2] / "_bootstrap"
 _INSTALLABLE_MANAGERS = ["uv", "pixi", "poetry", "conda"]
 _GRAPH_ID = "bootstrap"
-
-
-@pytest.fixture(params=["sh", "pwsh", "powershell"])
-def script(request) -> List[str]:
-    """Command that runs a bootstrap script. `powershell` is Windows PowerShell 5.1."""
-    if request.param == "sh":
-        if sys.platform == "win32":
-            pytest.skip("sh is not available on Windows")
-        return ["sh", str(_SCRIPTS / "ewoks-install.sh")]
-    if request.param == "powershell" and sys.platform != "win32":
-        pytest.skip("Windows PowerShell is only available on Windows")
-    powershell = shutil.which(request.param)
-    if powershell is None:
-        pytest.skip(f"{request.param} is not installed")
-    return [
-        powershell,
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        str(_SCRIPTS / "ewoks-install.ps1"),
-    ]
 
 
 @pytest.fixture
@@ -474,6 +454,65 @@ def test_uv_prerelease(
     )
 
     assert ("--prerelease=allow" in arguments_file.read_text()) == prerelease
+
+
+@pytest.mark.parametrize(
+    "saved_workflow", saved_workflows(), ids=lambda path: path.name
+)
+def test_saved_workflow(
+    script: List[str], saved_workflow: Path, bootstrap_dir: Path, tmp_path: Path
+) -> None:
+    """The bootstrap environment gets the bootstrap distributions of saved workflows of
+    each schema version."""
+    if sys.platform == "win32":
+        pytest.skip("the fake python is a POSIX shell script")
+    if saved_workflow.suffix == ".ows":
+        pytest.importorskip("ewoksorange")
+    installed = tmp_path / "installed"
+    # Python of the bootstrap environment: records the arguments of `-m pip install`
+    # and fails anything else
+    bootstrap_python = tmp_path / "bootstrap_python"
+    bootstrap_python.write_text(
+        "#!/bin/sh\n"
+        'case "$*" in *"-m pip install"*)\n'
+        f'    printf "%s\\n" "$@" >"{installed}"\n'
+        "    exit 0 ;;\n"
+        "esac\n"
+        "exit 1\n"
+    )
+    bootstrap_python.chmod(0o755)
+    # Python that creates the bootstrap environment with `-m venv LOCATION`
+    python = tmp_path / "python"
+    python.write_text(
+        "#!/bin/sh\n"
+        'if [ "$1" = -m ] && [ "$2" = venv ]; then\n'
+        '    mkdir -p "$3/bin"\n'
+        f'    exec cp "{bootstrap_python}" "$3/bin/python"\n'
+        "fi\n"
+        f'exec "{sys.executable}" "$@"\n'
+    )
+    python.chmod(0o755)
+    pinned = bootstrap_distributions(saved_workflow)
+    expected = {f"{name}=={version}" for name, version in pinned.items()}
+    if "ewoks" not in pinned:
+        expected.add("ewoks>=7")
+    if saved_workflow.suffix == ".ows" and "ewoksorange" not in pinned:
+        expected.add("ewoksorange")
+
+    result = _run(
+        script,
+        [
+            str(saved_workflow),
+            "--package-manager-name",
+            "pip-venv",
+            "--package-manager-command",
+            str(python),
+        ],
+        bootstrap_dir,
+    )
+
+    assert installed.exists(), result.stderr
+    assert expected <= set(installed.read_text().splitlines())
 
 
 def _skip_if_installed(manager: str, env: Dict[str, str]) -> None:

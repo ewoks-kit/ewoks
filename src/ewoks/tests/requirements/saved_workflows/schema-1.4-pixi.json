@@ -1,0 +1,761 @@
+{
+  "graph": {
+    "id": "saved",
+    "schema_version": "1.4",
+    "requirements": {
+      "bootstrap": {
+        "distributions": {
+          "ewoks": "7.0.0rc2",
+          "ewokscore": "5.1.0rc9"
+        }
+      },
+      "system": {
+        "system": "Linux",
+        "release": "7.0.0-1020-azure",
+        "version": "#21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026",
+        "machine": "x86_64",
+        "processor": ""
+      },
+      "python": {
+        "version": "3.12.16",
+        "implementation": "CPython",
+        "compiler": "GCC 15.3.0",
+        "build": "main, Oct 26 2026 11:37:43"
+      },
+      "distributions": [
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "matplotlib",
+          "version": "3.11.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "networkx",
+          "version": "3.7",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "wcwidth",
+          "version": "0.9.6",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "siphash24",
+          "version": "1.9",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "executing",
+          "version": "2.3.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "MarkupSafe",
+          "version": "3.0.4",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "lxml",
+          "version": "6.2.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "tornado",
+          "version": "6.6.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "ewokscore",
+          "version": "5.1.0rc9",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "requests-cache",
+          "version": "1.3.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "fonttools",
+          "version": "4.69.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pyzmq",
+          "version": "27.3.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "jedi",
+          "version": "0.20.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "jsonschema-specifications",
+          "version": "2025.9.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "ipython",
+          "version": "9.19.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.5.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "traitlets",
+          "version": "5.16.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "qasync",
+          "version": "0.28.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "silx",
+          "version": "3.1.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "PyQt5-Qt5",
+          "version": "5.15.19",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pytools",
+          "version": "2026.1.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "attrs",
+          "version": "26.1.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "commonmark",
+          "version": "0.9.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "colorama",
+          "version": "0.4.6",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "urllib3",
+          "version": "2.8.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "fabio",
+          "version": "2026.6.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "comm",
+          "version": "0.2.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "psutil",
+          "version": "7.2.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "typing_extensions",
+          "version": "4.16.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "hdf5plugin",
+          "version": "7.1.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "flexcache",
+          "version": "0.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "ewoksorange",
+          "version": "6.0.0rc9",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "ptyprocess",
+          "version": "0.7.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "matplotlib-inline",
+          "version": "0.2.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "QtPy",
+          "version": "2.4.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "filelock",
+          "version": "4.3.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.50.5",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "referencing",
+          "version": "0.37.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "Mako",
+          "version": "1.4.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "flexparser",
+          "version": "0.4",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pydantic",
+          "version": "2.14.4",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.5",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "orange-widget-base",
+          "version": "4.29.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pexpect",
+          "version": "4.9.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "debugpy",
+          "version": "1.8.22",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "stack-data",
+          "version": "0.6.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "docutils",
+          "version": "0.23.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "ewoksutils",
+          "version": "2.0.0rc2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pooch",
+          "version": "1.9.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "truststore",
+          "version": "0.10.5",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "asttokens",
+          "version": "3.0.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "PyQt5",
+          "version": "5.15.11",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "tabulate",
+          "version": "0.10.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "cycler",
+          "version": "0.12.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "jsonschema",
+          "version": "4.26.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "Pygments",
+          "version": "2.21.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "kiwisolver",
+          "version": "1.5.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "h5py",
+          "version": "3.16.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "dictdiffer",
+          "version": "0.10.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "jupyter_core",
+          "version": "5.9.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "PyYAML",
+          "version": "6.0.4",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pyqtgraph",
+          "version": "0.14.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "prompt_toolkit",
+          "version": "3.0.53",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "contourpy",
+          "version": "1.4.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "PyQt5_sip",
+          "version": "12.20.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "nest-asyncio2",
+          "version": "1.7.4",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "jupyter_client",
+          "version": "8.10.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "Pebble",
+          "version": "5.2.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "cattrs",
+          "version": "26.2.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "AnyQt",
+          "version": "0.2.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pure_eval",
+          "version": "0.2.4",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "ewoks",
+          "version": "7.0.0rc2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pip",
+          "version": "26.3",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "qtconsole",
+          "version": "5.7.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "ipython_pygments_lexers",
+          "version": "1.2.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "orange-canvas-core",
+          "version": "0.2.10",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "idna",
+          "version": "3.21",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "ipykernel",
+          "version": "7.4.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "QtAwesome",
+          "version": "1.4.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "Pint",
+          "version": "0.26.2",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "url-normalize",
+          "version": "4.0.0",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "rpds-py",
+          "version": "2026.9.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "platformdirs",
+          "version": "4.14.9",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "defusedxml",
+          "version": "0.7.1",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "pyopencl",
+          "version": "2026.1.5",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "parso",
+          "version": "0.8.7",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        },
+        {
+          "name": "PyOpenGL",
+          "version": "3.1.10",
+          "git": null,
+          "archive": null,
+          "installer": "uv-pixi"
+        }
+      ],
+      "manager": {
+        "name": "pixi",
+        "version": "0.86.0",
+        "pixi_environment_name": "default",
+        "files": {
+          "pixi.toml": "[workspace]\nname = \"ewoks-workflow-requirements\"\nchannels = [\"conda-forge\"]\nplatforms = [\"linux-64\"]\n\n[dependencies]\npython = \"3.12.*\"\n\n[pypi-dependencies]\n\"ewoks\" = \"==7.0.0rc2\"\n\"ewokscore\" = \"==5.1.0rc9\"\n\"ewoksorange\" = \"==6.0.0rc9\"\n\"pyqt5\" = \"*\"\n",
+          "pixi.lock": "version: 7\nplatforms:\n- name: linux-64\n  virtual-packages:\n  - __unix=0\n  - __linux=4.18\n  - __glibc=2.28\n  - __archspec=0=x86_64\nenvironments:\n  default:\n    channels:\n    - url: https://conda.anaconda.org/conda-forge/\n    indexes:\n    - https://pypi.org/simple\n    packages:\n      linux-64:\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-default_hbd61a6d_103.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/libexpat-2.11.0-hd2095e1_0.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/libffi-3.7.0-h81df57d_1.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/liblzma-5.8.3-hb03c661_1.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/libnsl-2.0.1-hb9d3cd8_1.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/libpython-3.12.16-ha57cdbe_0_cpython.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.54.1-h0737f62_101.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/libuuid-2.42.4-hcfc3c73_1.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/libxcrypt-4.4.38-h280c20c_0.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-hc0fcb76_4.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.12.16-h5f976f7_0_cpython.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda\n      - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_7.conda\n      - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda\n      - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda\n      - pypi: https://files.pythonhosted.org/packages/00/57/1e3d1c73662fb67ac50c02aa42d27600ce9adcd13a036e4283a705db8f6d/pyqt5_sip-12.20.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/00/f7/56cce53254dccb13fc15f3ba3f5f122165e7fd8238153c9d2a676c83f516/fabio-2026.6.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/06/1f/e56e6060d8607af0ef806d026914dd8e9ba77c8abd633eef94ce6d9eb529/ipython-9.19.1-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/09/ed/559d2915dce85794bc0c36064043da170da50cd98746dcbddd85d5932017/nest_asyncio2-1.7.4-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/0f/88/7c548de1f6c2ade7c931a3282da73f9274fa6a1531091be682f89c85efb9/jupyter_client-8.10.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/1d/6d/b26eb1e75395925b3a142ed351cbed2ec8212f5c9d937aee3df32c701baa/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/22/a6/858897256d0deac81a172289110f31629fc4cee19b6f01283303e18c8db3/ptyprocess-0.7.0-py2.py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/25/b1/da1d826ccc9258674b26dd0abcbbb1c55cab06e7fbf2697518b67edc79fc/qtawesome-1.4.2-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/26/56/3f788afb8d7fc451d20a66a64ea58bbe189f6f11780b28ba09148974fb33/hdf5plugin-7.1.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/27/cd/c883e1a7c447479d6e13985565080e3fea88ab5a107c21684c813dba1875/flexcache-0.3-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/2a/2d/d4bf65e47cea8ff2c794a600c4fd1273a7902f268757c531e0ee9f18aa58/pooch-1.9.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/2c/62/e4721d8b8b9de685323717489a408521067a786cabc2b73ccd91aa9b9077/pyzmq-27.3.0-cp312-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/32/36/4c242f81fdcbfa4fb62a5645f6af79191f4097a0577bd5460c24f19cc4ef/pyqtgraph-0.14.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/34/63/2a5d801dd93a07a04e68fa90dd6ea666c4137607600bc2f4cd341f6be1d0/lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/3d/90/aef29aaef66c319605c74206d009e13e04339e54397a119de9c02faf66ca/anyqt-0.2.2-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/41/09/5b161152e2d90f7b87f781c2e1267494aef9c32498df793f73ad0a0a494a/matplotlib_inline-0.2.2-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/4c/a2/ab7713b3b90f240500259fd2b90a284259ed332a03de4813cb5e1efe1758/pebble-5.2.3-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/4d/dd/8bc67e7d5ffc1d88aa5af511189dfb76dc4e1e5b808fab186146ef2663e5/executing-2.3.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/54/6f/84908cad2d6aa5144abcf7b42709fe4fdb459bc640ec7ac5786e7693dabc/prompt_toolkit-3.0.53-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/56/3d/c7dc9f35bc9e22cdb53679f844bee40fd5cff871862f60595869a433400d/debugpy-1.8.22-py2.py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/58/61/b7357f06f1cc45b0505d2fe0d2c227a4a5ee9b48593c8e3f151794fd6b1b/tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/60/97/891a0971e1e4a8c5d2b20bbe0e524dc04548d2307fee33cdeba148fd4fc7/comm-0.2.3-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/69/76/37c0ccd5ab968a6a438f9c623aeecc84c202ab2fabc6a8fd927580c15b5a/QtPy-2.4.3-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/69/90/f63fb5873511e014207a475e2bb4e8b2e570d655b00ac19a9a0ca0a385ee/jsonschema-4.26.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/6d/18/83376915176eb058cb86470eb7396388a13350b09a8f233a79303bbcbc5b/pure_eval-0.2.4-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/76/12/1517cc8aea92b174aa38230c4bfa92834f09d701f924347244c9f74cdf19/ewokscore-5.1.0rc9-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/78/f9/b6831508960d559581c448532ba4df312217072975486dbf2b24fcc5b76f/contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/7a/60/aba9f3c3f1f48c7fbdf03bed45b576a916cd09c08242939b5294b85e37b4/qtconsole-5.7.2-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/84/7c/48e568640d2391532d837a25cf03517d371ef0af50a7edf24b5830aab3b9/siphash24-1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/89/39/de17a17fb6c0cb17b1287acf211f6bafef90158de6f60fdc7daaf882b5bd/pyopencl-2026.1.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/90/69/b99d4032fd4a2984e7ec0756ef84c031f3cb7b909c2d3b592aa7b0bb7d57/url_normalize-4.0.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/99/55/db07de81b5c630da5cbf5c7df646580ca26dfaefa593667fc6f2fe016d2e/tabulate-0.10.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/99/5d/8268b644392ee874ee82a635cd0df1773de230bde356c38de28e298392cc/parso-0.8.7-py2.py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/9c/2f/7ff60ad2cafd7c970bea75da5f4a9b84b784f7340abcb5fc634d4cf5cd37/dictdiffer-0.10.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/9e/c3/059298687310d527a58bb01f3b1965787ee3b40dce76752eda8b44e9a2c5/pexpect-4.9.0-py2.py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/9e/e9/1a19e42cd43cc1365e127db6aae85e1c671da1d9a5d746f4d34a50edb577/h5py-3.16.0-cp312-cp312-manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/a0/5f/8258106ce24cfcb92134de904905a3118574a8b205c2a135301751797ec3/commonmark-0.9.2-py2.py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/a5/bf/c1775e49b350225bd851576ba75263bc728d8f05c0e31439a45f3429cc7b/requests_cache-1.3.3-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/a5/f8/8b5c10c7f36ab5a3b5c4703669e5b14e44e98782b58e535dd30670e8799a/ipykernel-7.4.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/ad/66/0d785f0bc5e4315a96c989bb476d0fc07ea4f85132550c7b156ca2035d52/traitlets-5.16.1-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/af/01/dcd28874ec2754588980cba7d957322b08e1ce916373353fa9a41433a979/ipython_pygments_lexers-1.2.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/b4/8c/4065950f9d013c4b2e588fe33cf04e564c2322842d84dbcbce5ba1dc28b0/PyQt5-5.15.11-cp38-abi3-manylinux_2_17_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/b7/d5/01ea71591a29e88926582e3ca7ed32f8b933e9ebc99187a7ab100587242d/pint-0.26.2-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/b8/5e/bdc1d849bea14c735c8a9f467c7b807e6618b63a7dba2e90bee43a122492/wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/b8/90/2b3fd67ee273163faeda6d514be70b5596eaa0fd77b60ffc294ad0b34f5f/matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/b8/ca/3c0cac73bd9d75606812cc1a2423828d7a8e2814f548f069443b1e3adba7/ewoksorange-6.0.0rc9-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/ba/5e/f81d7eb69048a5216b28b32f24c85f4ec6d3502cef7e2ebcb968b6a8e1fb/fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/bb/45/32a4b57ff351213094a533067db1846494db9bba5f3348b75223b94f3d22/pytools-2026.1.1-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/be/c7/71eb0d51cdcbb63b857c931aa4e9218b078b5d9f8ecd383b234f28fe7b0f/jedi-0.20.1-py2.py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/c0/32/89b00b99a78026a37daab12ecb9b52853182de7854e325cd2ff80b7a6e66/ewoksutils-2.0.0rc2-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/d4/2b/04b8a15f3a1c77bc79ddf5c73875327f34b4fa75982df2b76e45e402d364/asttokens-3.0.2-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/d6/9e/95db6824c9d51b49a8555fa7f4c023f57219f500a3beac3c11fdff282a4d/ewoks-7.0.0rc2-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/de/a0/dd9889ed9bf100d6d8b9d608b2689dc2a7f871f9489a0c563a8cf78c329f/pyqt5_qt5-5.15.19-py3-none-manylinux2014_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/de/e4/1ba6f44e491c4eece978685230dde56b14d51a0365bc1b774ddaa94d14cd/pyopengl-3.1.10-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/df/64/ff35eb9e54894cf471ff4716abd3c81eb0a0626869217ce3e6ba4ccf17d7/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/e5/84/0ce4cd946f6e958428c87d5accac35df70f81607e45ba4919947d0762d63/qasync-0.28.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/e5/ee/32ea4b9a3265b288cc30170e31c8878090255276751c45f6f0a1d6c76dd3/silx-3.1.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/e7/e7/80988e32bf6f73919a113473a604f5a8f09094de312b9d52b79c2df7612b/jupyter_core-5.9.1-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/e8/cf/22794a399d99480486120e26e879ef008e21f5e85274c2ed591d568bb326/cattrs-26.2.1-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/f1/7b/ce1eafaf1a76852e2ec9b22edecf1daa58175c090266e9f6c64afcd81d91/stack_data-0.6.3-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/f6/9f/058361d04768c7c6f628a61acf34bfbfdc97bb2c9f53571d985024f7f51e/orange_widget_base-4.29.0-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/f8/a1/2457d9ae8c3389ed1170ec780fa5f1fe2351dfc15aa5504b7f4eac16ec5b/orange_canvas_core-0.2.10-py3-none-any.whl\n      - pypi: https://files.pythonhosted.org/packages/fc/f4/dadfec469313c7f428efa7e84b4aba9732f813c13ea7131a24b7b008ef57/kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\n      - pypi: https://files.pythonhosted.org/packages/fe/5e/3be305568fe5f34448807976dc82fc151d76c3e0e03958f34770286278c1/flexparser-0.4-py3-none-any.whl\npackages:\n- conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda\n  build_number: 20\n  sha256: 1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9\n  md5: a9f577daf3de00bca7c3c76c0ecbd1de\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgomp >=7.5.0\n  constrains:\n  - openmp_impl <0.0a0\n  license: BSD-3-Clause\n  license_family: BSD\n  purls: []\n  run_exports:\n    strong:\n    - _openmp_mutex >=4.5\n  size: 28948\n  timestamp: 1770939786096\n- conda: https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda\n  sha256: 1a0d382c515ebf55f8ee1f38c8b81bc95af5c2acc42ad53b66bc5df932032f96\n  md5: e675fabcf81499adc7edf58124fb1e01\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgcc >=14\n  license: bzip2-1.0.6\n  license_family: BSD\n  purls: []\n  run_exports:\n    weak:\n    - bzip2 >=1.0.8,<2.0a0\n  size: 257808\n  timestamp: 1785906269155\n- conda: https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-default_hbd61a6d_103.conda\n  sha256: 901649b1edbe841fd4ee7e2d491a05184ed540eb01cdae506872f344babc1d28\n  md5: 2362c70e7e79827c32db35547d9c179b\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - zstd >=1.5.7,<1.6.0a0\n  constrains:\n  - binutils_impl_linux-64 2.46.1\n  license: GPL-3.0-only\n  license_family: GPL\n  purls: []\n  run_exports: {}\n  size: 742109\n  timestamp: 1791565468810\n- conda: https://conda.anaconda.org/conda-forge/linux-64/libexpat-2.11.0-hd2095e1_0.conda\n  sha256: f81a13d80aa62aa6cba1ab54cce5262eea4f2a05979a0c35d0fe979f0ea94600\n  md5: 47c5c4a042f288a54654ebe79bafd1b3\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgcc >=15\n  constrains:\n  - expat 2.11.0.*\n  license: MIT\n  license_family: MIT\n  purls: []\n  run_exports: {}\n  size: 83976\n  timestamp: 1795647413550\n- conda: https://conda.anaconda.org/conda-forge/linux-64/libffi-3.7.0-h81df57d_1.conda\n  sha256: c8c7583ef063bc3c430f1d48298e5ad24f796a35c22ed5b14183325825a61106\n  md5: 6525a0b06aa4fd390795f0740636a9dd\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgcc >=15\n  license: MIT\n  license_family: MIT\n  purls: []\n  run_exports:\n    weak:\n    - libffi >=3.7.0,<3.8.0a0\n  size: 68004\n  timestamp: 1787753412298\n- conda: https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda\n  sha256: e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bfcea\n  md5: 735629b400b70eeab21a2ba8f5b1c2ce\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - _openmp_mutex >=4.5\n  constrains:\n  - libgcc-ng ==16.2.0=*_7\n  - libgomp 16.2.0 he0feb66_7\n  license: GPL-3.0-only WITH GCC-exception-3.1\n  license_family: GPL\n  purls: []\n  run_exports: {}\n  size: 1058444\n  timestamp: 1790303109576\n- conda: https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda\n  sha256: 92a0bb350c7be6a4eedcb4e111c60aefd176018e6b1c009a6e025dbe9bbcd758\n  md5: d904c7ddd95e026254b4b80808ee9e12\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  license: GPL-3.0-only WITH GCC-exception-3.1\n  license_family: GPL\n  purls: []\n  run_exports:\n    strong:\n    - _openmp_mutex >=4.5\n  size: 640566\n  timestamp: 1790303046034\n- conda: https://conda.anaconda.org/conda-forge/linux-64/liblzma-5.8.3-hb03c661_1.conda\n  sha256: 9787df8c22a59c9a70d3e5a10db9ad663485e75e9ccc3f09bd092cb7b95e0dab\n  md5: 1390b7c5ac0b1d8e447bc5efa6d3c8c2\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgcc >=14\n  constrains:\n  - xz 5.8.3.*\n  license: 0BSD\n  purls: []\n  run_exports:\n    weak:\n    - liblzma >=5.8.3,<6.0a0\n  size: 112995\n  timestamp: 1786348617826\n- conda: https://conda.anaconda.org/conda-forge/linux-64/libnsl-2.0.1-hb9d3cd8_1.conda\n  sha256: 927fe72b054277cde6cb82597d0fcf6baf127dcbce2e0a9d8925a68f1265eef5\n  md5: d864d34357c3b65a4b731f78c0801dc4\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgcc >=13\n  license: LGPL-2.1-only\n  license_family: GPL\n  purls: []\n  run_exports:\n    weak:\n    - libnsl >=2.0.1,<2.1.0a0\n  size: 33731\n  timestamp: 1750274110928\n- conda: https://conda.anaconda.org/conda-forge/linux-64/libpython-3.12.16-ha57cdbe_0_cpython.conda\n  sha256: 71126cad347dfd1be645b1207baa3729e64f055edb5f785dadeb84872480a015\n  md5: e1442492859319edcd76293a2488156e\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgcc >=15\n  license: Python-2.0\n  purls: []\n  run_exports:\n    weak:\n    - libpython >=3.12,<4.0a0\n  size: 8763999\n  timestamp: 1793015475617\n- conda: https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.54.1-h0737f62_101.conda\n  sha256: c294029f893d05286f1061bbab85b820f1eea73dd859af4bcc619197bcc34810\n  md5: 36e097bf5f1e0699e88c8ac801f2dc65\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgcc >=15\n  - libzlib >=1.3.2,<2.0a0\n  constrains:\n  - icu <0.0a0\n  license: blessing\n  purls: []\n  run_exports:\n    weak:\n    - libsqlite >=3.54.1,<4.0a0\n  size: 980491\n  timestamp: 1793051548007\n- conda: https://conda.anaconda.org/conda-forge/linux-64/libuuid-2.42.4-hcfc3c73_1.conda\n  sha256: 0e2e8f2daa9306e67f046e31092d637431d8cf0a26c407ab22401d108c2d4631\n  md5: d852293faea3c04a6e896b908b43aded\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgcc >=15\n  license: BSD-3-Clause\n  license_family: BSD\n  purls: []\n  run_exports:\n    weak:\n    - libuuid >=2.42.4,<3.0a0\n  size: 36134\n  timestamp: 1793891599274\n- conda: https://conda.anaconda.org/conda-forge/linux-64/libxcrypt-4.4.38-h280c20c_0.conda\n  sha256: f7e9292dd219a6435bbb1223da9586c3e70d66d169c5a92f08db3f2127df04e9\n  md5: f7a7ff5a6ab331e037abd34f379a631d\n  depends:\n  - libgcc >=14\n  - __glibc >=2.17,<3.0.a0\n  license: LGPL-2.1-or-later\n  purls: []\n  run_exports:\n    weak:\n    - libxcrypt >=4.4.38\n  size: 101957\n  timestamp: 1785887123445\n- conda: https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-hc0fcb76_4.conda\n  sha256: 0b0ff174da9faea7d76cbb844cc6bc566a1bb2ab7a03d1d4d2959ea984d247c3\n  md5: 81a4f5e446f547da7bdf1f5317e48c1b\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  constrains:\n  - zlib 1.3.2 *_4\n  license: Zlib\n  license_family: Other\n  purls: []\n  run_exports:\n    weak:\n    - libzlib >=1.3.2,<2.0a0\n  size: 64244\n  timestamp: 1796315740249\n- conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda\n  sha256: 5d46557214ed184381dafe835b7c94a474a1c3b307a08a250b1ea4779b44ffb3\n  md5: ee6c0cd80a60961a1f48aa3e0b91f986\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgcc >=14\n  license: X11 AND BSD-3-Clause\n  purls: []\n  run_exports:\n    weak:\n    - ncurses >=6.6,<7.0a0\n  size: 911196\n  timestamp: 1786355078102\n- conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda\n  sha256: 9c1533f1cf784f0e250919c0c9762d0b0e6bc727a79290ffb7cea1ceca1d038c\n  md5: 5a51a2ea653f120240b1a9bf76e0aae9\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - ca-certificates\n  - libgcc >=15\n  license: Apache-2.0\n  license_family: Apache\n  purls: []\n  run_exports:\n    weak:\n    - openssl >=3.6.5,<4.0a0\n  size: 3195299\n  timestamp: 1791098052301\n- conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.12.16-h5f976f7_0_cpython.conda\n  sha256: a40188b47c3995bc42a33820be4d780af5c11cc295409413fb925549f0abfe92\n  md5: bef9f5422e5246840497b4ae3d968001\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - bzip2 >=1.0.8,<2.0a0\n  - ld_impl_linux-64 >=2.36.1\n  - libexpat >=2.8.5,<3.0a0\n  - libffi >=3.7.0,<3.8.0a0\n  - libgcc >=15\n  - liblzma >=5.8.3,<6.0a0\n  - libnsl >=2.0.1,<2.1.0a0\n  - libpython 3.12.16 ha57cdbe_0_cpython\n  - libsqlite >=3.54.1,<4.0a0\n  - libuuid >=2.42.4,<3.0a0\n  - libxcrypt >=4.4.38\n  - libzlib >=1.3.2,<2.0a0\n  - ncurses >=6.6,<7.0a0\n  - openssl >=3.5.9,<4.0a0\n  - readline >=8.3,<9.0a0\n  - tk >=8.6.13,<8.7.0a0\n  - tzdata\n  constrains:\n  - python_abi 3.12.* *_cp312\n  license: Python-2.0\n  purls: []\n  run_exports:\n    weak:\n    - python_abi 3.12.* *_cp312\n    noarch:\n    - python\n  size: 22997826\n  timestamp: 1793015501085\n- conda: https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda\n  sha256: 01b3fe073a66e321970d09e04b388708f8cbdca5cdfbfcb7c9eeb470ad10383d\n  md5: 69c01c781e7c8190bbdaf79e3848c5ca\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libgcc >=15\n  - ncurses >=6.6,<7.0a0\n  license: GPL-3.0-only\n  license_family: GPL\n  purls: []\n  run_exports:\n    weak:\n    - readline >=8.3,<9.0a0\n  size: 348899\n  timestamp: 1787033801506\n- conda: https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda\n  build_number: 104\n  sha256: a1a241d172c1ccab067ba245206dd048bc3c2d1b84504b53c9468e99adfc16a1\n  md5: 676a2f9b1c4fcf57b70aa5c65f6c60d0\n  depends:\n  - libgcc >=15\n  - __glibc >=2.17,<3.0.a0\n  - libzlib >=1.3.2,<2.0a0\n  constrains:\n  - xorg-libx11 >=1.8.13,<2.0a0\n  license: TCL\n  purls: []\n  run_exports:\n    weak:\n    - tk >=8.6.13,<8.7.0a0\n  size: 3566806\n  timestamp: 1787272857910\n- conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_7.conda\n  sha256: 47d682b9f6d6ec9eb1a6e6c3e75ea6273e899e78fb7fc59f81d39745009fbc60\n  md5: aa459086047c0e5e27023ab19f8cb86a\n  depends:\n  - __glibc >=2.17,<3.0.a0\n  - libzlib >=1.3.2,<2.0a0\n  license: BSD-3-Clause\n  license_family: BSD\n  purls: []\n  run_exports:\n    weak:\n    - zstd >=1.5.7,<1.6.0a0\n  size: 601301\n  timestamp: 1786599621503\n- conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda\n  sha256: 8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1\n  md5: 05f63e1cbcb57e737619f989a2b8c8b3\n  depends:\n  - __unix\n  license: ISC\n  purls: []\n  run_exports: {}\n  size: 123617\n  timestamp: 1795239311426\n- conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda\n  sha256: 2b7ca858879f183ce2dcc65b300f48a0133d5430550f35b23d80d405a0788dbf\n  md5: abccc3810d2b97e570dee487f2b46e38\n  license: LicenseRef-Public-Domain\n  purls: []\n  run_exports: {}\n  size: 119208\n  timestamp: 1792758382821\n- pypi: https://files.pythonhosted.org/packages/00/57/1e3d1c73662fb67ac50c02aa42d27600ce9adcd13a036e4283a705db8f6d/pyqt5_sip-12.20.1-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.whl\n  name: pyqt5-sip\n  version: 12.20.1\n  sha256: b3df856ad5cb8399c52997ec67074e0295d7bcd2b35199fa0e6387f7c609e08a\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/00/f7/56cce53254dccb13fc15f3ba3f5f122165e7fd8238153c9d2a676c83f516/fabio-2026.6.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\n  name: fabio\n  version: 2026.6.0\n  sha256: 6b59c453db5099cef1a579bdc8a8a1c19cb5614b9642487f0d4bdfa38c58e5cf\n  requires_dist:\n  - numpy\n  - h5py\n  - hdf5plugin\n  - lxml\n  - pillow\n  - filelock\n  - qtpy ; extra == 'gui'\n  - pyside6 ; extra == 'gui'\n  - matplotlib ; extra == 'gui'\n  - packaging ; extra == 'gui'\n  - qtpy ; extra == 'all'\n  - pyside6 ; extra == 'all'\n  - matplotlib ; extra == 'all'\n  - packaging ; extra == 'all'\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/06/1f/e56e6060d8607af0ef806d026914dd8e9ba77c8abd633eef94ce6d9eb529/ipython-9.19.1-py3-none-any.whl\n  name: ipython\n  version: 9.19.1\n  sha256: 06158707d8bb83f0bb0f03cc358de185dcf2fe99187bbce03e9971c22616a7c5\n  requires_dist:\n  - colorama>=0.4.4 ; sys_platform == 'win32'\n  - ipython-pygments-lexers>=1.0.0\n  - jedi>=0.18.2\n  - matplotlib-inline>=0.1.6\n  - pexpect>4.6 ; sys_platform != 'emscripten' and sys_platform != 'win32'\n  - prompt-toolkit>=3.0.41,<3.1.0\n  - psutil>=7 ; sys_platform != 'android' and sys_platform != 'cygwin' and sys_platform != 'emscripten'\n  - pygments>=2.14.0\n  - stack-data>=0.6.0\n  - traitlets>=5.13.0\n  - typing-extensions>=4.6 ; python_full_version < '3.12'\n  - black ; extra == 'black'\n  - docrepr ; extra == 'doc'\n  - intersphinx-registry ; extra == 'doc'\n  - ipykernel ; extra == 'doc'\n  - ipython[matplotlib,test] ; extra == 'doc'\n  - setuptools>=80.0 ; extra == 'doc'\n  - sphinx-toml==0.0.4 ; extra == 'doc'\n  - sphinx-rtd-theme>=0.1.8 ; extra == 'doc'\n  - sphinx>=8.0 ; extra == 'doc'\n  - typing-extensions ; extra == 'doc'\n  - pytest>=7.0.0 ; extra == 'test'\n  - pytest-asyncio>=1.0.0 ; extra == 'test'\n  - testpath>=0.2 ; extra == 'test'\n  - packaging>=23.0.0 ; extra == 'test'\n  - setuptools>=80.0 ; extra == 'test'\n  - ipython[test] ; extra == 'test-extra'\n  - curio ; extra == 'test-extra'\n  - jupyter-ai ; extra == 'test-extra'\n  - ipython[matplotlib] ; extra == 'test-extra'\n  - nbformat ; extra == 'test-extra'\n  - nbclient ; extra == 'test-extra'\n  - ipykernel>6.30 ; extra == 'test-extra'\n  - numpy>=2.0 ; extra == 'test-extra'\n  - pandas>2.1 ; extra == 'test-extra'\n  - trio>=0.22.0 ; extra == 'test-extra'\n  - matplotlib>3.9 ; extra == 'matplotlib'\n  - ipython[doc,matplotlib,test,test-extra] ; extra == 'all'\n  - argcomplete>=3.0 ; extra == 'all'\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl\n  name: pip\n  version: '26.3'\n  sha256: f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/07/6c/aa3f2f849e01cb6a001cd8554a88d4c77c5c1a31c95bdf1cf9301e6d9ef4/defusedxml-0.7.1-py2.py3-none-any.whl\n  name: defusedxml\n  version: 0.7.1\n  sha256: a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61\n  requires_python: '>=2.7,!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*'\n- pypi: https://files.pythonhosted.org/packages/09/ed/559d2915dce85794bc0c36064043da170da50cd98746dcbddd85d5932017/nest_asyncio2-1.7.4-py3-none-any.whl\n  name: nest-asyncio2\n  version: 1.7.4\n  sha256: 86e77b52c3d1496b294af3c944b44213b9b82a12a5ee590c0acc4ca4692ef6c7\n  requires_python: '>=3.5'\n- pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl\n  name: tzdata\n  version: '2026.6'\n  sha256: 0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec\n  requires_python: '>=2'\n- pypi: https://files.pythonhosted.org/packages/0f/88/7c548de1f6c2ade7c931a3282da73f9274fa6a1531091be682f89c85efb9/jupyter_client-8.10.0-py3-none-any.whl\n  name: jupyter-client\n  version: 8.10.0\n  sha256: 5f73f24f22fa25192cfff6b23c051932a2473a797b05734aff495b392103e14e\n  requires_dist:\n  - jupyter-core>=5.1\n  - python-dateutil>=2.8.2\n  - pyzmq>=25.0\n  - tornado>=6.4.1\n  - traitlets>=5.3\n  - typing-extensions>=4.13.0\n  - ipykernel ; extra == 'docs'\n  - myst-parser ; extra == 'docs'\n  - pydata-sphinx-theme ; extra == 'docs'\n  - sphinx-autodoc-typehints ; extra == 'docs'\n  - sphinx>=4 ; extra == 'docs'\n  - sphinxcontrib-github-alt ; extra == 'docs'\n  - sphinxcontrib-spelling ; extra == 'docs'\n  - orjson ; extra == 'orjson'\n  - anyio ; extra == 'test'\n  - coverage ; extra == 'test'\n  - ipykernel>=6.14 ; extra == 'test'\n  - msgpack ; extra == 'test'\n  - mypy ; platform_python_implementation != 'PyPy' and extra == 'test'\n  - paramiko ; sys_platform == 'win32' and extra == 'test'\n  - pre-commit ; extra == 'test'\n  - pytest ; extra == 'test'\n  - pytest-cov ; extra == 'test'\n  - pytest-jupyter[client]>=0.6.2 ; extra == 'test'\n  - pytest-timeout ; extra == 'test'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl\n  name: idna\n  version: '3.21'\n  sha256: 387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7\n  requires_dist:\n  - ruff>=0.16.0 ; extra == 'all'\n  - mypy>=1.11.2 ; extra == 'all'\n  - ty>=0.0.37 ; extra == 'all'\n  - pytest>=8.3.2 ; extra == 'all'\n  - hypothesis>=6.141.1 ; extra == 'all'\n  - coverage>=7.10.0 ; extra == 'all'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/1d/6d/b26eb1e75395925b3a142ed351cbed2ec8212f5c9d937aee3df32c701baa/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\n  name: rpds-py\n  version: 2026.9.1\n  sha256: addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/22/a6/858897256d0deac81a172289110f31629fc4cee19b6f01283303e18c8db3/ptyprocess-0.7.0-py2.py3-none-any.whl\n  name: ptyprocess\n  version: 0.7.0\n  sha256: 4b41f3967fce3af57cc7e94b888626c18bf37a083e3651ca8feeb66d492fef35\n- pypi: https://files.pythonhosted.org/packages/25/b1/da1d826ccc9258674b26dd0abcbbb1c55cab06e7fbf2697518b67edc79fc/qtawesome-1.4.2-py3-none-any.whl\n  name: qtawesome\n  version: 1.4.2\n  sha256: dbf08524428fa2df73918ce362153254cd44f089380576d84bfaad8f40eece45\n  requires_dist:\n  - qtpy\n  requires_python: '>=3.7'\n- pypi: https://files.pythonhosted.org/packages/26/56/3f788afb8d7fc451d20a66a64ea58bbe189f6f11780b28ba09148974fb33/hdf5plugin-7.1.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n  name: hdf5plugin\n  version: 7.1.0\n  sha256: 9d4cf36434819fae53e4da432f0287ebaeb02386ab97b73d261092efbab12247\n  requires_dist:\n  - h5py>=3.0.0\n  - ipython ; extra == 'doc'\n  - nbsphinx ; extra == 'doc'\n  - sphinx ; extra == 'doc'\n  - sphinx-autodoc-typehints ; extra == 'doc'\n  - sphinx-rtd-theme ; extra == 'doc'\n  - numpy<2 ; python_full_version == '3.9.*' and extra == 'test'\n  - blosc2>=2.5.1 ; extra == 'test'\n  - blosc2-grok>=0.2.2 ; extra == 'test'\n  - hdf5plugin[doc,test] ; extra == 'dev'\n  - mypy ; extra == 'dev'\n  - ruff ; extra == 'dev'\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/27/cd/c883e1a7c447479d6e13985565080e3fea88ab5a107c21684c813dba1875/flexcache-0.3-py3-none-any.whl\n  name: flexcache\n  version: '0.3'\n  sha256: d43c9fea82336af6e0115e308d9d33a185390b8346a017564611f1466dcd2e32\n  requires_dist:\n  - typing-extensions\n  - pytest ; extra == 'test'\n  - pytest-mpl ; extra == 'test'\n  - pytest-cov ; extra == 'test'\n  - pytest-subtests ; extra == 'test'\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/2a/2d/d4bf65e47cea8ff2c794a600c4fd1273a7902f268757c531e0ee9f18aa58/pooch-1.9.0-py3-none-any.whl\n  name: pooch\n  version: 1.9.0\n  sha256: f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b\n  requires_dist:\n  - platformdirs>=2.5.0\n  - packaging>=20.0\n  - requests>=2.19.0\n  - tqdm>=4.41.0,<5.0.0 ; extra == 'progress'\n  - paramiko>=2.7.0 ; extra == 'sftp'\n  - xxhash>=1.4.3 ; extra == 'xxhash'\n  - pytest-httpserver ; extra == 'test'\n  - pytest-localftpserver ; extra == 'test'\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/2c/58/ca301544e1fa93ed4f80d724bf5b194f6e4b945841c5bfd555878eea9fcb/referencing-0.37.0-py3-none-any.whl\n  name: referencing\n  version: 0.37.0\n  sha256: 381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231\n  requires_dist:\n  - attrs>=22.2.0\n  - rpds-py>=0.7.0\n  - typing-extensions>=4.4.0 ; python_full_version < '3.13'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/2c/62/e4721d8b8b9de685323717489a408521067a786cabc2b73ccd91aa9b9077/pyzmq-27.3.0-cp312-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\n  name: pyzmq\n  version: 27.3.0\n  sha256: 858fe25231e0fd8612da142efde019faa5ef63fa150a821a27870e791b38c798\n  requires_dist:\n  - cffi ; implementation_name == 'pypy'\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl\n  name: python-dateutil\n  version: 4.0.0\n  sha256: a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c\n  requires_dist:\n  - tzdata\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/32/36/4c242f81fdcbfa4fb62a5645f6af79191f4097a0577bd5460c24f19cc4ef/pyqtgraph-0.14.0-py3-none-any.whl\n  name: pyqtgraph\n  version: 0.14.0\n  sha256: 7abb7c3e17362add64f8711b474dffac5e7b0e9245abdf992e9a44119b7aa4f5\n  requires_dist:\n  - numpy>=1.25.0\n  - colorama\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/34/63/2a5d801dd93a07a04e68fa90dd6ea666c4137607600bc2f4cd341f6be1d0/lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl\n  name: lxml\n  version: 6.2.1\n  sha256: 0871dd64bfd2e230a8ed6d05edcd94add024f8449f973a19dfec53708917ffc8\n  requires_dist:\n  - cssselect>=0.7 ; extra == 'cssselect'\n  - html5lib ; extra == 'html5'\n  - beautifulsoup4 ; extra == 'htmlsoup'\n  - lxml-html-clean ; extra == 'html-clean'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl\n  name: pyparsing\n  version: 3.3.3\n  sha256: ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4\n  requires_dist:\n  - railroad-diagrams ; extra == 'diagrams'\n  - jinja2 ; extra == 'diagrams'\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl\n  name: platformdirs\n  version: 4.14.9\n  sha256: d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/3d/90/aef29aaef66c319605c74206d009e13e04339e54397a119de9c02faf66ca/anyqt-0.2.2-py3-none-any.whl\n  name: anyqt\n  version: 0.2.2\n  sha256: 547f74656d516a0cba5a03c0e5e7f43a295038be6e6160e9de904abc871c50cc\n  requires_python: '>=3.6'\n- pypi: https://files.pythonhosted.org/packages/41/09/5b161152e2d90f7b87f781c2e1267494aef9c32498df793f73ad0a0a494a/matplotlib_inline-0.2.2-py3-none-any.whl\n  name: matplotlib-inline\n  version: 0.2.2\n  sha256: 3c821cf1c209f59fb2d2d64abbf5b23b67bcb2210d663f9918dd851c6da1fcf6\n  requires_dist:\n  - traitlets\n  - flake8 ; extra == 'test'\n  - nbdime ; extra == 'test'\n  - nbval ; extra == 'test'\n  - notebook ; extra == 'test'\n  - pytest ; extra == 'test'\n  - matplotlib ; extra == 'test'\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl\n  name: jsonschema-specifications\n  version: 2025.9.1\n  sha256: 98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe\n  requires_dist:\n  - referencing>=0.31.0\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl\n  name: typing-extensions\n  version: 4.16.0\n  sha256: 481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/4c/a2/ab7713b3b90f240500259fd2b90a284259ed332a03de4813cb5e1efe1758/pebble-5.2.3-py3-none-any.whl\n  name: pebble\n  version: 5.2.3\n  sha256: 9f25c2b8bf4716b51f78b74fea4d58b26c4dfd03160e8223b99f1e3424b3914a\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/4d/dd/8bc67e7d5ffc1d88aa5af511189dfb76dc4e1e5b808fab186146ef2663e5/executing-2.3.0-py3-none-any.whl\n  name: executing\n  version: 2.3.0\n  sha256: 736e859c9f8701f11fcf516856f26f562e04776387824b43a35a1dfe21c84122\n  requires_dist:\n  - pysource-minimize>=0.10.1 ; extra == 'tests'\n  - asttokens>=2.1.0 ; extra == 'tests'\n  - ipython ; extra == 'tests'\n  - pytest ; extra == 'tests'\n  - coverage[toml] ; extra == 'tests'\n  - coverage-enable-subprocess ; extra == 'tests'\n  - littleutils ; extra == 'tests'\n  - rich ; python_full_version >= '3.11' and extra == 'tests'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\n  name: markupsafe\n  version: 3.0.4\n  sha256: 8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl\n  name: truststore\n  version: 0.10.5\n  sha256: 9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/54/6f/84908cad2d6aa5144abcf7b42709fe4fdb459bc640ec7ac5786e7693dabc/prompt_toolkit-3.0.53-py3-none-any.whl\n  name: prompt-toolkit\n  version: 3.0.53\n  sha256: 01c0891d7f9237d5e339f7d3e42cdae80b7534abb1c7c0e3352efba6231492f2\n  requires_dist:\n  - wcwidth>=0.1.4\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/56/3d/c7dc9f35bc9e22cdb53679f844bee40fd5cff871862f60595869a433400d/debugpy-1.8.22-py2.py3-none-any.whl\n  name: debugpy\n  version: 1.8.22\n  sha256: a9e9d3550e15ca479c59333e90845029190531f0cacfedab3b815a57bd913947\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/58/61/b7357f06f1cc45b0505d2fe0d2c227a4a5ee9b48593c8e3f151794fd6b1b/tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl\n  name: tornado\n  version: 6.6.2\n  sha256: 5fa3f777a5679422e6147a730cc6fec4eb08affc2683716e6e3a297e18b2c4eb\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/60/97/891a0971e1e4a8c5d2b20bbe0e524dc04548d2307fee33cdeba148fd4fc7/comm-0.2.3-py3-none-any.whl\n  name: comm\n  version: 0.2.3\n  sha256: c615d91d75f7f04f095b30d1c1711babd43bdc6419c1be9886a85f2f4e489417\n  requires_dist:\n  - pytest ; extra == 'test'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl\n  name: attrs\n  version: 26.1.0\n  sha256: c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl\n  name: charset-normalizer\n  version: 3.5.3\n  sha256: e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6\n  requires_python: '>=3.7'\n- pypi: https://files.pythonhosted.org/packages/69/76/37c0ccd5ab968a6a438f9c623aeecc84c202ab2fabc6a8fd927580c15b5a/QtPy-2.4.3-py3-none-any.whl\n  name: qtpy\n  version: 2.4.3\n  sha256: 72095afe13673e017946cc258b8d5da43314197b741ed2890e563cf384b51aa1\n  requires_dist:\n  - packaging\n  - pytest>=6,!=7.0.0,!=7.0.1 ; extra == 'test'\n  - pytest-cov>=3.0.0 ; extra == 'test'\n  - pytest-qt ; extra == 'test'\n  requires_python: '>=3.7'\n- pypi: https://files.pythonhosted.org/packages/69/90/f63fb5873511e014207a475e2bb4e8b2e570d655b00ac19a9a0ca0a385ee/jsonschema-4.26.0-py3-none-any.whl\n  name: jsonschema\n  version: 4.26.0\n  sha256: d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce\n  requires_dist:\n  - attrs>=22.2.0\n  - jsonschema-specifications>=2023.3.6\n  - referencing>=0.28.4\n  - rpds-py>=0.25.0\n  - fqdn ; extra == 'format'\n  - idna ; extra == 'format'\n  - isoduration ; extra == 'format'\n  - jsonpointer>1.13 ; extra == 'format'\n  - rfc3339-validator ; extra == 'format'\n  - rfc3987 ; extra == 'format'\n  - uri-template ; extra == 'format'\n  - webcolors>=1.11 ; extra == 'format'\n  - fqdn ; extra == 'format-nongpl'\n  - idna ; extra == 'format-nongpl'\n  - isoduration ; extra == 'format-nongpl'\n  - jsonpointer>1.13 ; extra == 'format-nongpl'\n  - rfc3339-validator ; extra == 'format-nongpl'\n  - rfc3986-validator>0.1.0 ; extra == 'format-nongpl'\n  - rfc3987-syntax>=1.1.0 ; extra == 'format-nongpl'\n  - uri-template ; extra == 'format-nongpl'\n  - webcolors>=24.6.0 ; extra == 'format-nongpl'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/6d/18/83376915176eb058cb86470eb7396388a13350b09a8f233a79303bbcbc5b/pure_eval-0.2.4-py3-none-any.whl\n  name: pure-eval\n  version: 0.2.4\n  sha256: 96cae060a313cfaad51bb761278bfb0e62dc0248d9315a81173752dc546cd37a\n  requires_dist:\n  - pytest ; extra == 'tests'\n- pypi: https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl\n  name: certifi\n  version: 2026.11.20\n  sha256: 7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f\n  requires_python: '>=3.7'\n- pypi: https://files.pythonhosted.org/packages/6d/a0/053d6af3e8f871e0073b4a36732d9e65be77a72e5434c31b94f6af78a6bb/mako-1.4.3-py3-none-any.whl\n  name: mako\n  version: 1.4.3\n  sha256: 723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f\n  requires_dist:\n  - markupsafe>=2.0\n  - pytest ; extra == 'testing'\n  - babel ; extra == 'babel'\n  - lingua>=4.16 ; extra == 'lingua'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl\n  name: pygments\n  version: 2.21.0\n  sha256: 2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9\n  requires_dist:\n  - colorama>=0.4.6 ; extra == 'windows-terminal'\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/76/12/1517cc8aea92b174aa38230c4bfa92834f09d701f924347244c9f74cdf19/ewokscore-5.1.0rc9-py3-none-any.whl\n  name: ewokscore\n  version: 5.1.0rc9\n  sha256: 3a5368a9034bb504d226ce27794bb59b281873d5e4326fcec964734af82edb11\n  requires_dist:\n  - numpy>=1.15\n  - networkx>=2\n  - silx>=1\n  - pyyaml>=5.1\n  - h5py>=2.8\n  - packaging\n  - ewoksutils>=2.0.0rc2\n  - importlib-metadata ; python_full_version < '3.9'\n  - pydantic>=2\n  - typing-extensions ; python_full_version < '3.11'\n  - backports-strenum ; python_full_version < '3.11'\n  - jsonschema\n  - papermill ; extra == 'notebooks'\n  - ewokscore[notebooks] ; extra == 'test'\n  - pytest>=7 ; extra == 'test'\n  - matplotlib>=3 ; extra == 'test'\n  - ipykernel ; extra == 'test'\n  - ewokscore[test] ; extra == 'dev'\n  - ruff>=0.16.0 ; extra == 'dev'\n  - ewokscore[test] ; extra == 'doc'\n  - sphinx>=4.5 ; extra == 'doc'\n  - sphinxcontrib-mermaid>=0.7 ; extra == 'doc'\n  - sphinx-autodoc-typehints>=1.16 ; extra == 'doc'\n  - nbsphinx ; extra == 'doc'\n  - docutils<0.21 ; extra == 'doc'\n  - nbsphinx-link ; extra == 'doc'\n  - pydata-sphinx-theme ; extra == 'doc'\n  - sphinx-copybutton ; extra == 'doc'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/78/f9/b6831508960d559581c448532ba4df312217072975486dbf2b24fcc5b76f/contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n  name: contourpy\n  version: 1.4.0\n  sha256: 875f42444c9cf48d56f724f2637e60d0f73b3b12c9041e1484580a233edf9591\n  requires_dist:\n  - numpy>=2.0\n  - myst-parser ; extra == 'docs'\n  - sphinx ; extra == 'docs'\n  - sphinx-book-theme ; extra == 'docs'\n  - sphinx-copybutton ; extra == 'docs'\n  - bokeh ; extra == 'bokeh'\n  - selenium ; extra == 'bokeh'\n  - contourpy[bokeh,docs] ; extra == 'mypy'\n  - bokeh ; extra == 'mypy'\n  - docutils-stubs ; extra == 'mypy'\n  - mypy==2.1.0 ; extra == 'mypy'\n  - types-pillow ; extra == 'mypy'\n  - contourpy[test-no-images] ; extra == 'test'\n  - matplotlib ; extra == 'test'\n  - pre-commit ; extra == 'test'\n  - pillow ; extra == 'test'\n  - pytest ; extra == 'test-no-images'\n  - pytest-cov ; extra == 'test-no-images'\n  - pytest-rerunfailures<16 ; extra == 'test-no-images'\n  - pytest-xdist ; extra == 'test-no-images'\n  - wurlitzer ; extra == 'test-no-images'\n  requires_python: '>=3.12'\n- pypi: https://files.pythonhosted.org/packages/7a/60/aba9f3c3f1f48c7fbdf03bed45b576a916cd09c08242939b5294b85e37b4/qtconsole-5.7.2-py3-none-any.whl\n  name: qtconsole\n  version: 5.7.2\n  sha256: e1d1f6a792123363626e643a7a4ee561217773571043992693fba7eccfa89f95\n  requires_dist:\n  - traitlets!=5.2.1,!=5.2.2\n  - jupyter-core\n  - jupyter-client>=4.1\n  - pygments\n  - ipykernel>=4.1\n  - ipython-pygments-lexers\n  - qtpy>=2.4.0\n  - packaging\n  - flaky ; extra == 'test'\n  - pytest ; extra == 'test'\n  - pytest-qt ; extra == 'test'\n  - pytest-asyncio ; extra == 'test'\n  - sphinx>=1.3 ; extra == 'doc'\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl\n  name: networkx\n  version: '3.7'\n  sha256: e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0\n  requires_dist:\n  - asv>=0.6.5 ; extra == 'benchmarking'\n  - py-rattler>=0.21,<0.22 ; extra == 'benchmarking'\n  - virtualenv ; extra == 'benchmarking'\n  - numpy>=2.2 ; extra == 'default'\n  - scipy>=1.15 ; extra == 'default'\n  - matplotlib>=3.10 ; extra == 'default'\n  - pandas>=2.3 ; extra == 'default'\n  - pre-commit>=4.1 ; extra == 'developer'\n  - mypy>=1.15 ; extra == 'developer'\n  - sphinx>=8.0 ; extra == 'doc'\n  - pydata-sphinx-theme>=0.16 ; extra == 'doc'\n  - sphinx-gallery>=0.18 ; extra == 'doc'\n  - numpydoc>=1.8.0 ; extra == 'doc'\n  - pillow>=10 ; extra == 'doc'\n  - texext>=0.6.7 ; extra == 'doc'\n  - myst-nb>=1.1 ; extra == 'doc'\n  - intersphinx-registry ; extra == 'doc'\n  - osmnx>=2.0.0 ; extra == 'example'\n  - momepy>=0.7.2 ; extra == 'example'\n  - contextily>=1.6 ; extra == 'example'\n  - seaborn>=0.13 ; extra == 'example'\n  - cairocffi>=1.7 ; extra == 'example'\n  - igraph>=0.11 ; extra == 'example'\n  - scikit-learn>=1.6 ; extra == 'example'\n  - iplotx>=0.9.0 ; extra == 'example'\n  - hiveplotlib>=0.28 ; extra == 'example'\n  - lxml>=4.6 ; extra == 'extra'\n  - pygraphviz>=2.0 ; extra == 'extra'\n  - pydot>=3.0.1 ; extra == 'extra'\n  - sympy>=1.10 ; extra == 'extra'\n  - build>=0.10 ; extra == 'release'\n  - twine>=4.0 ; extra == 'release'\n  - wheel>=0.40 ; extra == 'release'\n  - changelist==0.5 ; extra == 'release'\n  - pytest>=7.2 ; extra == 'test'\n  - pytest-cov>=4.0 ; extra == 'test'\n  - pytest-xdist>=3.0 ; extra == 'test'\n  - pytest-mpl ; extra == 'test-extras'\n  - pytest-randomly ; extra == 'test-extras'\n  requires_python: '>=3.12,!=3.14.1'\n- pypi: https://files.pythonhosted.org/packages/84/7c/48e568640d2391532d837a25cf03517d371ef0af50a7edf24b5830aab3b9/siphash24-1.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\n  name: siphash24\n  version: '1.9'\n  sha256: 56c4c45c53cf0ce60585127ea15901bcb209fb24206c1bedbf69a4c2c60f72b7\n  requires_python: '>=3.7'\n- pypi: https://files.pythonhosted.org/packages/89/39/de17a17fb6c0cb17b1287acf211f6bafef90158de6f60fdc7daaf882b5bd/pyopencl-2026.1.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n  name: pyopencl\n  version: 2026.1.5\n  sha256: 4fddb13667936499dd8e34b1462bac5c523980985e6a8db901302e00b3e7d823\n  requires_dist:\n  - numpy\n  - platformdirs>=4.6\n  - pytools>=2025.1.6\n  - typing-extensions>=4.6\n  - oclgrind-binary-distribution>=18.3 ; extra == 'oclgrind'\n  - pocl-binary-distribution>=1.2 ; extra == 'pocl'\n  - basedpyright ; extra == 'test'\n  - mako ; extra == 'test'\n  - pytest>=7 ; extra == 'test'\n  - ruff ; extra == 'test'\n  requires_python: '>=3.10,<4'\n- pypi: https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl\n  name: pydantic\n  version: 2.14.4\n  sha256: 653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc\n  requires_dist:\n  - annotated-types>=0.6.0\n  - pydantic-core==2.50.5\n  - typing-extensions>=4.16.0\n  - typing-inspection>=0.4.4\n  - email-validator>=2.0.0 ; extra == 'email'\n  - tzdata ; sys_platform == 'win32' and extra == 'timezone'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/90/69/b99d4032fd4a2984e7ec0756ef84c031f3cb7b909c2d3b592aa7b0bb7d57/url_normalize-4.0.0-py3-none-any.whl\n  name: url-normalize\n  version: 4.0.0\n  sha256: dea616fc9c3d4c8bcd46fcaa783bb4e402b4f272789650919e473c5a86a7b3eb\n  requires_dist:\n  - idna>=3.20\n  - hypothesis ; extra == 'dev'\n  - pre-commit ; extra == 'dev'\n  - pytest-cov ; extra == 'dev'\n  - pytest-socket ; extra == 'dev'\n  - pytest ; extra == 'dev'\n  - ruff ; extra == 'dev'\n  - ty ; extra == 'dev'\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl\n  name: urllib3\n  version: 2.8.0\n  sha256: 0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3\n  requires_dist:\n  - brotli>=1.2.0 ; platform_python_implementation == 'CPython' and extra == 'brotli'\n  - brotlicffi>=1.2.0.0 ; platform_python_implementation != 'CPython' and extra == 'brotli'\n  - h2>=4,<5 ; extra == 'h2'\n  - pysocks>=1.5.6,!=1.5.7,<2.0 ; extra == 'socks'\n  - backports-zstd>=1.0.0 ; python_full_version < '3.14' and extra == 'zstd'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\n  name: pyyaml\n  version: 6.0.4\n  sha256: 93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/99/55/db07de81b5c630da5cbf5c7df646580ca26dfaefa593667fc6f2fe016d2e/tabulate-0.10.0-py3-none-any.whl\n  name: tabulate\n  version: 0.10.0\n  sha256: f0b0622e567335c8fabaaa659f1b33bcb6ddfe2e496071b743aa113f8774f2d3\n  requires_dist:\n  - wcwidth ; extra == 'widechars'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/99/5d/8268b644392ee874ee82a635cd0df1773de230bde356c38de28e298392cc/parso-0.8.7-py2.py3-none-any.whl\n  name: parso\n  version: 0.8.7\n  sha256: a8926eb2a1b915486941fdbd31e86a4baf88fe8c210f25f2f35ecec5b574ca1c\n  requires_dist:\n  - flake8==5.0.4 ; extra == 'qa'\n  - types-setuptools==67.2.0.1 ; extra == 'qa'\n  - zuban==0.5.1 ; extra == 'qa'\n  - docopt ; extra == 'testing'\n  - pytest ; extra == 'testing'\n  requires_python: '>=3.6'\n- pypi: https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n  name: numpy\n  version: 2.5.5\n  sha256: 704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507\n  requires_python: '>=3.12'\n- pypi: https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl\n  name: annotated-types\n  version: 0.8.0\n  sha256: f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/9c/2f/7ff60ad2cafd7c970bea75da5f4a9b84b784f7340abcb5fc634d4cf5cd37/dictdiffer-0.10.0-py3-none-any.whl\n  name: dictdiffer\n  version: 0.10.0\n  sha256: 6ca50f38f7c5ee27d52789eee095ae473d9e02e1aa7612cb3aaf25fcf081dbf6\n  requires_dist:\n  - sphinx-rtd-theme>=0.2 ; extra == 'docs'\n  - sphinx>=3 ; extra == 'docs'\n  - numpy>=1.20.0 ; extra == 'numpy'\n  - mock>=1.3.0 ; extra == 'tests'\n  - pycodestyle>=2.10.0 ; extra == 'tests'\n  - pytest-cov>=2.10.1 ; extra == 'tests'\n  - pytest-isort>=1.2.0 ; extra == 'tests'\n  - pytest-pydocstyle>=2.2.0 ; extra == 'tests'\n  - pytest>=6,<9 ; extra == 'tests'\n  - sphinx>=3 ; extra == 'tests'\n  - tox>=3.7.0 ; extra == 'tests'\n  requires_python: '>=3.7'\n- pypi: https://files.pythonhosted.org/packages/9e/c3/059298687310d527a58bb01f3b1965787ee3b40dce76752eda8b44e9a2c5/pexpect-4.9.0-py2.py3-none-any.whl\n  name: pexpect\n  version: 4.9.0\n  sha256: 7236d1e080e4936be2dc3e326cec0af72acf9212a7e1d060210e70a47e253523\n  requires_dist:\n  - ptyprocess>=0.5\n- pypi: https://files.pythonhosted.org/packages/9e/e9/1a19e42cd43cc1365e127db6aae85e1c671da1d9a5d746f4d34a50edb577/h5py-3.16.0-cp312-cp312-manylinux_2_28_x86_64.whl\n  name: h5py\n  version: 3.16.0\n  sha256: dfc21898ff025f1e8e67e194965a95a8d4754f452f83454538f98f8a3fcb207e\n  requires_dist:\n  - numpy>=1.21.2\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/a0/5f/8258106ce24cfcb92134de904905a3118574a8b205c2a135301751797ec3/commonmark-0.9.2-py2.py3-none-any.whl\n  name: commonmark\n  version: 0.9.2\n  sha256: cc7dfaea4557c79e32ce1ad36727185ea8cfe9c7e797cf79297c5cdffe6c7f5a\n  requires_dist:\n  - future>=0.14.0 ; python_full_version < '3'\n  - flake8==3.9.2 ; extra == 'test'\n  - hypothesis==4.24.4 ; extra == 'test'\n- pypi: https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl\n  name: requests\n  version: 2.34.2\n  sha256: 2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0\n  requires_dist:\n  - charset-normalizer>=2,<4\n  - idna>=2.5,<4\n  - urllib3>=1.26,<3\n  - certifi>=2023.5.7\n  - pysocks>=1.5.6,!=1.5.7 ; extra == 'socks'\n  - chardet>=3.0.2,<8 ; extra == 'use-chardet-on-py3'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/a5/bf/c1775e49b350225bd851576ba75263bc728d8f05c0e31439a45f3429cc7b/requests_cache-1.3.3-py3-none-any.whl\n  name: requests-cache\n  version: 1.3.3\n  sha256: c8df20ff874ebfc026959e3874e6c12bd6724934cdb10925915908453d4b17e4\n  requires_dist:\n  - attrs>=21.2\n  - cattrs>=22.2\n  - platformdirs>=2.5\n  - requests>=2.22\n  - url-normalize>=2.0\n  - urllib3>=1.25.5\n  - boto3>=1.15 ; extra == 'all'\n  - botocore>=1.18 ; extra == 'all'\n  - itsdangerous>=2.0 ; extra == 'all'\n  - orjson>=3.0 ; python_full_version < '3.14' and extra == 'all'\n  - pymongo>=3 ; extra == 'all'\n  - pyyaml>=6.0.1 ; extra == 'all'\n  - redis>=3 ; extra == 'all'\n  - ujson>=5.4 ; extra == 'all'\n  - boto3>=1.15 ; extra == 'dynamodb'\n  - botocore>=1.18 ; extra == 'dynamodb'\n  - pymongo>=3 ; extra == 'mongodb'\n  - redis>=3 ; extra == 'redis'\n  - itsdangerous>=2.0 ; extra == 'security'\n  - pyyaml>=6.0.1 ; extra == 'yaml'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/a5/f8/8b5c10c7f36ab5a3b5c4703669e5b14e44e98782b58e535dd30670e8799a/ipykernel-7.4.0-py3-none-any.whl\n  name: ipykernel\n  version: 7.4.0\n  sha256: a6757f790ddc5a6006b813d82da1a9dbb65b3a00f2b6607df776418c6566ec1c\n  requires_dist:\n  - appnope>=0.1.2 ; sys_platform == 'darwin'\n  - comm>=0.1.1\n  - debugpy>=1.6.5\n  - ipython>=7.23.1\n  - jupyter-client>=8.9.0\n  - jupyter-core>=5.1,!=6.0.*\n  - matplotlib-inline>=0.1\n  - nest-asyncio2>=1.7.0\n  - packaging>=22\n  - pyzmq>=25\n  - tornado>=6.5.7\n  - traitlets>=5.4.0\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/ad/66/0d785f0bc5e4315a96c989bb476d0fc07ea4f85132550c7b156ca2035d52/traitlets-5.16.1-py3-none-any.whl\n  name: traitlets\n  version: 5.16.1\n  sha256: f775618166caa0396c8e337099240f2bd3e5e917d203b2e6fbe21a58d3cb1f6b\n  requires_dist:\n  - myst-parser ; extra == 'docs'\n  - pydata-sphinx-theme ; extra == 'docs'\n  - sphinx ; extra == 'docs'\n  - argcomplete>=3.0.3 ; python_full_version < '3.12' and extra == 'test'\n  - argcomplete>=3.5.2 ; python_full_version >= '3.12' and extra == 'test'\n  - mypy>=2.0 ; implementation_name != 'pypy' and extra == 'test'\n  - pre-commit ; extra == 'test'\n  - pytest-mock ; extra == 'test'\n  - pytest-mypy-testing ; implementation_name != 'pypy' and extra == 'test'\n  - pytest>=7.0,<10.0 ; extra == 'test'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/af/01/dcd28874ec2754588980cba7d957322b08e1ce916373353fa9a41433a979/ipython_pygments_lexers-1.2.0-py3-none-any.whl\n  name: ipython-pygments-lexers\n  version: 1.2.0\n  sha256: 6e3bff09c54a4f39050fcf99b4da5e07442831ba14cd1d1537728adf5222ad1f\n  requires_dist:\n  - pygments>=2.14\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/b4/8c/4065950f9d013c4b2e588fe33cf04e564c2322842d84dbcbce5ba1dc28b0/PyQt5-5.15.11-cp38-abi3-manylinux_2_17_x86_64.whl\n  name: pyqt5\n  version: 5.15.11\n  sha256: cd672a6738d1ae33ef7d9efa8e6cb0a1525ecf53ec86da80a9e1b6ec38c8d0f1\n  requires_dist:\n  - pyqt5-sip>=12.15,<13\n  - pyqt5-qt5>=5.15.2,<5.16.0\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl\n  name: psutil\n  version: 7.2.2\n  sha256: 076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9\n  requires_dist:\n  - psleak ; extra == 'dev'\n  - pytest ; extra == 'dev'\n  - pytest-instafail ; extra == 'dev'\n  - pytest-xdist ; extra == 'dev'\n  - setuptools ; extra == 'dev'\n  - abi3audit ; extra == 'dev'\n  - black ; extra == 'dev'\n  - check-manifest ; extra == 'dev'\n  - coverage ; extra == 'dev'\n  - packaging ; extra == 'dev'\n  - pylint ; extra == 'dev'\n  - pyperf ; extra == 'dev'\n  - pypinfo ; extra == 'dev'\n  - pytest-cov ; extra == 'dev'\n  - requests ; extra == 'dev'\n  - rstcheck ; extra == 'dev'\n  - ruff ; extra == 'dev'\n  - sphinx ; extra == 'dev'\n  - sphinx-rtd-theme ; extra == 'dev'\n  - toml-sort ; extra == 'dev'\n  - twine ; extra == 'dev'\n  - validate-pyproject[all] ; extra == 'dev'\n  - virtualenv ; extra == 'dev'\n  - vulture ; extra == 'dev'\n  - wheel ; extra == 'dev'\n  - colorama ; os_name == 'nt' and extra == 'dev'\n  - pyreadline3 ; os_name == 'nt' and extra == 'dev'\n  - pywin32 ; implementation_name != 'pypy' and os_name == 'nt' and extra == 'dev'\n  - wheel ; implementation_name != 'pypy' and os_name == 'nt' and extra == 'dev'\n  - wmi ; implementation_name != 'pypy' and os_name == 'nt' and extra == 'dev'\n  - psleak ; extra == 'test'\n  - pytest ; extra == 'test'\n  - pytest-instafail ; extra == 'test'\n  - pytest-xdist ; extra == 'test'\n  - setuptools ; extra == 'test'\n  - pywin32 ; implementation_name != 'pypy' and os_name == 'nt' and extra == 'test'\n  - wheel ; implementation_name != 'pypy' and os_name == 'nt' and extra == 'test'\n  - wmi ; implementation_name != 'pypy' and os_name == 'nt' and extra == 'test'\n  requires_python: '>=3.6'\n- pypi: https://files.pythonhosted.org/packages/b7/d5/01ea71591a29e88926582e3ca7ed32f8b933e9ebc99187a7ab100587242d/pint-0.26.2-py3-none-any.whl\n  name: pint\n  version: 0.26.2\n  sha256: c94124cdb19baa1a84bb65c8bb9a620a9636b9b9cd80f32f30ad7ff795ea2eb8\n  requires_dist:\n  - flexcache>=0.3\n  - flexparser>=0.4\n  - platformdirs>=2.1.0\n  - typing-extensions>=4.0.0\n  - babel ; extra == 'all'\n  - dask<2025.3.0 ; extra == 'all'\n  - matplotlib ; extra == 'all'\n  - numpy>=2.0.0 ; extra == 'all'\n  - optype[numpy] ; extra == 'all'\n  - pint-pandas>=0.3 ; extra == 'all'\n  - scipy ; extra == 'all'\n  - uncertainties>=3.1.6 ; extra == 'all'\n  - xarray ; extra == 'all'\n  - babel ; extra == 'babel'\n  - pytest ; extra == 'codspeed'\n  - pytest-benchmark ; extra == 'codspeed'\n  - pytest-codspeed ; extra == 'codspeed'\n  - pytest-cov ; extra == 'codspeed'\n  - pytest-mpl ; extra == 'codspeed'\n  - pytest-subtests ; extra == 'codspeed'\n  - dask<2025.3.0 ; extra == 'dask'\n  - babel ; extra == 'docs'\n  - commonmark==0.8.1 ; extra == 'docs'\n  - currencyconverter ; extra == 'docs'\n  - dask[complete]<2025.3.0 ; extra == 'docs'\n  - docutils ; extra == 'docs'\n  - graphviz ; extra == 'docs'\n  - ipykernel ; extra == 'docs'\n  - ipython<=8.12 ; extra == 'docs'\n  - jupyter-client ; extra == 'docs'\n  - jupyterlite-pyodide-kernel>=0.4 ; extra == 'docs'\n  - jupyterlite-sphinx>=0.20 ; extra == 'docs'\n  - matplotlib ; extra == 'docs'\n  - nbsphinx ; extra == 'docs'\n  - numba>=0.59 ; extra == 'docs'\n  - numpy<2.5 ; extra == 'docs'\n  - optype[numpy] ; extra == 'docs'\n  - pooch ; extra == 'docs'\n  - pygments>=2.4 ; extra == 'docs'\n  - recommonmark==0.5.0 ; extra == 'docs'\n  - sciform ; extra == 'docs'\n  - scipy ; extra == 'docs'\n  - serialize ; extra == 'docs'\n  - sparse ; extra == 'docs'\n  - sphinx-book-theme>=1.1.0 ; extra == 'docs'\n  - sphinx-copybutton ; extra == 'docs'\n  - sphinx-design ; extra == 'docs'\n  - sphinx>=6,<8.2 ; extra == 'docs'\n  - xarray ; extra == 'docs'\n  - matplotlib ; extra == 'matplotlib'\n  - numpy>=2.0.0 ; extra == 'numpy'\n  - optype[numpy] ; extra == 'optype'\n  - pint-pandas>=0.3 ; extra == 'pandas'\n  - scipy ; extra == 'scipy'\n  - pytest ; extra == 'test'\n  - pytest-benchmark ; extra == 'test'\n  - pytest-cov ; extra == 'test'\n  - pytest-subtests ; extra == 'test'\n  - pytest ; extra == 'test-all'\n  - pytest-benchmark ; extra == 'test-all'\n  - pytest-cov ; extra == 'test-all'\n  - pytest-mpl ; extra == 'test-all'\n  - pytest-subtests ; extra == 'test-all'\n  - pytest-mpl ; extra == 'test-mpl'\n  - uncertainties>=3.1.6 ; extra == 'uncertainties'\n  - xarray ; extra == 'xarray'\n  requires_python: '>=3.12'\n- pypi: https://files.pythonhosted.org/packages/b8/5e/bdc1d849bea14c735c8a9f467c7b807e6618b63a7dba2e90bee43a122492/wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\n  name: wcwidth\n  version: 0.9.6\n  sha256: d71521ccee1bf117a6cc7d1fed8c8d926e908e5b8cda9bc6f84fef386be7233b\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/b8/90/2b3fd67ee273163faeda6d514be70b5596eaa0fd77b60ffc294ad0b34f5f/matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\n  name: matplotlib\n  version: 3.11.2\n  sha256: df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27\n  requires_dist:\n  - contourpy>=1.0.1\n  - cycler>=0.10\n  - fonttools>=4.28.2\n  - kiwisolver>=1.3.1\n  - numpy>=1.25\n  - packaging>=20.0\n  - pillow>=9\n  - pyparsing>=3\n  - python-dateutil>=2.7\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/b8/ca/3c0cac73bd9d75606812cc1a2423828d7a8e2814f548f069443b1e3adba7/ewoksorange-6.0.0rc9-py3-none-any.whl\n  name: ewoksorange\n  version: 6.0.0rc9\n  sha256: 557e4cd456e1d84b919e8db534f4b8e7325879d37214dd5351f97e5c5dd02832\n  requires_dist:\n  - ewokscore>=5.1.0rc9\n  - orange-canvas-core>=0.1.35\n  - orange-widget-base>=4.22.0\n  - pebble>=5.1\n  - importlib-resources ; python_full_version < '3.9'\n  - importlib-metadata ; python_full_version < '3.10'\n  - backports-strenum ; python_full_version < '3.11'\n  - packaging\n  - silx[full-no-qt]\n  - defusedxml\n  - pyqt6 ; extra == 'full'\n  - ewoksorange[full] ; extra == 'test'\n  - pytest>=7 ; extra == 'test'\n  - pytest-timeout ; extra == 'test'\n  - ewoksorange[test] ; extra == 'dev'\n  - ruff>=0.16.0 ; extra == 'dev'\n  - ewoksorange[test] ; extra == 'doc'\n  - sphinx>=4.5 ; extra == 'doc'\n  - sphinx-autodoc-typehints>=1.16 ; extra == 'doc'\n  - sphinx-design ; extra == 'doc'\n  - sphinx-togglebutton ; extra == 'doc'\n  - pydata-sphinx-theme ; extra == 'doc'\n  - sphinx-copybutton ; extra == 'doc'\n  - sphinxcontrib-mermaid ; extra == 'doc'\n  - bottleneck<1.4.1 ; python_full_version < '3.9' and extra == 'orange'\n  - orange3>=3.36.0 ; extra == 'orange'\n  - chardet<7 ; extra == 'orange'\n  - oasys2>=0.0.55 ; extra == 'oasys2'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/ba/5e/f81d7eb69048a5216b28b32f24c85f4ec6d3502cef7e2ebcb968b6a8e1fb/fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\n  name: fonttools\n  version: 4.69.1\n  sha256: b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118\n  requires_dist:\n  - scipy ; platform_python_implementation != 'PyPy' and extra == 'avar'\n  - contourpy ; extra == 'avar'\n  - lxml>=4.0 ; extra == 'lxml'\n  - brotli>=1.2.1 ; platform_python_implementation == 'CPython' and extra == 'woff'\n  - brotlicffi>=1.2.1.0 ; platform_python_implementation != 'CPython' and extra == 'woff'\n  - zopfli>=0.1.4 ; extra == 'woff'\n  - unicodedata2>=18.0.0 ; python_full_version < '3.16' and extra == 'unicode'\n  - lz4>=1.7.4.2 ; extra == 'graphite'\n  - scipy ; platform_python_implementation != 'PyPy' and extra == 'interpolatable'\n  - munkres ; platform_python_implementation == 'PyPy' and extra == 'interpolatable'\n  - pycairo ; extra == 'interpolatable'\n  - matplotlib ; extra == 'plot'\n  - sympy ; extra == 'symfont'\n  - xattr ; sys_platform == 'darwin' and extra == 'type1'\n  - skia-pathops>=0.5.0 ; extra == 'pathops'\n  - uharfbuzz>=0.45.0 ; extra == 'repacker'\n  - scipy ; platform_python_implementation != 'PyPy' and extra == 'all'\n  - contourpy ; extra == 'all'\n  - lxml>=4.0 ; extra == 'all'\n  - brotli>=1.2.1 ; platform_python_implementation == 'CPython' and extra == 'all'\n  - brotlicffi>=1.2.1.0 ; platform_python_implementation != 'CPython' and extra == 'all'\n  - zopfli>=0.1.4 ; extra == 'all'\n  - unicodedata2>=18.0.0 ; python_full_version < '3.16' and extra == 'all'\n  - lz4>=1.7.4.2 ; extra == 'all'\n  - scipy ; platform_python_implementation != 'PyPy' and extra == 'all'\n  - munkres ; platform_python_implementation == 'PyPy' and extra == 'all'\n  - pycairo ; extra == 'all'\n  - matplotlib ; extra == 'all'\n  - sympy ; extra == 'all'\n  - xattr ; sys_platform == 'darwin' and extra == 'all'\n  - skia-pathops>=0.5.0 ; extra == 'all'\n  - uharfbuzz>=0.45.0 ; extra == 'all'\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl\n  name: packaging\n  version: '26.4'\n  sha256: 81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/bb/45/32a4b57ff351213094a533067db1846494db9bba5f3348b75223b94f3d22/pytools-2026.1.1-py3-none-any.whl\n  name: pytools\n  version: 2026.1.1\n  sha256: 1f6d9a39c871b6dc761893373792f10b67886c83e38f2aa09b66e11f8c021436\n  requires_dist:\n  - platformdirs>=2.2\n  - siphash24>=1.6\n  - typing-extensions>=4.5\n  - numpy>=1.6 ; extra == 'numpy'\n  - basedpyright ; extra == 'test'\n  - optype ; extra == 'test'\n  - pytest ; extra == 'test'\n  - ruff ; extra == 'test'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\n  name: pydantic-core\n  version: 2.50.5\n  sha256: 470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d\n  requires_dist:\n  - typing-extensions>=4.16.0\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/be/c7/71eb0d51cdcbb63b857c931aa4e9218b078b5d9f8ecd383b234f28fe7b0f/jedi-0.20.1-py2.py3-none-any.whl\n  name: jedi\n  version: 0.20.1\n  sha256: 0fb16d86c4a4c73c37ba518c77419975e30fcc620658a8d14fbb5720cdd34142\n  requires_dist:\n  - parso>=0.8.7,<0.9.0\n  - django ; extra == 'dev'\n  - attrs ; extra == 'dev'\n  - colorama ; extra == 'dev'\n  - docopt ; extra == 'dev'\n  - flake8==7.1.2 ; extra == 'dev'\n  - pytest<9.0.0 ; extra == 'dev'\n  - types-setuptools==80.9.0.20250529 ; extra == 'dev'\n  - typing-extensions ; extra == 'dev'\n  - zuban==0.7.0 ; extra == 'dev'\n  - jinja2==3.1.6 ; extra == 'docs'\n  - markupsafe==3.0.3 ; extra == 'docs'\n  - pygments==2.20.0 ; extra == 'docs'\n  - sphinx==9.1.0 ; extra == 'docs'\n  - alabaster==1.0.0 ; extra == 'docs'\n  - babel==2.18.0 ; extra == 'docs'\n  - certifi==2026.4.22 ; extra == 'docs'\n  - charset-normalizer==3.4.7 ; extra == 'docs'\n  - docutils==0.22.4 ; extra == 'docs'\n  - idna==3.13 ; extra == 'docs'\n  - imagesize==2.0.0 ; extra == 'docs'\n  - iniconfig==2.3.0 ; extra == 'docs'\n  - packaging==26.2 ; extra == 'docs'\n  - pluggy==1.6.0 ; extra == 'docs'\n  - pytest==9.0.3 ; extra == 'docs'\n  - requests==2.33.1 ; extra == 'docs'\n  - roman-numerals==4.1.0 ; extra == 'docs'\n  - snowballstemmer==3.0.1 ; extra == 'docs'\n  - sphinx-rtd-theme==3.1.0 ; extra == 'docs'\n  - sphinxcontrib-applehelp==2.0.0 ; extra == 'docs'\n  - sphinxcontrib-devhelp==2.0.0 ; extra == 'docs'\n  - sphinxcontrib-htmlhelp==2.1.0 ; extra == 'docs'\n  - sphinxcontrib-jquery==4.1 ; extra == 'docs'\n  - sphinxcontrib-jsmath==1.0.1 ; extra == 'docs'\n  - sphinxcontrib-qthelp==2.0.0 ; extra == 'docs'\n  - sphinxcontrib-serializinghtml==2.0.0 ; extra == 'docs'\n  - urllib3==2.6.3 ; extra == 'docs'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl\n  name: docutils\n  version: 0.23.1\n  sha256: 08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4\n  requires_python: '>=3.9'\n- pypi: https://files.pythonhosted.org/packages/c0/32/89b00b99a78026a37daab12ecb9b52853182de7854e325cd2ff80b7a6e66/ewoksutils-2.0.0rc2-py3-none-any.whl\n  name: ewoksutils\n  version: 2.0.0rc2\n  sha256: aa771757ae34f9c955987f99c8978c015f09c2462bc9ac83e4a2958a53eb9817\n  requires_dist:\n  - click ; extra == 'full'\n  - ewoksutils[full] ; extra == 'test'\n  - pytest>=7 ; extra == 'test'\n  - gevent ; extra == 'test'\n  - ewoksutils[test] ; extra == 'dev'\n  - ruff>=0.16.0 ; extra == 'dev'\n  - sphinx>=4.5 ; extra == 'doc'\n  - sphinx-autodoc-typehints>=1.16 ; extra == 'doc'\n  - pydata-sphinx-theme ; extra == 'doc'\n  - sphinx-copybutton ; extra == 'doc'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl\n  name: colorama\n  version: 0.4.6\n  sha256: 4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6\n  requires_python: '>=2.7,!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*'\n- pypi: https://files.pythonhosted.org/packages/d4/2b/04b8a15f3a1c77bc79ddf5c73875327f34b4fa75982df2b76e45e402d364/asttokens-3.0.2-py3-none-any.whl\n  name: asttokens\n  version: 3.0.2\n  sha256: 9da13157f5b28becde0bd374fc677dcd3c290614264eff096f167c469cd9f933\n  requires_dist:\n  - astroid>=2,<5 ; extra == 'astroid'\n  - astroid>=2,<5 ; extra == 'test'\n  - pytest<9.0 ; extra == 'test'\n  - pytest-cov ; extra == 'test'\n  - pytest-xdist ; extra == 'test'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/d6/9e/95db6824c9d51b49a8555fa7f4c023f57219f500a3beac3c11fdff282a4d/ewoks-7.0.0rc2-py3-none-any.whl\n  name: ewoks\n  version: 7.0.0rc2\n  sha256: eb7667e7380da3e17cfc460052a5d2112ea6281f7b8a4df67bd0bf99bc99c828\n  requires_dist:\n  - ewokscore>=5.1.0rc7,<6\n  - ewoksutils>=2.0.0rc1,<3\n  - tabulate\n  - importlib-resources ; python_full_version < '3.9'\n  - ewoksdask>=3,<4 ; extra == 'dask'\n  - ewoksppf>=3,<4 ; extra == 'ppf'\n  - ewoksorange>=6.0.0rc6,<7 ; extra == 'orange'\n  - pyicat-plus ; extra == 'esrf-data-portal'\n  - ewokscore[notebooks] ; extra == 'notebooks'\n  - ewoksutils[test] ; extra == 'test'\n  - ewoks[dask] ; extra == 'test'\n  - ewoks[ppf] ; extra == 'test'\n  - ewoks[orange] ; extra == 'test'\n  - ewoks[esrf-data-portal] ; extra == 'test'\n  - pytest>=7 ; extra == 'test'\n  - testbook ; extra == 'test'\n  - ipykernel ; extra == 'test'\n  - importlib-resources ; extra == 'test'\n  - pyqt5 ; extra == 'test'\n  - defusedxml ; extra == 'test'\n  - ewoks[test] ; extra == 'dev'\n  - ruff>=0.16.0 ; extra == 'dev'\n  - ewoks[test] ; extra == 'doc'\n  - sphinx>=4.5 ; extra == 'doc'\n  - docutils<0.22 ; extra == 'doc'\n  - sphinx-autodoc-typehints>=1.16 ; extra == 'doc'\n  - ipykernel ; extra == 'doc'\n  - nbsphinx ; extra == 'doc'\n  - nbsphinx-link ; extra == 'doc'\n  - pydata-sphinx-theme ; extra == 'doc'\n  - sphinx-argparse ; extra == 'doc'\n  - sphinx-copybutton ; extra == 'doc'\n  - sphinx-tabs ; extra == 'doc'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl\n  name: filelock\n  version: 4.3.2\n  sha256: 02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl\n  name: typing-inspection\n  version: 0.4.5\n  sha256: bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39\n  requires_dist:\n  - typing-extensions>=4.15.0\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/de/a0/dd9889ed9bf100d6d8b9d608b2689dc2a7f871f9489a0c563a8cf78c329f/pyqt5_qt5-5.15.19-py3-none-manylinux2014_x86_64.whl\n  name: pyqt5-qt5\n  version: 5.15.19\n  sha256: 31421d9c31fb29a8faee4b8b3c32658fb51a9e8c4c708075121162fa44faf80e\n- pypi: https://files.pythonhosted.org/packages/de/e4/1ba6f44e491c4eece978685230dde56b14d51a0365bc1b774ddaa94d14cd/pyopengl-3.1.10-py3-none-any.whl\n  name: pyopengl\n  version: 3.1.10\n  sha256: 794a943daced39300879e4e47bd94525280685f42dbb5a998d336cfff151d74f\n- pypi: https://files.pythonhosted.org/packages/df/64/ff35eb9e54894cf471ff4716abd3c81eb0a0626869217ce3e6ba4ccf17d7/scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n  name: scipy\n  version: 1.18.1\n  sha256: f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218\n  requires_dist:\n  - numpy>=2.0.0,<2.8\n  - pytest>=8.0.0 ; extra == 'test'\n  - pytest-cov ; extra == 'test'\n  - pytest-timeout ; extra == 'test'\n  - pytest-xdist ; extra == 'test'\n  - asv ; extra == 'test'\n  - mpmath ; extra == 'test'\n  - gmpy2 ; extra == 'test'\n  - threadpoolctl ; extra == 'test'\n  - scikit-umfpack ; extra == 'test'\n  - pooch ; extra == 'test'\n  - hypothesis>=6.30 ; extra == 'test'\n  - array-api-strict>=2.3.1 ; extra == 'test'\n  - cython ; extra == 'test'\n  - meson ; extra == 'test'\n  - ninja ; sys_platform != 'emscripten' and extra == 'test'\n  - scipy-doctest>=2.0.0 ; extra == 'test'\n  - sphinx>=5.0.0,<8.2.0 ; extra == 'doc'\n  - intersphinx-registry ; extra == 'doc'\n  - pydata-sphinx-theme>=0.15.2 ; extra == 'doc'\n  - sphinx-copybutton ; extra == 'doc'\n  - sphinx-design>=0.4.0 ; extra == 'doc'\n  - matplotlib>=3.5 ; extra == 'doc'\n  - numpydoc ; extra == 'doc'\n  - jupytext ; extra == 'doc'\n  - myst-nb>=1.2.0 ; extra == 'doc'\n  - pooch ; extra == 'doc'\n  - jupyterlite-sphinx>=0.19.1 ; extra == 'doc'\n  - jupyterlite-pyodide-kernel ; extra == 'doc'\n  - linkify-it-py ; extra == 'doc'\n  - tabulate ; extra == 'doc'\n  - click<8.3.0 ; extra == 'dev'\n  - spin ; extra == 'dev'\n  - mypy==1.19.1 ; extra == 'dev'\n  - pyrefly==0.63.0 ; extra == 'dev'\n  - typing-extensions ; extra == 'dev'\n  - types-psutil ; extra == 'dev'\n  - pycodestyle ; extra == 'dev'\n  - ruff>=0.12.0 ; extra == 'dev'\n  - cython-lint>=0.12.2 ; extra == 'dev'\n  requires_python: '>=3.12'\n- pypi: https://files.pythonhosted.org/packages/e5/84/0ce4cd946f6e958428c87d5accac35df70f81607e45ba4919947d0762d63/qasync-0.28.0-py3-none-any.whl\n  name: qasync\n  version: 0.28.0\n  sha256: 21faba8d047c717008378f5ac29ea58c32a8128528629e4afd57c59b768dba0f\n  requires_dist:\n  - mypy>=1.0 ; extra == 'typing'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/e5/ee/32ea4b9a3265b288cc30170e31c8878090255276751c45f6f0a1d6c76dd3/silx-3.1.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl\n  name: silx\n  version: 3.1.3\n  sha256: 999290c2a49b2e73353de119861cdfd369a020ff0b85312187865b2c78944be7\n  requires_dist:\n  - numpy\n  - packaging\n  - h5py>=3\n  - fabio\n  - pydantic>=2\n  - filelock\n  - pyopencl ; extra == 'opencl'\n  - mako ; extra == 'opencl'\n  - silx[opencl] ; extra == 'full-no-qt'\n  - qtconsole ; extra == 'full-no-qt'\n  - matplotlib>=3.6 ; extra == 'full-no-qt'\n  - pyopengl ; extra == 'full-no-qt'\n  - python-dateutil ; extra == 'full-no-qt'\n  - scipy ; extra == 'full-no-qt'\n  - pooch ; extra == 'full-no-qt'\n  - pillow ; extra == 'full-no-qt'\n  - pint ; extra == 'full-no-qt'\n  - hdf5plugin ; extra == 'full-no-qt'\n  - qtawesome ; extra == 'full-no-qt'\n  - silx[full-no-qt] ; extra == 'full'\n  - pyside6>=6.5 ; extra == 'full'\n  - h5pyd>=0.20.0 ; extra == 'h5pyd'\n  - silx[full] ; extra == 'doc'\n  - sphinx ; extra == 'doc'\n  - sphinx-autodoc-typehints ; extra == 'doc'\n  - sphinx-copybutton ; extra == 'doc'\n  - sphinx-design ; extra == 'doc'\n  - pydata-sphinx-theme ; extra == 'doc'\n  - nbsphinx ; extra == 'doc'\n  - pandoc ; extra == 'doc'\n  - silx[full,h5pyd] ; extra == 'test'\n  - bitshuffle ; extra == 'test'\n  - imageio[tifffile] ; extra == 'test'\n  - pytest ; extra == 'test'\n  - pytest-xvfb ; extra == 'test'\n  - pytest-cov ; extra == 'test'\n  - pytest-mock ; extra == 'test'\n  - pytest-httpserver ; extra == 'test'\n  - silx[doc,full,test] ; extra == 'dev'\n  - build ; extra == 'dev'\n  - wheel ; extra == 'dev'\n  - meson-python ; extra == 'dev'\n  - ninja ; extra == 'dev'\n  - cython>=3.1 ; extra == 'dev'\n  - tomli>=1.0.0 ; python_full_version < '3.11' and extra == 'dev'\n  - ruff ; extra == 'dev'\n  - pyinstaller>=6.0.0 ; sys_platform == 'win32' and extra == 'dev'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\n  name: pillow\n  version: 13.0.0\n  sha256: 42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca\n  requires_dist:\n  - furo ; extra == 'docs'\n  - olefile ; extra == 'docs'\n  - sphinx>=8.2 ; extra == 'docs'\n  - sphinx-autobuild ; extra == 'docs'\n  - sphinx-copybutton ; extra == 'docs'\n  - sphinx-inline-tabs ; extra == 'docs'\n  - sphinxext-opengraph ; extra == 'docs'\n  - olefile ; extra == 'fpx'\n  - olefile ; extra == 'mic'\n  - arro3-compute ; extra == 'test-arrow'\n  - arro3-core ; extra == 'test-arrow'\n  - nanoarrow ; extra == 'test-arrow'\n  - pyarrow ; extra == 'test-arrow'\n  - coverage>=7.4.2 ; extra == 'tests'\n  - defusedxml ; extra == 'tests'\n  - markdown2 ; extra == 'tests'\n  - olefile ; extra == 'tests'\n  - packaging ; extra == 'tests'\n  - psutil ; (sys_platform == 'darwin' and extra == 'tests') or (sys_platform == 'linux' and extra == 'tests')\n  - pytest ; extra == 'tests'\n  - pytest-cov ; extra == 'tests'\n  - pytest-timeout ; extra == 'tests'\n  - pytest-xdist ; extra == 'tests'\n  - setuptools ; extra == 'tests'\n  - trove-classifiers>=2024.10.12 ; extra == 'tests'\n  - defusedxml ; extra == 'xmp'\n  requires_python: '>=3.11'\n- pypi: https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl\n  name: cycler\n  version: 0.12.1\n  sha256: 85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30\n  requires_dist:\n  - ipython ; extra == 'docs'\n  - matplotlib ; extra == 'docs'\n  - numpydoc ; extra == 'docs'\n  - sphinx ; extra == 'docs'\n  - pytest ; extra == 'tests'\n  - pytest-cov ; extra == 'tests'\n  - pytest-xdist ; extra == 'tests'\n  requires_python: '>=3.8'\n- pypi: https://files.pythonhosted.org/packages/e7/e7/80988e32bf6f73919a113473a604f5a8f09094de312b9d52b79c2df7612b/jupyter_core-5.9.1-py3-none-any.whl\n  name: jupyter-core\n  version: 5.9.1\n  sha256: ebf87fdc6073d142e114c72c9e29a9d7ca03fad818c5d300ce2adc1fb0743407\n  requires_dist:\n  - platformdirs>=2.5\n  - traitlets>=5.3\n  - intersphinx-registry ; extra == 'docs'\n  - myst-parser ; extra == 'docs'\n  - pydata-sphinx-theme ; extra == 'docs'\n  - sphinx-autodoc-typehints ; extra == 'docs'\n  - sphinxcontrib-spelling ; extra == 'docs'\n  - traitlets ; extra == 'docs'\n  - ipykernel ; extra == 'test'\n  - pre-commit ; extra == 'test'\n  - pytest-cov ; extra == 'test'\n  - pytest-timeout ; extra == 'test'\n  - pytest<9 ; extra == 'test'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/e8/cf/22794a399d99480486120e26e879ef008e21f5e85274c2ed591d568bb326/cattrs-26.2.1-py3-none-any.whl\n  name: cattrs\n  version: 26.2.1\n  sha256: a12aaa3453dc8f633a815293179f08b7421ed18d2575c459c3c736f840beac24\n  requires_dist:\n  - attrs>=25.4.0\n  - exceptiongroup>=1.1.1 ; python_full_version < '3.11'\n  - typing-extensions>=4.14.0\n  - pymongo>=4.4.0 ; extra == 'bson'\n  - cbor2>=5.4.6 ; extra == 'cbor2'\n  - msgpack>=1.0.5 ; extra == 'msgpack'\n  - msgspec>=0.21.1 ; implementation_name == 'cpython' and extra == 'msgspec'\n  - orjson>=3.11.3 ; implementation_name == 'cpython' and extra == 'orjson'\n  - pyyaml>=6.0 ; extra == 'pyyaml'\n  - tomlkit>=0.11.8 ; extra == 'tomlkit'\n  - tomli-w>=1.1.0 ; extra == 'tomllib'\n  - tomli>=1.1.0 ; python_full_version < '3.11' and extra == 'tomllib'\n  - ujson>=5.10.0 ; extra == 'ujson'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/f1/7b/ce1eafaf1a76852e2ec9b22edecf1daa58175c090266e9f6c64afcd81d91/stack_data-0.6.3-py3-none-any.whl\n  name: stack-data\n  version: 0.6.3\n  sha256: d5558e0c25a4cb0853cddad3d77da9891a08cb85dd9f9f91b9f8cd66e511e695\n  requires_dist:\n  - executing>=1.2.0\n  - asttokens>=2.1.0\n  - pure-eval\n  - pytest ; extra == 'tests'\n  - typeguard ; extra == 'tests'\n  - pygments ; extra == 'tests'\n  - littleutils ; extra == 'tests'\n  - cython ; extra == 'tests'\n- pypi: https://files.pythonhosted.org/packages/f6/9f/058361d04768c7c6f628a61acf34bfbfdc97bb2c9f53571d985024f7f51e/orange_widget_base-4.29.0-py3-none-any.whl\n  name: orange-widget-base\n  version: 4.29.0\n  sha256: e3fa1217f1549dbf2b66b579432498252fd09a4b0ffcef01a46aaf18907c70f5\n  requires_dist:\n  - matplotlib\n  - pyqtgraph\n  - anyqt>=0.1.0\n  - typing-extensions>=3.7.4.3\n  - orange-canvas-core>=0.2a0.dev0,<0.3a0\n  - appnope ; sys_platform == 'darwin'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/f8/a1/2457d9ae8c3389ed1170ec780fa5f1fe2351dfc15aa5504b7f4eac16ec5b/orange_canvas_core-0.2.10-py3-none-any.whl\n  name: orange-canvas-core\n  version: 0.2.10\n  sha256: 5af5c97ea646af8b2ee9160c7b40eb4f4fb16a84378de4c1403689d84d9f628b\n  requires_dist:\n  - anyqt>=0.2.0\n  - docutils\n  - commonmark>=0.8.1\n  - requests\n  - requests-cache\n  - pip>=18.0\n  - dictdiffer\n  - qasync>=0.10.0\n  - typing-extensions\n  - packaging\n  - numpy\n  - truststore\n  - sphinx ; extra == 'docbuild'\n  - sphinx-rtd-theme ; extra == 'docbuild'\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/fc/f4/dadfec469313c7f428efa7e84b4aba9732f813c13ea7131a24b7b008ef57/kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\n  name: kiwisolver\n  version: 1.5.1\n  sha256: 34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38\n  requires_python: '>=3.10'\n- pypi: https://files.pythonhosted.org/packages/fe/5e/3be305568fe5f34448807976dc82fc151d76c3e0e03958f34770286278c1/flexparser-0.4-py3-none-any.whl\n  name: flexparser\n  version: '0.4'\n  sha256: 3738b456192dcb3e15620f324c447721023c0293f6af9955b481e91d00179846\n  requires_dist:\n  - typing-extensions\n  - pytest ; extra == 'test'\n  - pytest-mpl ; extra == 'test'\n  - pytest-cov ; extra == 'test'\n  - pytest-subtests ; extra == 'test'\n  requires_python: '>=3.9'\n"
+        }
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "sum1",
+      "task_type": "class",
+      "task_identifier": "ewokscore.tests.examples.tasks.sumtask.SumTask",
+      "default_inputs": [
+        {
+          "name": "a",
+          "value": 1
+        },
+        {
+          "name": "b",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "sum2",
+      "task_type": "class",
+      "task_identifier": "ewokscore.tests.examples.tasks.sumtask.SumTask",
+      "default_inputs": [
+        {
+          "name": "b",
+          "value": 3
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "target": "sum2",
+      "source": "sum1",
+      "data_mapping": [
+        {
+          "source_output": "result",
+          "target_input": "a"
+        }
+      ]
+    }
+  ],
+  "__ewoks_serialize__": {
+    "serializer": null,
+    "serializer_version": "1.0.0"
+  }
+}

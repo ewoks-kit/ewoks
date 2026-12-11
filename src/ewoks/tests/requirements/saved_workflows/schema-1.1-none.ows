@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="saved" description="">
+	<nodes>
+		<node id="0" name="OWSumTask" qualified_name="orangecontrib.ewoksdemo.sumtask.OWSumTask" project_name="ewoksorange" version="" title="sum1" position="(0.0, 0.0)" />
+		<node id="1" name="OWSumTask" qualified_name="orangecontrib.ewoksdemo.sumtask.OWSumTask" project_name="ewoksorange" version="" title="sum2" position="(0.0, 0.0)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="A + B" sink_channel="A" enabled="true" source_channel_id="0" sink_channel_id="1" />
+	</links>
+	<annotations />
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="literal">{'_ewoks_default_inputs': {'a': 1, 'b': 2}, '_ewoks_varinfo': {}, '_ewoks_execinfo': {}, '_ewoks_task_options': {}}</properties>
+		<properties node_id="1" format="literal">{'_ewoks_default_inputs': {'b': 3}, '_ewoks_varinfo': {}, '_ewoks_execinfo': {}, '_ewoks_task_options': {}}</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>
