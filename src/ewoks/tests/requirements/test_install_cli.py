@@ -13,6 +13,7 @@ from typing import Optional
 
 import pytest
 from ewokscore.requirements import environment_name
+from ewokscore.requirements import find_environment
 from ewokscore.requirements.environment import EWOKS_ENVIRONMENTS_ROOT
 from ewokscore.requirements.environment import Environment
 from ewokscore.tests.requirements.managers import ManagerCase
@@ -90,7 +91,7 @@ def test_install_with_files(fast_manager_case, env_root):
     )
 
     with _install(_graph(requirements), fast_manager_case, env_root) as location:
-        assert_installed(Environment.from_location(location), DISTRIBUTIONS)
+        assert_installed(find_environment(location), DISTRIBUTIONS)
 
 
 def test_install_without_files(fast_manager_case, env_root):
@@ -99,14 +100,14 @@ def test_install_without_files(fast_manager_case, env_root):
     )
 
     with _install(_graph(requirements), fast_manager_case, env_root) as location:
-        assert_installed(Environment.from_location(location), DISTRIBUTIONS)
+        assert_installed(find_environment(location), DISTRIBUTIONS)
 
 
 def test_install_legacy_requirements_list(fast_manager_case, env_root):
     requirements = REQUIREMENTS
 
     with _install(_graph(requirements), fast_manager_case, env_root) as location:
-        assert_installed(Environment.from_location(location), DISTRIBUTIONS)
+        assert_installed(find_environment(location), DISTRIBUTIONS)
 
 
 def test_install_without_requirements(fast_manager_case, env_root):
@@ -130,7 +131,7 @@ def test_install_without_requirements(fast_manager_case, env_root):
     }
 
     with _install(graph, fast_manager_case, env_root) as location:
-        assert Environment.from_location(location).distribution_version("six")
+        assert find_environment(location).distribution_version("six")
 
 
 def test_install_with_ewoks(fast_manager_case, env_root):
@@ -140,9 +141,7 @@ def test_install_with_ewoks(fast_manager_case, env_root):
 
     subprocess.check_call(argv)  # noqa: S603 - Trusted test command
 
-    environment = Environment.from_location(
-        _location(graph, fast_manager_case, env_root)
-    )
+    environment = find_environment(_location(graph, fast_manager_case, env_root))
     assert environment.distribution_version("ewoks")
     assert_installed(environment, DISTRIBUTIONS)
 
@@ -153,7 +152,7 @@ def test_install_env_name(fast_manager_case, env_root):
 
     with _install(graph, fast_manager_case, env_root, env_name="myenv") as location:
         assert location == env_root / "myenv"
-        assert_installed(Environment.from_location(location), DISTRIBUTIONS)
+        assert_installed(find_environment(location), DISTRIBUTIONS)
 
 
 @pytest.mark.parametrize("native_dirs", [False, True])
@@ -161,18 +160,18 @@ def test_install_default_location(
     fast_manager_case, isolated_home, native_dirs, tmp_path, monkeypatch
 ):
     """Without a root directory the environment is created in ~/.ewoks/envs or,
-    with `--native-dirs`, where the package manager creates environments."""
-    # The directory in which pip-venv, uv and pixi create environments
+    with `--native-dirs`, in the current directory (conda is not a fast package
+    manager)."""
     monkeypatch.chdir(tmp_path)
     if native_dirs:
-        root = fast_manager_case.manager().environments_root()
+        root = tmp_path
     else:
         root = isolated_home / ".ewoks" / "envs"
     graph = _graph(REQUIREMENTS, graph_id=f"{_GRAPH_ID}_{fast_manager_case.NAME}")
 
     with _install(graph, fast_manager_case, native_dirs=native_dirs) as location:
         assert location.parent == root
-        assert_installed(Environment.from_location(location), DISTRIBUTIONS)
+        assert_installed(find_environment(location), DISTRIBUTIONS)
 
 
 def test_default_location_without_workflow_id(fast_manager_case, isolated_home):
@@ -197,7 +196,7 @@ def test_install_existing_environment(fast_manager_case, env_root):
 
         _run_install(graph, fast_manager_case, env_root, clean=True)
         assert not marker.exists()
-        assert_installed(Environment.from_location(location), DISTRIBUTIONS)
+        assert_installed(find_environment(location), DISTRIBUTIONS)
 
 
 def test_clean_without_environment(fast_manager_case, env_root):
