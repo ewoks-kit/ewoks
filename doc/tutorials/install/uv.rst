@@ -15,7 +15,7 @@ Install uv
 
         .. code-block:: bash
 
-            export UV_INSTALL_DIR=$HOME/.local/uv/bin  # default location
+            export UV_INSTALL_DIR=$HOME/.local/bin  # default when XDG_BIN_HOME and XDG_DATA_HOME are unset
             curl -LsSf https://astral.sh/uv/install.sh | INSTALLER_NO_MODIFY_PATH=1 sh
             export PATH=$UV_INSTALL_DIR:$PATH
 
@@ -23,7 +23,7 @@ Install uv
 
         .. code-block:: bash
 
-            export UV_INSTALL_DIR=$HOME/.local/uv/bin  # default location
+            export UV_INSTALL_DIR=$HOME/.local/bin  # default when XDG_BIN_HOME and XDG_DATA_HOME are unset
             curl -LsSf https://astral.sh/uv/install.sh | INSTALLER_NO_MODIFY_PATH=1 sh
             export PATH=$UV_INSTALL_DIR:$PATH
 
@@ -31,7 +31,7 @@ Install uv
 
         .. code-block:: powershell
 
-            $env:UV_INSTALL_DIR = "$env:USERPROFILE\.local\uv\bin"  # default location
+            $env:UV_INSTALL_DIR = "$env:USERPROFILE\.local\bin"  # default location
             irm https://astral.sh/uv/install.ps1 | iex
             $env:PATH = "$env:UV_INSTALL_DIR;$env:PATH"
 

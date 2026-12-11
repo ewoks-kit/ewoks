@@ -56,7 +56,7 @@ Install with ewoks
 
 Without ``--yes``, ``ewoks install`` lists the packages it will install and asks you to confirm the installation. ``--env-root`` creates the environment in the given directory. Without it, ``ewoks install`` creates the environment where the :term:`package manager` creates named environments.
 
-When the installation is done, three commands are printed: one to start the python interpreter of the new environment, one to execute the :term:`workflow` in it and one to remove the environment.
+When the installation is done, three commands are printed: one to start the python interpreter of the new environment, one to execute the :term:`workflow` in it and one to remove the environment. This example output is for pip-venv. The python interpreter is in ``demo/.venv`` for uv and poetry and in ``demo/.pixi/envs/default`` for pixi.
 
 .. code-block:: text
 
