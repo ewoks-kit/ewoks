@@ -111,7 +111,7 @@ jobs:
   # branch protection never needs updating when jobs/matrix entries change.
   ci-gate:
     name: CI gate
-    needs: [build, tests, checks, docs]
+    needs: [build, tests, tests-package-manager-install, checks, docs]
     if: always()
     runs-on: ubuntu-latest
     steps:
