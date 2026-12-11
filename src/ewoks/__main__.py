@@ -15,6 +15,7 @@ from typing import Literal
 from typing import Optional
 from typing import Union
 
+from ewokscore.requirements import find_environment
 from ewokscore.requirements.environment import Environment
 from ewoksutils.cli_utils import cli_cancel_utils
 from ewoksutils.cli_utils import cli_execute_utils
@@ -260,10 +261,7 @@ def _install_summary(
 def _remove_command(environment: Environment) -> str:
     """Shell command that removes a python environment, also when the package
     manager keeps it outside its location: PowerShell on Windows."""
-    paths = [environment.location]
-    prefix = environment.prefix
-    if prefix != environment.location and environment.location not in prefix.parents:
-        paths.append(prefix)
+    paths = environment.directories
     if sys.platform == "win32":
         quoted = ", ".join(_powershell_quote(str(path)) for path in paths)
         return f"Remove-Item -Recurse -Force {quoted}"
@@ -303,7 +301,7 @@ def command_in_environment(
     location: str, argv: List[str], shell: bool = False
 ) -> Literal[0, 1]:
     """Run the command in another python environment."""
-    environment = Environment.from_location(location)
+    environment = find_environment(location)
     # Flush so that this line comes before the output of the subprocess
     print(f"Running in the python environment {environment.prefix}", flush=True)
     arguments = _remove_option(argv[1:], "--env")
