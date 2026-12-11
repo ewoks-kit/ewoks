@@ -44,10 +44,19 @@ def install_arguments(
             ["--env-root"],
             type=str,
             help=(
-                "Directory in which the python environment is created. Default: the "
-                "directory in which the package manager creates environments "
-                f"('{EWOKS_ENVIRONMENTS_ROOT}' for package managers that do not have "
-                "one)."
+                "Directory in which the python environment is created. Default: "
+                f"'{EWOKS_ENVIRONMENTS_ROOT}'."
+            ),
+        ),
+        CLIArg(
+            "native_dirs",
+            ["--native-dirs"],
+            action="store_true",
+            help=(
+                "Without '--env-root': the package manager decides where the "
+                "python environment is (a named environment for conda, the "
+                "current directory for the others) instead of "
+                f"'{EWOKS_ENVIRONMENTS_ROOT}'."
             ),
         ),
         CLIArg(
