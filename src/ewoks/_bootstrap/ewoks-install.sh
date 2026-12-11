@@ -19,6 +19,7 @@
 #
 # The bootstrap environments are cached in ~/.ewoks/bootstrap/<manager>/<name>
 # where the name is, for example, `ewoks=7.0.0@ewokscore=5.1.0@python=3.12`.
+# With --native-dirs the package manager decides where they are cached.
 set -eu
 
 usage() {
@@ -46,7 +47,8 @@ Options of this script:
                            Default: ~/.ewoks/bootstrap
   --install-package-manager
                            A flag without a value. Install the package manager
-                           in DIR/package-managers when it is not installed.
+                           in DIR/package-managers when it is not installed,
+                           also with --native-dirs.
                            Requires --package-manager-name.
   -h, --help               Show this help. After WORKFLOW: show the help of
                            'ewoks install'.
@@ -61,6 +63,12 @@ Options of this script and of 'ewoks install':
                            Command that runs the package manager, for example
                            'python3.12' for pip-venv.
                            Requires --package-manager-name.
+  --native-dirs            A flag without a value. Create the environments
+                           where the package manager creates them by default
+                           instead of in ~/.ewoks: a named environment for
+                           conda and a directory in the current directory for
+                           the other package managers. --bootstrap-dir has
+                           precedence for the bootstrap environment.
 EOF
 }
 
@@ -289,7 +297,8 @@ install_manager() {
 parse_arguments() {
     install_package_manager=0
     custom_requirements="" # Quoted for the shell
-    root=$HOME/.ewoks/bootstrap
+    root=""
+    native_dirs=0
     manager=""
     manager_command=""
     workflow=""
@@ -312,6 +321,13 @@ parse_arguments() {
                 ;;
             --install-package-manager=*)
                 die "--install-package-manager takes no value (see --package-manager-name)"
+                ;;
+            --native-dirs)
+                native_dirs=1
+                forwarded="$forwarded $arg"
+                ;;
+            --native-dirs=*)
+                die "--native-dirs takes no value"
                 ;;
             --bootstrap-requirement)
                 [ $# -gt 0 ] || die "$arg requires a value"
@@ -360,6 +376,11 @@ parse_arguments() {
     done
     custom_requirements=${custom_requirements# }
     forwarded=${forwarded# }
+    # Without a root, the package manager decides where the bootstrap environment is
+    managers_dir=${root:-$HOME/.ewoks/bootstrap}/package-managers
+    if [ -z "$root" ] && [ "$native_dirs" = 0 ]; then
+        root=$HOME/.ewoks/bootstrap
+    fi
 
     if [ -z "$workflow" ]; then
         usage >&2
@@ -464,7 +485,7 @@ ensure_manager() {
     if [ -z "$cmd" ] || [ -n "$manager_command" ] || command -v "$cmd" >/dev/null 2>&1; then
         return
     fi
-    manager_dir=$root/package-managers/$manager
+    manager_dir=$managers_dir/$manager
     executable=$(manager_executable "$manager" "$manager_dir")
     if [ ! -x "$executable" ]; then
         [ "$install_package_manager" = 1 ] ||
@@ -476,8 +497,8 @@ ensure_manager() {
     forwarded="$forwarded --package-manager-command $(quote "$cmd")"
 }
 
-# Set `python`: the interpreter of the bootstrap environment, which is created when
-# it does not exist
+# Set `python`, `location` and `remove` (the directories of the bootstrap
+# environment, quoted for the shell). The environment is created when it does not exist.
 create_bootstrap_environment() {
     # pip-venv and poetry cannot provide a python version: the interpreter decides
     env_python_version=$python_version
@@ -494,16 +515,66 @@ create_bootstrap_environment() {
             ;;
     esac
 
-    location=$root/$manager/$tag${env_python_version:+@python=$env_python_version}
-    case $manager in
-        pixi) python=$location/.pixi/envs/default/bin/python ;;
-        poetry) python=$location/.venv/bin/python ;;
-        *) python=$location/bin/python ;;
-    esac
-    if [ -x "$python" ]; then
-        return
+    bootstrap_name=$tag${env_python_version:+@python=$env_python_version}
+    if [ -n "$root" ]; then
+        location=$root/$manager/$bootstrap_name
+    else
+        # Like `ewoks install --native-dirs`
+        location=$(pwd)/$bootstrap_name
+    fi
+    if ! python=$(bootstrap_python); then
+        create_environment
+        python=$(bootstrap_python) || die "the bootstrap environment has no python interpreter"
     fi
 
+    # Without a root, conda and poetry decide where the python environment is
+    prefix=$("$python" -c 'import sys; print(sys.prefix)')
+    if [ "$manager" = conda ]; then
+        location=$prefix
+    fi
+    remove=$(quote "$location")
+    case $prefix in
+        "$location" | "$location"/*) ;;
+        *) remove="$remove $(quote "$prefix")" ;;
+    esac
+}
+
+# Python interpreter of the bootstrap environment. Fails when it does not exist.
+bootstrap_python() {
+    case $manager in
+        conda)
+            if [ -n "$root" ]; then
+                set -- --prefix "$location"
+            else
+                set -- --name "$bootstrap_name"
+            fi
+            run_manager run "$@" python -c 'import sys; print(sys.executable)' 2>/dev/null
+            ;;
+        poetry)
+            [ -f "$location/pyproject.toml" ] || return 1
+            (
+                unset VIRTUAL_ENV CONDA_PREFIX
+                run_manager -C "$location" env info --executable 2>/dev/null
+            )
+            ;;
+        pixi)
+            set -- "$location/.pixi/envs/default/bin/python"
+            [ -x "$1" ] && printf '%s' "$1"
+            ;;
+        *)
+            set -- "$location/bin/python"
+            [ -x "$1" ] && printf '%s' "$1"
+            ;;
+    esac
+}
+
+# Create the bootstrap environment in `location`, or by name for conda without a root
+create_environment() {
+    if [ "$manager" = conda ] && [ -z "$root" ]; then
+        say "Create the bootstrap environment $bootstrap_name"
+        run_manager create --yes --quiet --name "$bootstrap_name" "python${env_python_version:+=$env_python_version}" pip >&2
+        return
+    fi
     say "Create the bootstrap environment $location"
     # A previous attempt failed
     rm -rf "$location"
@@ -526,7 +597,9 @@ create_bootstrap_environment() {
             # Without its own python it runs the `python` command, which can be python 2.
             (
                 unset VIRTUAL_ENV CONDA_PREFIX
-                export POETRY_VIRTUALENVS_IN_PROJECT=true POETRY_VIRTUALENVS_USE_POETRY_PYTHON=true
+                export POETRY_VIRTUALENVS_USE_POETRY_PYTHON=true
+                # Without a root, poetry decides where the python environment is
+                [ -z "$root" ] || export POETRY_VIRTUALENVS_IN_PROJECT=true
                 run_manager -C "$location" env use "$interpreter" >&2
             )
             ;;
@@ -581,7 +654,7 @@ run_ewoks_install() {
         printf 'Bootstrap environment\n'
         printf '  Python : %s\n' "$python"
         printf '  Install: %s\n' "$(quote_all "$@")"
-        printf '  Remove : rm -rf %s' "$(quote "$location")"
+        printf '  Remove : rm -rf %s' "$remove"
     )
     export EWOKS_INSTALL_SUMMARY_HEADER
     if [ ! -t 0 ] && (exec </dev/tty) 2>/dev/null; then

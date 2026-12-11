@@ -18,6 +18,7 @@
 #
 # The bootstrap environments are cached in ~/.ewoks/bootstrap/<manager>/<name>
 # where the name is, for example, `ewoks=7.0.0@ewokscore=5.1.0@python=3.12`.
+# With --native-dirs the package manager decides where they are cached.
 #
 # Errors are thrown instead of calling `exit`, which would close the PowerShell
 # session that runs the script block. Native commands run with the "Continue"
@@ -49,7 +50,8 @@ Options of this script:
                            Default: ~/.ewoks/bootstrap
   --install-package-manager
                            A flag without a value. Install the package manager
-                           in DIR/package-managers when it is not installed.
+                           in DIR/package-managers when it is not installed,
+                           also with --native-dirs.
                            Requires --package-manager-name.
   -h, --help               Show this help. After WORKFLOW: show the help of
                            'ewoks install'.
@@ -64,6 +66,12 @@ Options of this script and of 'ewoks install':
                            Command that runs the package manager, for example
                            'python3.12' for pip-venv.
                            Requires --package-manager-name.
+  --native-dirs            A flag without a value. Create the environments
+                           where the package manager creates them by default
+                           instead of in ~/.ewoks: a named environment for
+                           conda and a directory in the current directory for
+                           the other package managers. --bootstrap-dir has
+                           precedence for the bootstrap environment.
 '@
 
 $onWindows = ($PSVersionTable.PSEdition -eq "Desktop") -or $IsWindows
@@ -108,13 +116,18 @@ function Invoke-Native([string[]]$command) {
 
 # Run a native command with additional environment variables
 function Invoke-NativeWithEnv([hashtable]$variables, [string[]]$command) {
+    Invoke-WithEnv $variables { Invoke-Native $command }
+}
+
+# Run a script block with additional environment variables
+function Invoke-WithEnv([hashtable]$variables, [scriptblock]$block) {
     $previous = @{}
     foreach ($name in $variables.Keys) {
         $previous[$name] = [Environment]::GetEnvironmentVariable($name)
         Set-EnvironmentVariable $name $variables[$name]
     }
     try {
-        Invoke-Native $command
+        & $block
     } finally {
         foreach ($name in $variables.Keys) {
             Set-EnvironmentVariable $name $previous[$name]
@@ -142,6 +155,20 @@ function Get-NativeOutput([string[]]$command) {
     $output = & $command[0] @arguments
     if ($LASTEXITCODE -ne 0) {
         throw "command failed: $($command -join ' ')"
+    }
+    return "$output".Trim()
+}
+
+# Output of a native command, or $null when it fails
+function Get-NativeOutputOrNull([string[]]$command) {
+    $ErrorActionPreference = "Continue"
+    $arguments = @()
+    if ($command.Count -gt 1) {
+        $arguments = $command[1..($command.Count - 1)]
+    }
+    $output = & $command[0] @arguments 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        return $null
     }
     return "$output".Trim()
 }
@@ -388,7 +415,8 @@ function Read-Arguments([object[]]$arguments) {
         Help = $false
         InstallPackageManager = $false
         CustomRequirements = @()
-        Root = Join-Path (Join-Path $HOME ".ewoks") "bootstrap"
+        Root = ""
+        NativeDirs = $false
         Manager = ""
         ManagerCommand = ""
         Workflow = ""
@@ -410,6 +438,11 @@ function Read-Arguments([object[]]$arguments) {
             $state.InstallPackageManager = $true
         } elseif ($arg.StartsWith("--install-package-manager=")) {
             throw "--install-package-manager takes no value (see --package-manager-name)"
+        } elseif ($arg -eq "--native-dirs") {
+            $state.NativeDirs = $true
+            $state.Forwarded += $arg
+        } elseif ($arg.StartsWith("--native-dirs=")) {
+            throw "--native-dirs takes no value"
         } elseif ($arg -eq "--bootstrap-requirement") {
             if ($i -ge $arguments.Count) { throw "$arg requires a value" }
             $state.CustomRequirements += [string]$arguments[$i]
@@ -447,6 +480,15 @@ function Read-Arguments([object[]]$arguments) {
             }
             $state.Forwarded += $arg
         }
+    }
+    # Without a root, the package manager decides where the bootstrap environment is
+    $root = $state.Root
+    if (-not $root) {
+        $root = Join-Path (Join-Path $HOME ".ewoks") "bootstrap"
+    }
+    $state.ManagersDir = Join-Path $root "package-managers"
+    if (-not $state.NativeDirs) {
+        $state.Root = $root
     }
     return $state
 }
@@ -554,7 +596,7 @@ function Initialize-Manager([hashtable]$state) {
         return
     }
     $manager = $state.Manager
-    $managerDir = Join-Path (Join-Path $state.Root "package-managers") $manager
+    $managerDir = Join-Path $state.ManagersDir $manager
     $executable = Get-ManagerExecutable $manager $managerDir
     if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) {
         if (-not $state.InstallPackageManager) {
@@ -569,8 +611,8 @@ function Initialize-Manager([hashtable]$state) {
     $state.Forwarded += @("--package-manager-command", (Format-Command $executable))
 }
 
-# Set `Python` and `Location`: the interpreter and directory of the bootstrap
-# environment, which is created when it does not exist
+# Set `Python`, `Location` and `Remove` (the directories of the bootstrap
+# environment). The environment is created when it does not exist.
 function New-BootstrapEnvironment([hashtable]$state) {
     $manager = $state.Manager
     $command = $state.Command
@@ -598,7 +640,55 @@ function New-BootstrapEnvironment([hashtable]$state) {
     if ($pythonVersion) {
         $name = "$name@python=$pythonVersion"
     }
-    $location = Join-Path (Join-Path $state.Root $manager) $name
+    if ($state.Root) {
+        $location = Join-Path (Join-Path $state.Root $manager) $name
+    } else {
+        # Like `ewoks install --native-dirs`
+        $location = Join-Path (Get-Location).ProviderPath $name
+    }
+    $python = Get-BootstrapPython $state $name $location
+    if (-not $python) {
+        New-Environment $state $name $location $pythonVersion $basePython
+        $python = Get-BootstrapPython $state $name $location
+        if (-not $python) {
+            throw "the bootstrap environment has no python interpreter"
+        }
+    }
+
+    # Without a root, conda and poetry decide where the python environment is
+    $prefix = Get-NativeOutput @($python, "-c", "import sys; print(sys.prefix)")
+    if ($manager -eq "conda") {
+        $location = $prefix
+    }
+    $remove = @($location)
+    if (-not $prefix.StartsWith($location)) {
+        $remove += $prefix
+    }
+    $state.Location = $location
+    $state.Python = $python
+    $state.Remove = $remove
+}
+
+# Python interpreter of the bootstrap environment, or $null when it does not exist
+function Get-BootstrapPython([hashtable]$state, [string]$name, [string]$location) {
+    $command = $state.Command
+    switch ($state.Manager) {
+        "conda" {
+            if ($state.Root) {
+                $target = @("--prefix", $location)
+            } else {
+                $target = @("--name", $name)
+            }
+            return Get-NativeOutputOrNull ($command + @("run") + $target + @("python", "-c", "import sys; print(sys.executable)"))
+        }
+        "poetry" {
+            if (-not (Test-Path -LiteralPath (Join-Path $location "pyproject.toml"))) {
+                return $null
+            }
+            $variables = @{ VIRTUAL_ENV = $null; CONDA_PREFIX = $null }
+            return Invoke-WithEnv $variables { Get-NativeOutputOrNull ($command + @("-C", $location, "env", "info", "--executable")) }
+        }
+    }
     if ($onWindows) {
         $venvPython = Join-Path "Scripts" "python.exe"
         $prefixPython = "python.exe"
@@ -606,28 +696,36 @@ function New-BootstrapEnvironment([hashtable]$state) {
         $venvPython = Join-Path "bin" "python"
         $prefixPython = $venvPython
     }
-    switch ($manager) {
-        "pixi" { $python = Join-Path $location (Join-Path ".pixi/envs/default" $prefixPython) }
-        "conda" { $python = Join-Path $location $prefixPython }
-        "poetry" { $python = Join-Path $location (Join-Path ".venv" $venvPython) }
-        default { $python = Join-Path $location $venvPython }
+    if ($state.Manager -eq "pixi") {
+        $python = Join-Path $location (Join-Path ".pixi/envs/default" $prefixPython)
+    } else {
+        $python = Join-Path $location $venvPython
     }
-    $state.Location = $location
-    $state.Python = $python
     if (Test-Path -LiteralPath $python -PathType Leaf) {
+        return $python
+    }
+    return $null
+}
+
+# Create the bootstrap environment in `location`, or by name for conda without a root
+function New-Environment([hashtable]$state, [string]$name, [string]$location, [string]$pythonVersion, [string[]]$basePython) {
+    $manager = $state.Manager
+    $command = $state.Command
+    $pythonSpec = "python"
+    if ($pythonVersion) {
+        $pythonSpec = "python=$pythonVersion"
+    }
+    if ($manager -eq "conda" -and -not $state.Root) {
+        Write-Info "Create the bootstrap environment $name"
+        Invoke-Native ($command + @("create", "--yes", "--quiet", "--name", $name, $pythonSpec, "pip"))
         return
     }
-
     Write-Info "Create the bootstrap environment $location"
     # A previous attempt failed
     if (Test-Path -LiteralPath $location) {
         Remove-Item -LiteralPath $location -Recurse -Force
     }
     New-Item -ItemType Directory -Path $location -Force | Out-Null
-    $pythonSpec = "python"
-    if ($pythonVersion) {
-        $pythonSpec = "python=$pythonVersion"
-    }
     switch ($manager) {
         "uv" {
             $create = $command + @("venv", "--quiet")
@@ -650,8 +748,11 @@ function New-BootstrapEnvironment([hashtable]$state) {
             $variables = @{
                 VIRTUAL_ENV = $null
                 CONDA_PREFIX = $null
-                POETRY_VIRTUALENVS_IN_PROJECT = "true"
                 POETRY_VIRTUALENVS_USE_POETRY_PYTHON = "true"
+            }
+            # Without a root, poetry decides where the python environment is
+            if ($state.Root) {
+                $variables.POETRY_VIRTUALENVS_IN_PROJECT = "true"
             }
             Invoke-NativeWithEnv $variables ($command + @("-C", $location, "env", "use", $interpreter))
         }
@@ -709,7 +810,7 @@ function Invoke-EwoksInstallCommand([hashtable]$state) {
         "Bootstrap environment"
         "  Python : $($state.Python)"
         "  Install: $command"
-        "  Remove : Remove-Item -Recurse -Force $(Format-Argument $state.Location)"
+        "  Remove : Remove-Item -Recurse -Force $(($state.Remove | ForEach-Object { Format-Argument $_ }) -join ', ')"
     ) -join "`n"
     $previous = $env:EWOKS_INSTALL_SUMMARY_HEADER
     $env:EWOKS_INSTALL_SUMMARY_HEADER = $header
