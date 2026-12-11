@@ -11,7 +11,7 @@ _GRAPH_CACHE_MAX_SIZE: int = 0
 
 
 def cache(load_method):
-    @wraps(wraps)
+    @wraps(load_method)
     def wrapper(*args, graph_cache_max_size: Optional[int] = None, **kw):
         set_cache_max_size(graph_cache_max_size)
 
