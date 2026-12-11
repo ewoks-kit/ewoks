@@ -138,6 +138,9 @@ def submit_graph(
 ) -> FutureInterface:
     """Submit a workflow to be executed remotely.
 
+    The client loads the workflow by default, for example from a file. With
+    `resolve_graph_remotely`, the worker loads the workflow.
+
     :param graph: the workflow, in any representation that `load_graph` accepts.
     :param _celery_options: options of the celery `send_task`, for example `queue`.
     :param resolve_graph_remotely: load the workflow on the worker instead of on the
@@ -175,6 +178,10 @@ def load_graph(
 ) -> TaskGraph:
     """Load a workflow.
 
+    With load option `graph_cache_max_size > 0`, the workflow is cached in memory.
+    When the source of the workflow changes, flush the cache with
+    `graph_cache_max_size=0`.
+
     :param graph: the workflow, for example a file name or a dictionary.
     :param inputs: inputs to add to the workflow (see
                    `ewoksutils.task_utils.task_inputs`).
@@ -184,10 +191,8 @@ def load_graph(
                      sub-workflow task identifiers. Default: the current directory.
     :param root_module: python root module of module-like workflow representations
                         and of sub-workflow task identifiers.
-    :param load_options: options of the engine that loads the workflow. With
-                         `graph_cache_max_size > 0`, the workflow is cached in
-                         memory. When the source of the workflow changes, flush the
-                         cache with `graph_cache_max_size=0`.
+    :param load_options: options of the engine that loads the workflow, and
+                         `graph_cache_max_size`.
     """
     engine_api, representation = _engines.get_serialization_engine(
         graph, representation=representation
