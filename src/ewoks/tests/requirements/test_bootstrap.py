@@ -306,7 +306,8 @@ def test_print_manager(
     failing_install,
     select,
 ):
-    """The script prints the package manager and why it uses it."""
+    """The script prints the package manager and why it uses it, and passes it to
+    `ewoks install`."""
     for name in ("uv", "pixi", "conda", "poetry"):
         _skip_if_installed(name, no_managers_env)
     arguments = [str(workflow), *failing_install]
@@ -320,6 +321,7 @@ def test_print_manager(
     else:
         reason = "uv, pixi, conda and poetry are not installed"
     assert f"Package manager: pip-venv ({reason})" in result.stderr
+    assert "--package-manager-name pip-venv" in _printed_command(result)
 
 
 def test_install_conda_in_directory_with_spaces(

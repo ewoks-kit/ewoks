@@ -474,6 +474,8 @@ function Select-Manager([hashtable]$state) {
             $manager = "pip-venv"
             $reason = "uv, pixi, conda and poetry are not installed"
         }
+        # Otherwise `ewoks install` uses the package manager of the workflow
+        $state.Forwarded += @("--package-manager-name", $manager)
     }
 
     $command = @()

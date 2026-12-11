@@ -388,6 +388,8 @@ select_manager() {
             manager=pip-venv
             reason="uv, pixi, conda and poetry are not installed"
         fi
+        # Otherwise `ewoks install` uses the package manager of the workflow
+        forwarded="$forwarded --package-manager-name $manager"
     fi
 
     case $manager in
