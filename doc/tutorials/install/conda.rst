@@ -148,8 +148,8 @@ Only ``ewoks`` itself is needed to recreate the environment of ``demo.json``
             ewoks install demo.json --yes --env-root "$env:TEMP\ewoks_envs"
 
 The environment of the :term:`workflow` is a conda environment in ``/tmp/ewoks_envs/demo`` (``$env:TEMP\ewoks_envs\demo`` on Windows). Without
-``--env-root`` it is created in the first environment directory of conda, where
-``conda activate demo`` finds it.
+``--env-root`` it is created in ``~/.ewoks/envs``. Add ``--native-dirs`` to create it in the
+first environment directory of conda, where ``conda activate demo`` finds it.
 
 Alternatively, the :ref:`ewoks-install script <install_bootstrap>` recreates the
 environment without an environment with :term:`ewoks`

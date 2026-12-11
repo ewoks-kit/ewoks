@@ -24,7 +24,7 @@ ewoks install
     Unless ``--yes`` is provided, **ewoks install** will ask for confirmation before each installation and before removing an existing environment.
 
     By default, packages are installed in a new Python environment named after the workflow identifier, which is the ``id`` field of its ``graph`` field.
-    The environment is created where the :term:`package manager` creates named environments (``~/.ewoks/envs`` for package managers that do not have such a directory).
+    The environment is created in ``~/.ewoks/envs``, or with ``--native-dirs`` where the :term:`package manager` creates environments. See :ref:`where things are installed <install_locations>`.
     Use ``--env-root`` for another directory to create the environment in and ``--env-name`` for another name than the workflow identifier.
     An environment that already exists is installed in, unless ``--clean`` is provided to remove it first.
     The :term:`workflow` can be executed in that environment when it contains **ewoks** itself, which is the case when the ``requirements`` contain it.
