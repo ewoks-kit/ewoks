@@ -305,15 +305,32 @@ def install_graph(
     package_manager_command: Union[None, str, Tuple[str, ...]] = None,
     load_options: Optional[dict] = None,
 ) -> Environment:
-    """Install the requirements of a workflow in a python environment named
-    `env_name` (the workflow identifier by default), created inside `env_root`,
-    inside `~/.ewoks/envs` or, with `native_dirs`, inside the environment directory
-    of the package manager. With `in_place` the requirements are installed in the
-    current python environment instead.
-    `ensure_ewoks` adds ewoks itself when the requirements do not contain it. `clean`
-    removes the environment when it already exists. Unless `skip_prompt`, every
-    installation and removal must be confirmed.
+    """Install the requirements of a workflow in a python environment.
 
+    :param source: the workflow, in any format that `load_graph` accepts.
+    :param skip_prompt: do not ask to confirm each installation and removal.
+    :param in_place: install in the current python environment instead of in a new
+                     environment.
+    :param env_name: name of the environment. Default: the workflow identifier.
+    :param env_root: directory that contains the environment. Default:
+                     `~/.ewoks/envs`.
+    :param native_dirs: let the package manager decide where the environment is
+                        instead of `~/.ewoks/envs`. Ignored when `env_root` is
+                        given.
+    :param python_version: python version of the new environment. Default: the
+                           python version of the requirements.
+    :param ensure_ewoks: add ewoks when the requirements do not contain it.
+    :param clean: remove the environment first when it exists. Without `clean`,
+                  the requirements are installed in the existing environment.
+    :param package_manager_name: package manager that installs the requirements.
+                                 Default: the package manager that generated the
+                                 requirements, when it is available.
+    :param package_manager_command: command that runs the package manager, as
+                                    arguments or as a string. In the string, quote
+                                    like a POSIX shell, or escape spaces with a
+                                    backslash on Windows. Requires
+                                    `package_manager_name`.
+    :param load_options: options of `load_graph`.
     :raises ValueError: `in_place` with an environment name, root or `clean`
     :raises AbortException: installation not confirmed
     """
