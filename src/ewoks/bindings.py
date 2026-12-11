@@ -136,9 +136,18 @@ def submit_graph(
     load_options: Optional[dict] = None,
     **options,
 ) -> FutureInterface:
-    """Submit a workflow to be executed remotely. The workflow is
-    resolved on the client-side by default (e.g. load from a file)
-    but can optionally be resolved remotely.
+    """Submit a workflow to be executed remotely.
+
+    The client loads the workflow by default, for example from a file. With
+    `resolve_graph_remotely`, the worker loads the workflow.
+
+    :param graph: the workflow, in any representation that `load_graph` accepts.
+    :param _celery_options: options of the celery `send_task`, for example `queue`.
+    :param resolve_graph_remotely: load the workflow on the worker instead of on the
+                                   client, for example a file that only the worker
+                                   can read.
+    :param load_options: options of `load_graph`.
+    :param options: arguments of `execute_graph` on the worker.
     """
     if _submit_graph is None:
         raise RuntimeError("requires the 'ewoksjob' package")
@@ -167,9 +176,23 @@ def load_graph(
     root_module: Optional[str] = None,
     **load_options,
 ) -> TaskGraph:
-    """When load option `graph_cache_max_size > 0` is provided, the graph will cached in memory.
-    When the graph comes from external storage (for example a file) any changes
-    to the external graph will require flushing the cache with `graph_cache_max_size = 0`.
+    """Load a workflow.
+
+    With load option `graph_cache_max_size > 0`, the workflow is cached in memory.
+    When the source of the workflow changes, flush the cache with
+    `graph_cache_max_size=0`.
+
+    :param graph: the workflow, for example a file name or a dictionary.
+    :param inputs: inputs to add to the workflow (see
+                   `ewoksutils.task_utils.task_inputs`).
+    :param representation: representation of `graph`. Default: derived from
+                           `graph`.
+    :param root_dir: directory of path-like workflow representations and of
+                     sub-workflow task identifiers. Default: the current directory.
+    :param root_module: python root module of module-like workflow representations
+                        and of sub-workflow task identifiers.
+    :param load_options: options of the engine that loads the workflow, and
+                         `graph_cache_max_size`.
     """
     engine_api, representation = _engines.get_serialization_engine(
         graph, representation=representation
@@ -209,8 +232,27 @@ def convert_graph(
     package_manager_command: Union[None, str, Tuple[str, ...]] = None,
     on_requirements: Optional[Callable[[Optional[str]], None]] = None,
 ) -> Union[str, dict]:
-    """`on_requirements` is called with the name of the package manager that
-    generated the requirements, or `None` when they are not saved.
+    """Convert a workflow to another representation.
+
+    :param source: the workflow, in any representation that `load_graph` accepts.
+    :param destination: where to save the workflow, for example a file name.
+    :param inputs: inputs to add to the workflow (see
+                   `ewoksutils.task_utils.task_inputs`).
+    :param load_options: options of `load_graph`.
+    :param save_options: options of `save_graph`.
+    :param save_requirements: save the requirements of the current python
+                              environment in the workflow.
+    :param package_manager_name: package manager that generates the requirements.
+                                 Default: the package manager of the current python
+                                 environment.
+    :param package_manager_command: command that runs the package manager, as
+                                    arguments or as a string. In the string, quote
+                                    like a POSIX shell, or escape spaces with a
+                                    backslash on Windows. Requires
+                                    `package_manager_name`.
+    :param on_requirements: called with the name of the package manager that
+                            generated the requirements, or `None` when they are
+                            not saved.
     """
     if load_options is None:
         load_options = dict()
