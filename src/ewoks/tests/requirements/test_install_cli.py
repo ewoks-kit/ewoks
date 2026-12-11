@@ -13,6 +13,7 @@ from typing import Optional
 
 import pytest
 from ewokscore.requirements import environment_name
+from ewokscore.requirements.environment import EWOKS_ENVIRONMENTS_ROOT
 from ewokscore.requirements.environment import Environment
 from ewokscore.tests.requirements.managers import ManagerCase
 from ewokscore.tests.requirements.utils import DISTRIBUTIONS
@@ -31,15 +32,22 @@ environment created for them."""
 
 
 def test_printed_commands_with_spaces(tmp_path):
-    """The printed commands work in the shell of the platform."""
+    """The printed commands work in the shell of the platform. The remove command
+    also removes a python environment that is outside the location."""
     location = tmp_path / "ewoks envs"
-    python = str(location / "python")
+    python = location / "python"
+    inside = Environment(location=location, python=python)
+    venv = tmp_path / "poetry venvs"
+    outside = Environment(location=location, python=venv / "bin" / "python")
     if sys.platform == "win32":
-        assert _shell_command([python, "-m", "ewoks"]) == f"& '{python}' -m ewoks"
-        assert _remove_command(location) == f"Remove-Item -Recurse -Force '{location}'"
+        assert _shell_command([str(python), "-m", "ewoks"]) == f"& '{python}' -m ewoks"
+        remove = "Remove-Item -Recurse -Force"
+        assert _remove_command(inside) == f"{remove} '{location}'"
+        assert _remove_command(outside) == f"{remove} '{location}', '{venv}'"
     else:
-        assert _shell_command([python, "-m", "ewoks"]) == f"'{python}' -m ewoks"
-        assert _remove_command(location) == f"rm -rf '{location}'"
+        assert _shell_command([str(python), "-m", "ewoks"]) == f"'{python}' -m ewoks"
+        assert _remove_command(inside) == f"rm -rf '{location}'"
+        assert _remove_command(outside) == f"rm -rf '{location}' '{venv}'"
 
 
 def test_summary_header(tmp_path):
@@ -148,12 +156,22 @@ def test_install_env_name(fast_manager_case, env_root):
         assert_installed(Environment.from_location(location), DISTRIBUTIONS)
 
 
-def test_install_default_location(fast_manager_case, isolated_home):
-    """Without a root directory the package manager provides the location."""
+@pytest.mark.parametrize("native_dirs", [False, True])
+def test_install_default_location(
+    fast_manager_case, isolated_home, native_dirs, tmp_path, monkeypatch
+):
+    """Without a root directory the environment is created in ~/.ewoks/envs or,
+    with `--native-dirs`, where the package manager creates environments."""
+    # The directory in which pip-venv, uv and pixi create environments
+    monkeypatch.chdir(tmp_path)
+    if native_dirs:
+        root = fast_manager_case.manager().environments_root()
+    else:
+        root = isolated_home / ".ewoks" / "envs"
     graph = _graph(REQUIREMENTS, graph_id=f"{_GRAPH_ID}_{fast_manager_case.NAME}")
 
-    with _install(graph, fast_manager_case) as location:
-        assert isolated_home in location.parents
+    with _install(graph, fast_manager_case, native_dirs=native_dirs) as location:
+        assert location.parent == root
         assert_installed(Environment.from_location(location), DISTRIBUTIONS)
 
 
@@ -236,9 +254,12 @@ def _location(
     manager_case: ManagerCase,
     env_root: Optional[Path] = None,
     env_name: Optional[str] = None,
+    native_dirs: bool = False,
 ) -> Path:
     """Location of the environment that `ewoks install` creates for this workflow."""
     name = env_name or environment_name(load_graph(graph))
+    if env_root is None and not native_dirs:
+        env_root = EWOKS_ENVIRONMENTS_ROOT
     return manager_case.manager().environment_location(name, env_root)
 
 
@@ -247,6 +268,7 @@ def _argv(
     env_root: Optional[Path] = None,
     env_name: Optional[str] = None,
     clean: bool = False,
+    native_dirs: bool = False,
 ) -> List[str]:
     argv = [
         sys.executable,
@@ -265,6 +287,8 @@ def _argv(
         argv += ["--env-name", env_name]
     if clean:
         argv += ["--clean"]
+    if native_dirs:
+        argv += ["--native-dirs"]
     return argv
 
 
@@ -275,12 +299,13 @@ def _install(
     env_root: Optional[Path] = None,
     env_name: Optional[str] = None,
     clean: bool = False,
+    native_dirs: bool = False,
 ) -> Iterator[Path]:
     """Install a workflow and remove the environment it created, also when it was
     not created inside `env_root`."""
-    location = _location(graph, manager_case, env_root, env_name)
+    location = _location(graph, manager_case, env_root, env_name, native_dirs)
     try:
-        _run_install(graph, manager_case, env_root, env_name, clean)
+        _run_install(graph, manager_case, env_root, env_name, clean, native_dirs)
         yield location
     finally:
         shutil.rmtree(location, ignore_errors=True)
@@ -292,6 +317,8 @@ def _run_install(
     env_root: Optional[Path] = None,
     env_name: Optional[str] = None,
     clean: bool = False,
+    native_dirs: bool = False,
 ) -> None:
-    argv = _argv(manager_case, env_root, env_name, clean) + [json.dumps(graph)]
+    argv = _argv(manager_case, env_root, env_name, clean, native_dirs)
+    argv.append(json.dumps(graph))
     subprocess.check_call(argv)  # noqa: S603 - Trusted test command

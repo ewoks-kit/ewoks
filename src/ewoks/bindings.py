@@ -297,6 +297,7 @@ def install_graph(
     in_place: bool = False,
     env_name: Optional[str] = None,
     env_root: Optional[Union[str, Path]] = None,
+    native_dirs: bool = False,
     python_version: Optional[str] = None,
     ensure_ewoks: bool = False,
     clean: bool = False,
@@ -305,9 +306,10 @@ def install_graph(
     load_options: Optional[dict] = None,
 ) -> Environment:
     """Install the requirements of a workflow in a python environment named
-    `env_name` (the workflow identifier by default), created inside `env_root` or
-    inside the root directory of the package manager. With `in_place` the
-    requirements are installed in the current python environment instead.
+    `env_name` (the workflow identifier by default), created inside `env_root`,
+    inside `~/.ewoks/envs` or, with `native_dirs`, inside the environment directory
+    of the package manager. With `in_place` the requirements are installed in the
+    current python environment instead.
     `ensure_ewoks` adds ewoks itself when the requirements do not contain it. `clean`
     removes the environment when it already exists. Unless `skip_prompt`, every
     installation and removal must be confirmed.
@@ -338,6 +340,7 @@ def install_graph(
         requirements,
         env_name=env_name,
         env_root=env_root,
+        native_dirs=native_dirs,
         manager_name=package_manager_name,
         manager_command=package_manager_command,
         python_version=python_version,

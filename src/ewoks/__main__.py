@@ -7,7 +7,6 @@ import traceback
 from argparse import ArgumentDefaultsHelpFormatter
 from argparse import ArgumentParser
 from argparse import Namespace
-from pathlib import Path
 from pprint import pprint
 from subprocess import CalledProcessError
 from typing import Any
@@ -204,6 +203,7 @@ def command_install(
                 in_place=cli_args.in_place,
                 env_name=cli_args.env_name,
                 env_root=cli_args.env_root,
+                native_dirs=cli_args.native_dirs,
                 python_version=cli_args.python_version,
                 ensure_ewoks=cli_args.with_ewoks,
                 clean=cli_args.clean,
@@ -253,15 +253,21 @@ def _install_summary(
             "(use '--with-ewoks')"
         )
     if not in_place:
-        summary.append(f"  Remove : {_remove_command(environment.location)}")
+        summary.append(f"  Remove : {_remove_command(environment)}")
     return summary
 
 
-def _remove_command(location: Path) -> str:
-    """Shell command that removes a python environment: PowerShell on Windows."""
+def _remove_command(environment: Environment) -> str:
+    """Shell command that removes a python environment, also when the package
+    manager keeps it outside its location: PowerShell on Windows."""
+    paths = [environment.location]
+    prefix = environment.prefix
+    if prefix != environment.location and environment.location not in prefix.parents:
+        paths.append(prefix)
     if sys.platform == "win32":
-        return f"Remove-Item -Recurse -Force {_powershell_quote(str(location))}"
-    return f"rm -rf {shlex.quote(str(location))}"
+        quoted = ", ".join(_powershell_quote(str(path)) for path in paths)
+        return f"Remove-Item -Recurse -Force {quoted}"
+    return "rm -rf " + " ".join(shlex.quote(str(path)) for path in paths)
 
 
 def _shell_command(arguments: List[str]) -> str:
