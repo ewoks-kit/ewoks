@@ -329,6 +329,34 @@ def test_native_bootstrap_environment(
     assert "--native-dirs" in command
 
 
+def test_pixi_detached_environments(
+    script, workflow, failing_install, bootstrap_dir, tmp_path
+):
+    """Pixi gives the python interpreter of the bootstrap environment, also when the
+    pixi configuration keeps the environment outside the workspace
+    (`detached-environments`). On Windows, `.pixi/envs` does not link to it."""
+    if not shutil.which("pixi"):
+        pytest.skip("pixi is not installed")
+    pixi_home = tmp_path / "pixi_home"
+    pixi_home.mkdir()
+    (pixi_home / "config.toml").write_text("detached-environments = true\n")
+    cache = tmp_path / "pixi_cache"
+    env = {**os.environ, "PIXI_HOME": str(pixi_home), "PIXI_CACHE_DIR": str(cache)}
+    arguments = [
+        "--bootstrap-requirement",
+        "pip",
+        str(workflow),
+        "--package-manager-name",
+        "pixi",
+        *failing_install,
+    ]
+
+    result = _run(script, arguments, bootstrap_dir, env=env, timeout=1800)
+
+    python = _printed_command(result).split(" -m ewoks install ")[0]
+    assert str(cache) in python
+
+
 def test_manager_not_installed(script, workflow, no_managers_env, bootstrap_dir):
     _skip_if_installed("pixi", no_managers_env)
 
