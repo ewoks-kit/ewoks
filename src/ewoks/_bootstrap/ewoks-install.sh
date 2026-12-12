@@ -558,8 +558,9 @@ bootstrap_python() {
             )
             ;;
         pixi)
-            set -- "$location/.pixi/envs/default/bin/python"
-            [ -x "$1" ] && printf '%s' "$1"
+            # The pixi configuration can keep the environment outside the workspace
+            [ -f "$location/pixi.toml" ] || return 1
+            run_manager run --manifest-path "$location/pixi.toml" python -c 'import sys; print(sys.executable)' 2>/dev/null
             ;;
         *)
             set -- "$location/bin/python"
