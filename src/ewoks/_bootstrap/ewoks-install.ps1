@@ -204,37 +204,88 @@ function Get-DistributionVersion([string]$python, [string]$name) {
 # =============================================================================
 
 # Items of the object at a key path of the requirements of a workflow file: python
-# or bootstrap.distributions, sorted by key. The requirements are JSON, which can be
-# embedded in another format like the XML of .ows files, or YAML.
-function Get-RequirementItems([string]$content, [string]$path) {
-    $items = Get-JsonRequirementItems $content $path
+# or python.bootstrap. The requirements are JSON, which can be embedded in another
+# format like the XML of .ows files, or YAML.
+function Get-RequirementItems([string[]]$python, [string]$file, [string]$path) {
+    $items = Get-PythonRequirementItems $python $file $path
     if ($items.Count -eq 0) {
-        $items = Get-YamlRequirementItems $content $path
+        $items = Get-YamlRequirementItems ([System.IO.File]::ReadAllText($file)) $path
+    }
+    return ,$items
+}
+
+# `python` version and `python.bootstrap` distributions of the requirements of a
+# workflow file, read with a real JSON parser (and a YAML parser when `pyyaml` is
+# installed). Prints `version X` for `python` and `name version` lines for
+# `python.bootstrap`. Understands schema 1.4 (`bootstrap.distributions`) and 1.5
+# (`python.bootstrap`). The requirements of an `.ows` file are in an XML element
+# and are still JSON.
+function Get-PythonRequirementItems([string[]]$python, [string]$file, [string]$what) {
+    $items = New-Items
+    $script = @'
+import json
+import re
+import sys
+
+filename, what = sys.argv[1], sys.argv[2]
+text = open(filename, encoding="utf-8", errors="replace").read()
+requirements = None
+match = re.search(r"<ewoks_graph_attrs\b[^>]*>(.*?)</ewoks_graph_attrs>", text, re.S)
+if match:
+    try:
+        requirements = json.loads(match.group(1)).get("requirements") or {}
+    except Exception:
+        requirements = None
+else:
+    try:
+        data = json.loads(text)
+        requirements = (data.get("graph") or {}).get("requirements") or data.get("requirements")
+    except Exception:
+        requirements = None
+if not isinstance(requirements, dict):
+    try:
+        import yaml
+        data = yaml.safe_load(text) or {}
+        requirements = (data.get("graph") or {}).get("requirements") or data.get("requirements")
+    except Exception:
+        requirements = None
+if not isinstance(requirements, dict):
+    sys.exit(1)
+if what == "python":
+    python = requirements.get("python") or {}
+    version = re.match(r"[0-9]+\.[0-9]+", str(python.get("version", "")))
+    print("version", version.group(0) if version else "")
+elif what in ("bootstrap", "python.bootstrap"):
+    python = requirements.get("python")
+    bootstrap = python.get("bootstrap") if isinstance(python, dict) else None
+    if not bootstrap:
+        bootstrap = (requirements.get("bootstrap") or {}).get("distributions") or {}
+    for name, version in (bootstrap or {}).items():
+        print(name, version)
+'@
+    $arguments = @()
+    if ($python.Count -gt 1) {
+        $arguments = @($python[1..($python.Count - 1)])
+    }
+    $output = & $python[0] @($arguments + @("-c", $script, $file, $what)) 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        return ,$items
+    }
+    foreach ($line in $output) {
+        $line = "$line".Trim()
+        if (-not $line) {
+            continue
+        }
+        $parts = $line -split " ", 2
+        if ($parts.Count -eq 2) {
+            $items[$parts[0]] = $parts[1]
+        }
     }
     return ,$items
 }
 
 function New-Items {
     return ,([System.Collections.Generic.SortedDictionary[string, string]]::new([StringComparer]::Ordinal))
-}
-
-# Items in JSON without a JSON parser. For example `bootstrap.distributions` in
-#
-#   "bootstrap": {"distributions": {"ewoks": "7.0.0", "ewokscore": "5.1.0"}}
-function Get-JsonRequirementItems([string]$content, [string]$path) {
-    $q = "[""']"
-    $pattern = ($path.Split(".") | ForEach-Object { "$q$_$q\s*:\s*\{" }) -join "[^{}]*"
-    $items = New-Items
-    # With the quotes that XML escapes
-    $found = [regex]::Matches($content.Replace("&quot;", '"'), "$pattern([^{}]*)\}")
-    if ($found.Count -eq 0) {
-        return ,$items
-    }
-    $members = $found[$found.Count - 1].Groups[1].Value
-    foreach ($pair in [regex]::Matches($members, "$q([^""']*)$q\s*:\s*$q([^""']*)$q")) {
-        $items[$pair.Groups[1].Value] = $pair.Groups[2].Value
-    }
-    return ,$items
 }
 
 # Items in YAML without a YAML parser: the `key: value` lines whose parent key path
@@ -495,10 +546,10 @@ function Select-Manager([hashtable]$state) {
 # check whether an existing bootstrap environment is up to date, `Pinned` (versions
 # by name) and `Latest` (names without a version)
 function Read-WorkflowRequirements([hashtable]$state) {
-    $content = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $state.Workflow))
+    $python = @(Find-Python "")
     $state.PythonVersion = ""
-    $python = Get-RequirementItems $content "python"
-    if ($python.ContainsKey("version") -and ($python["version"] -match '^(\d+\.\d+)')) {
+    $pythonInfo = Get-RequirementItems $python $state.Workflow "python"
+    if ($pythonInfo.ContainsKey("version") -and ($pythonInfo["version"] -match '^(\d+\.\d+)')) {
         $state.PythonVersion = $Matches[1]
     }
 
@@ -513,7 +564,7 @@ function Read-WorkflowRequirements([hashtable]$state) {
         return
     }
 
-    $pinned = Get-RequirementItems $content "bootstrap.distributions"
+    $pinned = Get-RequirementItems $python $state.Workflow "python.bootstrap"
     $latest = @()
     if (-not $pinned.ContainsKey("ewoks")) {
         Write-Info "The workflow does not provide the ewoks version: using the latest one"
