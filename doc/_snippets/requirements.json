@@ -1,11 +1,16 @@
 {
-    "bootstrap": {"distributions": {"ewoks": "7.0.0", "ewokscore": "5.1.0"}},
-    "python": {"version": "3.12.11", "implementation": "CPython", "...": "..."},
+    "created": "2026-11-21T10:00:00Z",
     "system": {"system": "Linux", "machine": "x86_64", "...": "..."},
-    "distributions": [
-        {"name": "ewokscore", "version": "5.1.0", "installer": "pip"},
-        {"name": "networkx", "version": "3.4.2", "installer": "pip"}
-    ],
+    "python": {
+        "version": "3.12.11",
+        "implementation": "CPython",
+        "...": "...",
+        "bootstrap": {"ewoks": "7.0.0", "ewokscore": "5.1.0"},
+        "distributions": [
+            {"name": "ewokscore", "version": "5.1.0", "installer": "pip"},
+            {"name": "networkx", "version": "3.4.2", "installer": "pip"}
+        ]
+    },
     "manager": {
         "name": "pip-venv",
         "version": "25.0.1",

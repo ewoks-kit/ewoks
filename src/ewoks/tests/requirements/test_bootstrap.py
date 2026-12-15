@@ -7,6 +7,8 @@ the tests marked `package_manager_install`, which install package managers and
 ewoks from the internet.
 """
 
+import importlib.metadata
+import json
 import os
 import re
 import shlex
@@ -20,10 +22,12 @@ from typing import List
 from typing import Optional
 
 import pytest
+import yaml
 from ewokscore.tests.requirements.utils import PYTHON_MINOR_VERSION
 
 from ...bindings import convert_graph
 from ...bindings import load_graph
+from ..utils import bootstrap_distributions
 
 _SCRIPTS = Path(__file__).parents[2] / "_bootstrap"
 _INSTALLABLE_MANAGERS = ["uv", "pixi", "poetry", "conda"]
@@ -475,6 +479,50 @@ def test_requirements_of_any_format(
     assert str(bootstrap_python) in _printed_command(result)
 
 
+@pytest.mark.parametrize("workflow_format", ["json", "yaml", "ows"])
+@pytest.mark.parametrize("schema_version", ["1.4", "1.5"])
+def test_requirements_of_any_schema(
+    script, bootstrap_dir, failing_install, tmp_path, workflow_format, schema_version
+):
+    """The bootstrap distributions and the python version are found in each graph
+    schema that has them."""
+    names = ["ewoks"]
+    if workflow_format == "ows":
+        pytest.importorskip("ewoksorange")
+        names.append("ewoksorange")
+    distributions = {name: importlib.metadata.version(name) for name in names}
+    installed = [{"name": "mypackage", "version": "1.0", "git": {"commit": "123"}}]
+    python = {"version": f"{PYTHON_MINOR_VERSION}.1"}
+    if schema_version == "1.4":
+        requirements = {
+            "bootstrap": {"distributions": distributions},
+            "python": python,
+            "distributions": installed,
+        }
+    else:
+        python.update(distributions=installed, bootstrap=distributions)
+        requirements = {"python": python}
+    attributes = {"schema_version": schema_version, "requirements": requirements}
+    if workflow_format == "ows":
+        content = f"<scheme><ewoks_graph_attrs>{json.dumps(attributes)}</ewoks_graph_attrs></scheme>"
+    elif workflow_format == "yaml":
+        content = yaml.safe_dump({"graph": attributes}, sort_keys=False)
+    else:
+        content = json.dumps({"graph": attributes})
+    workflow = tmp_path / f"workflow.{workflow_format}"
+    workflow.write_text(content)
+    python_executable = _fake_environment(bootstrap_dir, distributions)
+
+    result = _run(
+        script,
+        [str(workflow), "--package-manager-name", "pip-venv", *failing_install],
+        bootstrap_dir,
+    )
+
+    assert "Install ewoks" not in result.stderr
+    assert str(python_executable) in _printed_command(result)
+
+
 @pytest.mark.parametrize(
     "requirement, uv_version, prerelease",
     [
@@ -538,11 +586,20 @@ def _fake_bootstrap_environment(
     interpreter is the one of the tests. The scripts find the ewoks under test
     installed in it, so they do not install anything. Returns the python
     interpreter."""
+    requirements = load_graph(str(workflow)).graph.graph["requirements"]
+    return _fake_environment(root, bootstrap_distributions(requirements), manager)
+
+
+def _fake_environment(
+    root: Path, distributions: Dict[str, str], manager: str = "pip-venv"
+) -> Path:
+    """Fake bootstrap environment with these distributions. Returns the python
+    interpreter."""
     if sys.platform == "win32":
         pytest.skip("the fake bootstrap environment is a POSIX shell script")
-    requirements = load_graph(str(workflow)).graph.graph["requirements"]
-    distributions = sorted(requirements["bootstrap"]["distributions"].items())
-    pinned = "@".join(f"{name}={version}" for name, version in distributions)
+    pinned = "@".join(
+        f"{name}={version}" for name, version in sorted(distributions.items())
+    )
     name = f"{pinned}@python={PYTHON_MINOR_VERSION}"
     python = root / manager / name / "bin" / "python"
     python.parent.mkdir(parents=True)

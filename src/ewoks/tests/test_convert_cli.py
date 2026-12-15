@@ -14,6 +14,7 @@ from ewoksutils.import_utils import import_qualname
 from orangewidget.widget import OWBaseWidget
 
 from ..__main__ import main
+from .utils import bootstrap_distributions
 from .utils import has_default_input
 from .utils import no_widget_registry
 
@@ -36,11 +37,9 @@ def test_convert_to_json(graph_name, tmpdir):
     graph = load_graph(destination)
 
     assert_in_graph_requirements(graph, "ewokscore")
-    assert graph.graph.graph["requirements"]["bootstrap"] == {
-        "distributions": {
-            "ewoks": importlib.metadata.version("ewoks"),
-            "ewokscore": importlib.metadata.version("ewokscore"),
-        }
+    assert bootstrap_distributions(graph.graph.graph["requirements"]) == {
+        "ewoks": importlib.metadata.version("ewoks"),
+        "ewokscore": importlib.metadata.version("ewokscore"),
     }
 
 
@@ -142,7 +141,7 @@ def test_convert_to_ows(graph_name, tmpdir):
     root = tree.getroot()
 
     graph_attrs = json.loads(root.find("./ewoks_graph_attrs").text)
-    distributions = graph_attrs["requirements"]["bootstrap"]["distributions"]
+    distributions = bootstrap_distributions(graph_attrs["requirements"])
     assert distributions["ewoks"] == importlib.metadata.version("ewoks")
     assert distributions["ewoksorange"] == importlib.metadata.version("ewoksorange")
 

@@ -230,9 +230,19 @@ function Get-DistributionVersion([string]$python, [string]$name) {
 # Workflow requirements
 # =============================================================================
 
-# Items of the object at a key path of the requirements of a workflow file: python
-# or bootstrap.distributions, sorted by key. The requirements are JSON, which can be
-# embedded in another format like the XML of .ows files, or YAML.
+# Versions of the bootstrap distributions of a workflow file, by name
+function Get-BootstrapItems([string]$content) {
+    $items = Get-RequirementItems $content "python.bootstrap"
+    if ($items.Count -eq 0) {
+        # Before graph schema 1.5
+        $items = Get-RequirementItems $content "bootstrap.distributions"
+    }
+    return ,$items
+}
+
+# Items of the object at a key path of the requirements of a workflow file, for
+# example python or python.bootstrap, sorted by key. The requirements are JSON, which
+# can be embedded in another format like the XML of .ows files, or YAML.
 function Get-RequirementItems([string]$content, [string]$path) {
     $items = Get-JsonRequirementItems $content $path
     if ($items.Count -eq 0) {
@@ -245,15 +255,16 @@ function New-Items {
     return ,([System.Collections.Generic.SortedDictionary[string, string]]::new([StringComparer]::Ordinal))
 }
 
-# Items in JSON without a JSON parser. For example `bootstrap.distributions` in
+# Items in JSON without a JSON parser: the ones before the first nested object. For
+# example `python.bootstrap` in
 #
-#   "bootstrap": {"distributions": {"ewoks": "7.0.0", "ewokscore": "5.1.0"}}
+#   "python": {"version": "3.12.1", "bootstrap": {"ewoks": "7.0.0", "ewokscore": "5.1.0"}}
 function Get-JsonRequirementItems([string]$content, [string]$path) {
     $q = "[""']"
-    $pattern = ($path.Split(".") | ForEach-Object { "$q$_$q\s*:\s*\{" }) -join "[^{}]*"
+    $pattern = ($path.Split(".") | ForEach-Object { "$q$_$q\s*:\s*\{" }) -join "[\s\S]*"
     $items = New-Items
     # With the quotes that XML escapes
-    $found = [regex]::Matches($content.Replace("&quot;", '"'), "$pattern([^{}]*)\}")
+    $found = [regex]::Matches($content.Replace("&quot;", '"'), "$pattern([^{}]*)[{}]")
     if ($found.Count -eq 0) {
         return ,$items
     }
@@ -557,7 +568,7 @@ function Read-WorkflowRequirements([hashtable]$state) {
         return
     }
 
-    $pinned = Get-RequirementItems $content "bootstrap.distributions"
+    $pinned = Get-BootstrapItems $content
     $latest = @()
     if (-not $pinned.ContainsKey("ewoks")) {
         Write-Info "The workflow does not provide the ewoks version: using the latest one"

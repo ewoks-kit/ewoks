@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `load_graph`: `help(load_graph)` shows its docstring.
+- `ewoks-install` scripts: support workflows with graph schema 1.5.
 
 ## [7.0.0rc2] - 2026-11-16
 
