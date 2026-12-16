@@ -123,7 +123,7 @@ Options of the script and of ``ewoks install``:
         pip-venv. Requires ``--package-manager-name``.
     * - ``--native-dirs``
       - A flag without a value. The :term:`package manager` decides where the environments
-        are, instead of ``~/.ewoks``. See :ref:`where things are installed <install_locations>`.
+        are, instead of ``~/.ewoks``. See :ref:`install directories <install_directories>`.
 
 For example, install uv when it is missing and do not ask for confirmation
 
@@ -207,8 +207,8 @@ The bootstrap environment
 
 * The bootstrap environment only runs ``ewoks install``. It is not the environment of the
   :term:`workflow`.
-* By default, its location is ``~/.ewoks/bootstrap/<package manager>/<name>``. For the other
-  locations, see :ref:`where things are installed <install_locations>`. The name contains the
+* By default, its directory is ``~/.ewoks/bootstrap/<package manager>/<name>``. For the other
+  directories, see :ref:`install directories <install_directories>`. The name contains the
   versions of the bootstrap packages and of python, for example
   ``ewoks=7.0.0@ewokscore=5.1.0@python=3.12``.
 * The script uses the bootstrap environment again for a :term:`workflow` with the same

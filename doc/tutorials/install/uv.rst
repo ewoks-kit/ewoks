@@ -31,7 +31,7 @@ Install uv
 
         .. code-block:: powershell
 
-            $env:UV_INSTALL_DIR = "$env:USERPROFILE\.local\bin"  # default location
+            $env:UV_INSTALL_DIR = "$env:USERPROFILE\.local\bin"  # default directory
             irm https://astral.sh/uv/install.ps1 | iex
             $env:PATH = "$env:UV_INSTALL_DIR;$env:PATH"
 

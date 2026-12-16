@@ -92,10 +92,10 @@ An environment that already exists is installed in, which adds the requirements 
 already there. Use ``--clean`` to remove it first. Only a directory that contains a python
 environment is removed.
 
-.. _install_locations:
+.. _install_directories:
 
-Where things are installed
---------------------------
+Install directories
+-------------------
 
 ``~`` is the home directory (``%USERPROFILE%`` on Windows). By default, ``ewoks install`` and
 the :ref:`ewoks-install script <install_bootstrap>` install in ``~/.ewoks``. With

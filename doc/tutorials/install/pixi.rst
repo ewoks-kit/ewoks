@@ -20,7 +20,7 @@ Install pixi
 
         .. code-block:: bash
 
-            export PIXI_HOME=$HOME/.pixi  # default location
+            export PIXI_HOME=$HOME/.pixi  # default directory
             export PIXI_NO_PATH_UPDATE=true
             curl -fsSL https://pixi.sh/install.sh | sh
             export PATH=$PIXI_HOME/bin:$PATH
@@ -29,7 +29,7 @@ Install pixi
 
         .. code-block:: bash
 
-            export PIXI_HOME=$HOME/.pixi  # default location
+            export PIXI_HOME=$HOME/.pixi  # default directory
             export PIXI_NO_PATH_UPDATE=true
             curl -fsSL https://pixi.sh/install.sh | sh
             export PATH=$PIXI_HOME/bin:$PATH
@@ -38,7 +38,7 @@ Install pixi
 
         .. code-block:: powershell
 
-            $env:PIXI_HOME = "$env:USERPROFILE\.pixi"  # default location
+            $env:PIXI_HOME = "$env:USERPROFILE\.pixi"  # default directory
             $env:PIXI_NO_PATH_UPDATE = "true"
             irm -useb https://pixi.sh/install.ps1 | iex
             $env:PATH = "$env:PIXI_HOME\bin;$env:PATH"
