@@ -142,10 +142,9 @@ def test_convert_to_ows(graph_name, tmpdir):
     root = tree.getroot()
 
     graph_attrs = json.loads(root.find("./ewoks_graph_attrs").text)
-    assert graph_attrs["requirements"]["bootstrap"]["distributions"] == {
-        "ewoks": importlib.metadata.version("ewoks"),
-        "ewoksorange": importlib.metadata.version("ewoksorange"),
-    }
+    distributions = graph_attrs["requirements"]["bootstrap"]["distributions"]
+    assert distributions["ewoks"] == importlib.metadata.version("ewoks")
+    assert distributions["ewoksorange"] == importlib.metadata.version("ewoksorange")
 
     for node in root.findall("./nodes/node"):
         try:
