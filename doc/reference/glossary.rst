@@ -29,7 +29,29 @@ Glossary
         An execution engine is the underlying software used to execute the :term:`workflow`. :term:`Ewoks` supports multiple execution engines: pypushflow, orange, dask and the ewoks internal excution engine.
 
     Package manager
-        A package manager creates python environments and installs packages in them. :term:`Ewoks` uses package managers to store the environment in which a :term:`workflow` was created and to recreate it: pip with venv, uv, poetry, conda and pixi.
+        A package manager creates python environments and installs packages in them. :term:`Ewoks` supports pip with venv, uv, poetry, conda and pixi. Ewoks uses a package manager to describe the python environment in which you created a :term:`workflow`. Ewoks also uses a package manager to recreate this python environment as a :term:`workflow environment`.
+
+    Python environment
+        A python environment is a python interpreter and the python packages that are installed for it. Examples are a virtual environment (``python -m venv``) and a conda environment.
+
+    Prefix
+        The prefix is the root directory of a :term:`python environment`. It contains the python interpreter and the installed packages. On Linux and macOS, the python interpreter is in ``bin``. On Windows, the python interpreter of a virtual environment is in ``Scripts``. The python interpreter of other python environments on Windows is in the prefix. In a running python interpreter, ``sys.prefix`` gives the prefix.
+
+    Workflow environment
+        A workflow environment is a :term:`python environment` for a :term:`workflow`. For uv, poetry and pixi, it also includes the files of the :term:`package manager` that describe the python environment. ``ewoks install`` creates a workflow environment. ``ewoks execute --env <location>`` executes a :term:`workflow` in the workflow environment at this :term:`location`. The content of a workflow environment depends on the package manager:
+
+        * pip with venv and conda: only the python environment.
+        * uv and poetry: a project with its python environment. The project contains ``pyproject.toml`` and a lock file.
+        * pixi: a workspace with one of its python environments. The workspace contains ``pixi.toml`` and ``pixi.lock``.
+
+    Location
+        The location of a :term:`workflow environment` is one of these directories:
+
+        * uv and poetry: the project directory, with the files of the :term:`package manager`.
+        * pixi: the workspace directory, with the files of the package manager.
+        * pip with venv and conda: the :term:`prefix`.
+
+        For uv and poetry, the prefix is the ``.venv`` directory in the location. For pixi, the prefix is the ``.pixi/envs/<name>`` directory in the location. Poetry can also put the prefix in a subdirectory of the directory that ``poetry config virtualenvs.path`` shows.
 
     blissdata
         `Blissdata <https://bliss.gitlab-pages.esrf.fr/blissdata>`_ is an API for accessing data from BLISS in memory.
