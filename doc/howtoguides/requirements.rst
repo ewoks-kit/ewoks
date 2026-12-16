@@ -148,11 +148,17 @@ These options replace the directories above, also with ``--native-dirs``:
   ``DIR/<package manager>/<bootstrap name>``. The script installs the :term:`package manager`
   in ``DIR/package-managers/<package manager>``.
 
-The environment of a :term:`workflow` is a directory. For pip-venv and conda it is a python
-environment, for uv and poetry it is a project with the environment in ``.venv`` (or elsewhere
-for poetry with ``--native-dirs``) and for pixi it is a workspace with the environment in
-``.pixi/envs/<name>``. ``ewoks execute --env`` takes that directory, not the python interpreter
-inside it. ``ewoks install`` prints the command that removes the environment.
+``ewoks install`` prints the ``ewoks execute --env`` command with the :term:`location` of the
+:term:`workflow environment`. Do not give the python interpreter to ``--env``.
+
+* pip-venv and conda: the location is the :term:`prefix` of the python environment.
+* uv and poetry: the location is the project directory. The prefix is its ``.venv``
+  directory. With ``--native-dirs``, poetry can put the prefix in a subdirectory of the
+  directory that ``poetry config virtualenvs.path`` shows.
+* pixi: the location is the workspace directory. The prefix is its
+  ``.pixi/envs/<pixi environment>`` directory.
+
+``ewoks install`` prints the command that removes the workflow environment.
 
 Limitations
 -----------

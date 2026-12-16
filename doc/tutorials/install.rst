@@ -92,7 +92,7 @@ The versions stored in the :term:`workflow` are kept, except when they come from
 Remove the workflow environment
 +++++++++++++++++++++++++++++++
 
-A workflow environment is a normal directory, so removing it is enough. ``ewoks install`` prints the command to remove it:
+The files of a :term:`workflow environment` are in normal directories, so removing these directories is enough. ``ewoks install`` prints the command to remove them:
 
 .. code-block:: bash
 
