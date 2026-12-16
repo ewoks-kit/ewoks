@@ -63,8 +63,11 @@ Choose the environment
 
 .. code-block:: bash
 
-    # a root directory of your choice instead of the one of the package manager
+    # a root directory of your choice instead of ~/.ewoks/envs
     ewoks install demo.json --yes --env-root /tmp/ewoks_envs
+
+    # the environment directory of the package manager instead of ~/.ewoks/envs
+    ewoks install demo.json --yes --native-dirs
 
     # a name of your choice instead of the workflow identifier
     ewoks install demo.json --yes --env-name demo-env
@@ -85,20 +88,71 @@ The default name is the identifier of the :term:`workflow`, which is the ``id`` 
 ``graph`` field. A :term:`workflow` without an identifier gets a name derived from its
 content.
 
-Without ``--env-root`` the :term:`package manager` decides where the environment goes: conda
-creates it in its own environment directory (``conda config --show envs_dirs``), so
-``conda activate <name>`` finds it, and poetry in the directory it creates project
-environments in (``poetry config virtualenvs.path``). venv, uv and pixi create an environment
-wherever they are told to, so for those ewoks uses ``~/.ewoks/envs``.
-
 An environment that already exists is installed in, which adds the requirements to what is
 already there. Use ``--clean`` to remove it first. Only a directory that contains a python
 environment is removed.
 
+.. _install_locations:
+
+Where things are installed
+--------------------------
+
+``~`` is the home directory (``%USERPROFILE%`` on Windows). By default, ``ewoks install`` and
+the :ref:`ewoks-install script <install_bootstrap>` install in ``~/.ewoks``. With
+``--native-dirs``, the :term:`package manager` decides where the environments are, like when
+you create them with the :term:`package manager` yourself. In both cases, the
+:term:`package manager` keeps its caches and the python versions it downloads (uv) in its own
+directories, for example ``~/.cache`` and ``~/.local/share/uv``. An environment can use a python
+version from these directories.
+
+.. list-table::
+    :header-rows: 1
+    :widths: 30 35 35
+
+    * - What
+      - Default
+      - With ``--native-dirs``
+    * - Environment of the :term:`workflow`
+      - ``~/.ewoks/envs/<env name>``
+      - see below
+    * - Bootstrap environment (script only)
+      - ``~/.ewoks/bootstrap/<package manager>/<bootstrap name>``
+      - see below
+    * - :term:`Package manager` that ``--install-package-manager`` installs (script only)
+      - ``~/.ewoks/bootstrap/package-managers/<package manager>``
+      - ``~/.ewoks/bootstrap/package-managers/<package manager>``
+
+With ``--native-dirs``, the environments are
+
+* pip-venv, uv and pixi: ``<name>`` in the directory in which you run the command, like
+  ``python -m venv <name>``.
+* conda: the named environment ``<name>``, in the environment directory of conda
+  (``conda config --show envs_dirs``). ``conda activate <name>`` finds it.
+* poetry: the project ``<name>`` in the directory in which you run the command. Poetry decides
+  where the python environment of the project is: in ``poetry config virtualenvs.path``, or in
+  ``<name>/.venv`` with ``poetry config virtualenvs.in-project true``.
+
+``<name>`` is ``<env name>`` or ``<bootstrap name>``:
+
+* ``<env name>``: the identifier of the :term:`workflow`, or the value of ``--env-name``.
+* ``<bootstrap name>``: the versions of the bootstrap packages and of python, for example
+  ``ewoks=7.0.0@ewokscore=5.1.0@python=3.12``. A package without a version in the
+  :term:`workflow` gets ``latest``, for example ``ewoks=latest``. With
+  ``--bootstrap-requirement``, the name is ``custom=<checksum>@python=<version>``.
+* ``<package manager>``: ``pip-venv``, ``uv``, ``pixi``, ``conda`` or ``poetry``.
+
+These options replace the directories above, also with ``--native-dirs``:
+
+* ``--env-root DIR``: the environment of the :term:`workflow` is ``DIR/<env name>``.
+* ``--bootstrap-dir DIR``: the bootstrap environment is
+  ``DIR/<package manager>/<bootstrap name>``. The script installs the :term:`package manager`
+  in ``DIR/package-managers/<package manager>``.
+
 The environment of a :term:`workflow` is a directory. For pip-venv and conda it is a python
-environment, for uv and poetry it is a project with the environment in ``.venv`` and for pixi
-it is a workspace with the environment in ``.pixi/envs/<name>``. ``ewoks execute --env`` takes
-that directory, not the python interpreter inside it.
+environment, for uv and poetry it is a project with the environment in ``.venv`` (or elsewhere
+for poetry with ``--native-dirs``) and for pixi it is a workspace with the environment in
+``.pixi/envs/<name>``. ``ewoks execute --env`` takes that directory, not the python interpreter
+inside it. ``ewoks install`` prints the command that removes the environment.
 
 Limitations
 -----------
