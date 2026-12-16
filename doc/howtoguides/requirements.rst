@@ -4,8 +4,8 @@ Reproduce a workflow environment
 ================================
 
 A :term:`workflow` stores the python environment it was created in as the ``requirements``
-field of its ``graph`` field. ``ewoks install`` recreates that environment and
-``ewoks execute --env`` runs the :term:`workflow` in it. See
+field of its ``graph`` field. ``ewoks install`` recreates that python environment in a
+:term:`workflow environment`, and ``ewoks execute --env`` runs the :term:`workflow` in it. See
 :ref:`Install and execute a workflow <install_tutorial>` for a step-by-step example.
 
 What is stored
@@ -58,21 +58,21 @@ is not on the ``PATH`` or when a faster implementation should be used
     ewoks install demo.json --yes --package-manager-name conda \
         --package-manager-command micromamba
 
-Choose the environment
-----------------------
+Choose the workflow environment
+-------------------------------
 
 .. code-block:: bash
 
     # a root directory of your choice instead of ~/.ewoks/envs
     ewoks install demo.json --yes --env-root /tmp/ewoks_envs
 
-    # the environment directory of the package manager instead of ~/.ewoks/envs
+    # the directories of the package manager instead of ~/.ewoks/envs
     ewoks install demo.json --yes --native-dirs
 
     # a name of your choice instead of the workflow identifier
     ewoks install demo.json --yes --env-name demo-env
 
-    # remove the environment when it already exists
+    # remove the workflow environment when it already exists
     ewoks install demo.json --yes --clean
 
     # another python version than the one stored in the requirements
@@ -81,15 +81,15 @@ Choose the environment
     # add ewoks itself when the requirements do not contain it
     ewoks install demo.json --yes --with-ewoks
 
-    # install in the current python environment instead of creating one
+    # install in the current python environment instead of creating a workflow environment
     ewoks install demo.json --yes --in-place
 
 The default name is the identifier of the :term:`workflow`, which is the ``id`` field of its
 ``graph`` field. A :term:`workflow` without an identifier gets a name derived from its
 content.
 
-An environment that already exists is installed in, which adds the requirements to what is
-already there. Use ``--clean`` to remove it first. Only a directory that contains a python
+When the :term:`workflow environment` already exists, ``ewoks install`` adds the requirements to
+the packages in it. Use ``--clean`` to remove it first. Only a directory that contains a python
 environment is removed.
 
 .. _install_directories:
@@ -102,7 +102,7 @@ the :ref:`ewoks-install script <install_bootstrap>` install in ``~/.ewoks``. Wit
 ``--native-dirs``, the :term:`package manager` decides where the environments are, like when
 you create them with the :term:`package manager` yourself. In both cases, the
 :term:`package manager` keeps its caches and the python versions it downloads (uv) in its own
-directories, for example ``~/.cache`` and ``~/.local/share/uv``. An environment can use a python
+directories, for example ``~/.cache`` and ``~/.local/share/uv``. A :term:`workflow environment` can use a python
 version from these directories.
 
 .. list-table::
@@ -112,7 +112,7 @@ version from these directories.
     * - What
       - Default
       - With ``--native-dirs``
-    * - Environment of the :term:`workflow`
+    * - :term:`Workflow environment`
       - ``~/.ewoks/envs/<env name>``
       - see below
     * - Bootstrap environment (script only)
@@ -143,7 +143,7 @@ With ``--native-dirs``, the environments are
 
 These options replace the directories above, also with ``--native-dirs``:
 
-* ``--env-root DIR``: the environment of the :term:`workflow` is ``DIR/<env name>``.
+* ``--env-root DIR``: the :term:`workflow environment` is ``DIR/<env name>``.
 * ``--bootstrap-dir DIR``: the bootstrap environment is
   ``DIR/<package manager>/<bootstrap name>``. The script installs the :term:`package manager`
   in ``DIR/package-managers/<package manager>``.

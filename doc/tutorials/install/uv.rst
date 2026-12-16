@@ -104,7 +104,7 @@ with the packages of its environment as its ``requirements``. The ``pyproject.to
 Re-producer side
 ----------------
 
-Only ``ewoks`` itself is needed to recreate the environment of ``demo.json``
+Only ``ewoks`` itself is needed to recreate the python environment of ``demo.json``
 
 .. tabs::
 
@@ -132,11 +132,11 @@ Only ``ewoks`` itself is needed to recreate the environment of ``demo.json``
             uv add --project ewoks_reproducer ewoks
             uv run --project ewoks_reproducer ewoks install demo.json --yes --env-root "$env:TEMP\ewoks_envs"
 
-The environment of the :term:`workflow` is a uv project in ``/tmp/ewoks_envs/demo`` (``$env:TEMP\ewoks_envs\demo`` on Windows) with the
+The :term:`workflow environment` is a uv project in ``/tmp/ewoks_envs/demo`` (``$env:TEMP\ewoks_envs\demo`` on Windows) with the
 virtual environment in its ``.venv`` directory.
 
 Alternatively, the :ref:`ewoks-install script <install_bootstrap>` recreates the
-environment without an environment with :term:`ewoks`
+:term:`workflow environment` without a python environment with :term:`ewoks`
 
 .. tabs::
 
@@ -159,7 +159,7 @@ environment without an environment with :term:`ewoks`
             & ([scriptblock]::Create((irm |docs_url|/ewoks-install.ps1))) demo.json
 
 It selects the :term:`package manager` itself and prints the command to execute the
-:term:`workflow` in the environment it creates.
+:term:`workflow` in the :term:`workflow environment` it creates.
 
 Execute the workflow
 --------------------

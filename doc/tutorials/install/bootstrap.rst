@@ -115,8 +115,8 @@ Options of the script and of ``ewoks install``:
     :widths: 35 65
 
     * - ``--package-manager-name NAME``
-      - The :term:`package manager` of the bootstrap environment and of the environment of the
-        :term:`workflow`: ``uv``, ``pixi``, ``conda``, ``poetry`` or ``pip-venv``. Default:
+      - The :term:`package manager` of the bootstrap environment and of the
+        :term:`workflow environment`: ``uv``, ``pixi``, ``conda``, ``poetry`` or ``pip-venv``. Default:
         the first installed of uv, pixi, conda and poetry, else pip-venv.
     * - ``--package-manager-command COMMAND``
       - The command that runs the :term:`package manager`, for example ``python3.12`` for
@@ -205,8 +205,8 @@ Select one :term:`package manager` and run only its command. The command install
 The bootstrap environment
 -------------------------
 
-* The bootstrap environment only runs ``ewoks install``. It is not the environment of the
-  :term:`workflow`.
+* The bootstrap environment only runs ``ewoks install``. It is not the
+  :term:`workflow environment`.
 * By default, its directory is ``~/.ewoks/bootstrap/<package manager>/<name>``. For the other
   directories, see :ref:`install directories <install_directories>`. The name contains the
   versions of the bootstrap packages and of python, for example
