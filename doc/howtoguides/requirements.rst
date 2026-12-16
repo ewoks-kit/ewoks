@@ -169,8 +169,9 @@ Limitations
   the patch versions built by their channel, and pip-venv and poetry can only use the version of
   the python interpreter that creates the environment. A warning is emitted when the version
   cannot be provided.
-* uv and poetry only find the project files when the environment is the ``.venv`` directory of
-  the project. poetry creates its environments elsewhere unless
+* The stored requirements contain the files of a uv or poetry project only when the
+  :term:`workflow` is saved with the python environment in the ``.venv`` directory of that
+  project. Poetry creates its python environments in a different directory, unless
   ``poetry config virtualenvs.in-project true`` is set.
 * The stored lock file is not compared with the installed python packages: packages that were
   added or removed after locking are not reflected in the stored files.
