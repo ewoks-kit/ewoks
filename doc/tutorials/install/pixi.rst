@@ -20,7 +20,7 @@ Install pixi
 
         .. code-block:: bash
 
-            export PIXI_HOME=$HOME/.pixi  # default location
+            export PIXI_HOME=$HOME/.pixi  # default directory
             export PIXI_NO_PATH_UPDATE=true
             curl -fsSL https://pixi.sh/install.sh | sh
             export PATH=$PIXI_HOME/bin:$PATH
@@ -29,7 +29,7 @@ Install pixi
 
         .. code-block:: bash
 
-            export PIXI_HOME=$HOME/.pixi  # default location
+            export PIXI_HOME=$HOME/.pixi  # default directory
             export PIXI_NO_PATH_UPDATE=true
             curl -fsSL https://pixi.sh/install.sh | sh
             export PATH=$PIXI_HOME/bin:$PATH
@@ -38,7 +38,7 @@ Install pixi
 
         .. code-block:: powershell
 
-            $env:PIXI_HOME = "$env:USERPROFILE\.pixi"  # default location
+            $env:PIXI_HOME = "$env:USERPROFILE\.pixi"  # default directory
             $env:PIXI_NO_PATH_UPDATE = "true"
             irm -useb https://pixi.sh/install.ps1 | iex
             $env:PATH = "$env:PIXI_HOME\bin;$env:PATH"
@@ -114,7 +114,7 @@ with the packages of that workspace as its ``requirements``
 Re-producer side
 ----------------
 
-Only ``ewoks`` itself is needed to recreate the environment of ``demo.json``
+Only ``ewoks`` itself is needed to recreate the python environment of ``demo.json``
 
 .. tabs::
 
@@ -145,11 +145,11 @@ Only ``ewoks`` itself is needed to recreate the environment of ``demo.json``
             pixi add --manifest-path ewoks_reproducer\pixi.toml --pypi ewoks
             pixi run --manifest-path ewoks_reproducer\pixi.toml ewoks install demo.json --yes --env-root "$env:TEMP\ewoks_envs"
 
-The environment of the :term:`workflow` is a pixi workspace in ``/tmp/ewoks_envs/demo`` (``$env:TEMP\ewoks_envs\demo`` on Windows) with the
-environment in its ``.pixi/envs/default`` directory.
+The :term:`workflow environment` is a pixi workspace in ``/tmp/ewoks_envs/demo`` (``$env:TEMP\ewoks_envs\demo`` on Windows) with the
+python environment in its ``.pixi/envs/default`` directory.
 
 Alternatively, the :ref:`ewoks-install script <install_bootstrap>` recreates the
-environment without an environment with :term:`ewoks`
+:term:`workflow environment` without a python environment with :term:`ewoks`
 
 .. tabs::
 
@@ -172,7 +172,7 @@ environment without an environment with :term:`ewoks`
             & ([scriptblock]::Create((irm |docs_url|/ewoks-install.ps1))) demo.json
 
 It selects the :term:`package manager` itself and prints the command to execute the
-:term:`workflow` in the environment it creates.
+:term:`workflow` in the :term:`workflow environment` it creates.
 
 Execute the workflow
 --------------------

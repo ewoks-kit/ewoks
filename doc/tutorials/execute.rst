@@ -13,7 +13,7 @@ The :ref:`python interface <execute_python>` for executing :term:`workflows <Wor
 
 The equivalent exists for the :ref:`command-line <cli>`.
 
-A :term:`workflow` can also be executed in a python environment created from the
+A :term:`workflow` can also be executed in a :term:`workflow environment` created from the
 :term:`workflow` itself
 
 .. code-block:: bash

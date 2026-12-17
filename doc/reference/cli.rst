@@ -21,12 +21,12 @@ ewoks install
     **ewoks install** installs the files of the :term:`package manager` that generated the ``requirements``.
     When the ``requirements`` do not contain those files, or installing them fails, the Python ``distributions`` they contain are installed instead.
 
-    Unless ``--yes`` is provided, **ewoks install** will ask for confirmation before each installation and before removing an existing environment.
+    Unless ``--yes`` is provided, **ewoks install** will ask for confirmation before each installation and before removing an existing :term:`workflow environment`.
 
-    By default, packages are installed in a new Python environment named after the workflow identifier, which is the ``id`` field of its ``graph`` field.
-    The environment is created in ``~/.ewoks/envs`` unless ``--native-dirs`` is passed. In this case, it is installed in the native location of environments of the :term:`package manager`  (See :ref:`where things are installed <install_locations>`.)
-    Use ``--env-root`` for another directory to create the environment in and ``--env-name`` for another name than the workflow identifier.
-    An environment that already exists is installed in, unless ``--clean`` is provided to remove it first.
+    By default, packages are installed in a new :term:`workflow environment` named after the workflow identifier, which is the ``id`` field of its ``graph`` field.
+    The workflow environment is created in ``~/.ewoks/envs`` unless ``--native-dirs`` is passed. In this case, it is created in the directory where the :term:`package manager` creates its environments. See :ref:`install directories <install_directories>`.
+    Use ``--env-root`` for another directory to create the workflow environment in, and ``--env-name`` for another name than the workflow identifier.
+    When the workflow environment already exists, **ewoks install** installs in it. Use ``--clean`` to remove it first.
     The :term:`workflow` can be executed in that environment when it contains **ewoks** itself, which is the case when the ``requirements`` contain it.
     Use ``--with-ewoks`` to add **ewoks** when the ``requirements`` do not contain it.
     The versions they contain are kept, unless they come from project files that allow other versions: a warning lists the versions that changed.
@@ -38,7 +38,7 @@ ewoks install
 
     Use ``--in-place`` to install in the current Python environment instead. This is not supported by all package managers.
 
-    The package manager that generated the ``requirements`` is used to reproduce the environment when it is available.
+    The package manager that generated the ``requirements`` is used to reproduce the python environment when it is available.
     Provide ``--package-manager-name`` (and optionally ``--package-manager-command``) to use another one: the ``requirements`` always contain the list of installed Python distributions as a fallback.
 
 ewoks convert
@@ -56,7 +56,7 @@ ewoks convert
 
     .. important::
 
-        **ewoks convert** will save the packages installed in the current environment as ``requirements`` in the destination :term:`workflow`.
+        **ewoks convert** will save the packages installed in the current python environment as ``requirements`` in the destination :term:`workflow`.
         
         ⚠️ If the source :term:`workflow` has a ``requirements`` field, it will therefore be replaced by this package list.
 
