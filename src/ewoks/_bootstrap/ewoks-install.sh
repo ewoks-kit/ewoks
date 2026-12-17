@@ -150,46 +150,62 @@ download() {
 # =============================================================================
 
 # `key value` lines of the object at a key path of the requirements of a workflow
-# file: python or bootstrap.distributions. The requirements are JSON, which can be
-# embedded in another format like the XML of .ows files, or YAML.
+# file: python or bootstrap. The requirements are JSON, which can be embedded in
+# another format like the XML of .ows files, or YAML.
 requirement_items() {
-    items=$(json_requirement_items "$1" "$2")
+    items=$(python_requirement_items "$1" "$2" 2>/dev/null) || items=""
     [ -n "$items" ] || items=$(yaml_requirement_items "$1" "$2")
     printf '%s\n' "$items"
 }
 
-# Items in JSON without a JSON parser. For example `bootstrap.distributions` in
-#
-#   "bootstrap": {"distributions": {"ewoks": "7.0.0", "ewokscore": "5.1.0"}}
-json_requirement_items() {
-    q="[\"']"
-    s='[[:space:]]*'
-    pattern=""
-    old_ifs=$IFS
-    IFS=.
-    for key in $2; do
-        pattern="$pattern${pattern:+[^{\}]*}${q}$key${q}$s:$s{"
-    done
-    IFS=$old_ifs
-    # On one line, with the quotes that XML escapes
-    tr -d '\n\r' <"$1" | sed 's/&quot;/"/g' | sed -n "s/.*$pattern\([^{}]*\)}.*/\1/p" |
-        awk -v sq="'" '
-            {
-                quoted = "[\"" sq "][^\"" sq "]*[\"" sq "]"
-                quotes = "^[ \t]*[\"" sq "]|[\"" sq "][ \t]*$"
-                rest = $0
-                while (match(rest, quoted "[ \t]*:[ \t]*" quoted)) {
-                    pair = substr(rest, RSTART, RLENGTH)
-                    rest = substr(rest, RSTART + RLENGTH)
-                    colon = index(pair, ":")
-                    key = substr(pair, 1, colon - 1)
-                    value = substr(pair, colon + 1)
-                    gsub(quotes, "", key)
-                    gsub(quotes, "", value)
-                    print key " " value
-                }
-            }
-        '
+# `python` version and `python.bootstrap` distributions of the requirements of a
+# workflow file, read with a real JSON parser (and a YAML parser when `pyyaml` is
+# installed). Prints `version X` for `python` and `name version` lines for
+# `python.bootstrap`. Understands schema 1.4 (`bootstrap.distributions`) and 1.5
+# (`python.bootstrap`). The requirements of an `.ows` file are in an XML element
+# and are still JSON.
+python_requirement_items() {
+    python3 - "$1" "$2" <<'PY'
+import json
+import re
+import sys
+
+filename, what = sys.argv[1], sys.argv[2]
+text = open(filename, encoding="utf-8", errors="replace").read()
+requirements = None
+match = re.search(r"<ewoks_graph_attrs\b[^>]*>(.*?)</ewoks_graph_attrs>", text, re.S)
+if match:
+    try:
+        requirements = json.loads(match.group(1)).get("requirements") or {}
+    except Exception:
+        requirements = None
+else:
+    try:
+        data = json.loads(text)
+        requirements = (data.get("graph") or {}).get("requirements") or data.get("requirements")
+    except Exception:
+        requirements = None
+if not isinstance(requirements, dict):
+    try:
+        import yaml
+        data = yaml.safe_load(text) or {}
+        requirements = (data.get("graph") or {}).get("requirements") or data.get("requirements")
+    except Exception:
+        requirements = None
+if not isinstance(requirements, dict):
+    sys.exit(1)
+if what == "python":
+    python = requirements.get("python") or {}
+    version = re.match(r"[0-9]+\.[0-9]+", str(python.get("version", "")))
+    print("version", version.group(0) if version else "")
+elif what in ("bootstrap", "python.bootstrap"):
+    python = requirements.get("python")
+    bootstrap = python.get("bootstrap") if isinstance(python, dict) else None
+    if not bootstrap:
+        bootstrap = (requirements.get("bootstrap") or {}).get("distributions") or {}
+    for name, version in (bootstrap or {}).items():
+        print(name, version)
+PY
 }
 
 # Items in YAML without a YAML parser: the `key: value` lines whose parent key
@@ -438,7 +454,7 @@ read_workflow_requirements() {
         return
     fi
 
-    pinned=$(requirement_items "$workflow" bootstrap.distributions | sed '/^$/d' | LC_ALL=C sort)
+    pinned=$(requirement_items "$workflow" python.bootstrap | sed '/^$/d' | LC_ALL=C sort)
     latest=""
     if ! pins ewoks; then
         say "The workflow does not provide the ewoks version: using the latest one"
