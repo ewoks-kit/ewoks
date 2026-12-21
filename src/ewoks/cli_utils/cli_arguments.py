@@ -32,15 +32,16 @@ def package_manager_arguments(action: str) -> List[CLIArg]:
 
 
 def environment_arguments() -> List[CLIArg]:
-    """CLI arguments to select the python environment that runs the command."""
+    """CLI arguments to select the workflow environment that runs the command."""
     return [
         CLIArg(
             "env",
             ["--env"],
             type=str,
             help=(
-                "Location of the python environment in which to run, for example "
-                "created by 'ewoks install'. Default: the current environment."
+                "Location of the workflow environment in which to run, for example "
+                "created by 'ewoks install'. Default: the current python "
+                "environment."
             ),
         ),
     ]

@@ -4,7 +4,7 @@ conda
 =====
 
 End-to-end walk-through with `conda <https://docs.conda.io/>`_. Conda installs python itself,
-so the environment of a :term:`workflow` can have another python version than the one that
+so the :term:`workflow environment` can have another python version than the python that
 recreates it.
 
 Install conda
@@ -116,7 +116,7 @@ Create an environment, install :term:`ewoks` and ``mytasks`` in it and store you
 Re-producer side
 ----------------
 
-Only ``ewoks`` itself is needed to recreate the environment of ``demo.json``
+Only ``ewoks`` itself is needed to recreate the python environment of ``demo.json``
 
 .. tabs::
 
@@ -147,12 +147,12 @@ Only ``ewoks`` itself is needed to recreate the environment of ``demo.json``
             pip install ewoks
             ewoks install demo.json --yes --env-root "$env:TEMP\ewoks_envs"
 
-The environment of the :term:`workflow` is a conda environment in ``/tmp/ewoks_envs/demo`` (``$env:TEMP\ewoks_envs\demo`` on Windows). Without
+The :term:`workflow environment` is a conda environment in ``/tmp/ewoks_envs/demo`` (``$env:TEMP\ewoks_envs\demo`` on Windows). Without
 ``--env-root`` it is created in ``~/.ewoks/envs``. Add ``--native-dirs`` to create it in the
 first environment directory of conda, where ``conda activate demo`` finds it.
 
 Alternatively, the :ref:`ewoks-install script <install_bootstrap>` recreates the
-environment without an environment with :term:`ewoks`
+:term:`workflow environment` without a python environment with :term:`ewoks`
 
 .. tabs::
 
@@ -175,7 +175,7 @@ environment without an environment with :term:`ewoks`
             & ([scriptblock]::Create((irm |docs_url|/ewoks-install.ps1))) demo.json
 
 It selects the :term:`package manager` itself and prints the command to execute the
-:term:`workflow` in the environment it creates.
+:term:`workflow` in the :term:`workflow environment` it creates.
 
 Execute the workflow
 --------------------

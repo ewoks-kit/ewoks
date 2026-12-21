@@ -35,7 +35,7 @@ def install_arguments(
             ["--env-name"],
             type=str,
             help=(
-                "Name of the python environment to create. Default: the workflow "
+                "Name of the workflow environment to create. Default: the workflow "
                 "identifier."
             ),
         ),
@@ -44,7 +44,7 @@ def install_arguments(
             ["--env-root"],
             type=str,
             help=(
-                "Directory in which the python environment is created. Default: "
+                "Directory in which the workflow environment is created. Default: "
                 f"'{EWOKS_ENVIRONMENTS_ROOT}'."
             ),
         ),
@@ -54,7 +54,7 @@ def install_arguments(
             action="store_true",
             help=(
                 "Without '--env-root': the package manager decides where the "
-                "python environment is (a named environment for conda, the "
+                "workflow environment is (a named environment for conda, the "
                 "current directory for the others) instead of "
                 f"'{EWOKS_ENVIRONMENTS_ROOT}'."
             ),
@@ -64,7 +64,7 @@ def install_arguments(
             ["--clean"],
             action="store_true",
             help=(
-                "Remove the python environment when it already exists instead of "
+                "Remove the workflow environment when it already exists instead of "
                 "installing in it."
             ),
         ),
@@ -73,7 +73,8 @@ def install_arguments(
             ["--in-place"],
             action="store_true",
             help=(
-                "Install in the current python environment instead of creating one "
+                "Install in the current python environment instead of creating a "
+                "workflow environment "
                 f"(only {', '.join(managers_supporting_in_place())})."
             ),
         ),
@@ -82,8 +83,8 @@ def install_arguments(
             ["--python-version"],
             type=str,
             help=(
-                "Python version of the environment to create. Default: the python "
-                "version of the workflow requirements."
+                "Python version of the workflow environment to create. Default: the "
+                "python version of the workflow requirements."
             ),
         ),
         CLIArg(
@@ -91,8 +92,8 @@ def install_arguments(
             ["--with-ewoks"],
             action="store_true",
             help=(
-                "Add ewoks to the environment when the requirements do not contain "
-                "it, so the workflow can be executed in the environment."
+                "Add ewoks to the workflow environment when the requirements do not "
+                "contain it, so the workflow can be executed in it."
             ),
         ),
     ]

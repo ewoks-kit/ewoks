@@ -43,20 +43,20 @@ Use ``ewoks convert --exclude-requirements`` to store nothing.
 Re-producer side
 ----------------
 
-The re-producer installs the environment, executes the :term:`workflow` in it and removes the environment when it is not needed anymore.
+The re-producer creates a :term:`workflow environment`, executes the :term:`workflow` in it and removes the workflow environment when it is not needed anymore.
 
 Install with ewoks
 ++++++++++++++++++
 
-``ewoks install`` creates a python environment for the :term:`workflow`.
+``ewoks install`` creates a :term:`workflow environment` for the :term:`workflow`.
 
 .. code-block:: bash
 
     ewoks install demo.json --yes --env-root /tmp/ewoks_envs
 
-Without ``--yes``, ``ewoks install`` lists the packages it will install and asks you to confirm the installation. ``--env-root`` creates the environment in the given directory. Without it, ``ewoks install`` creates the environment in ``~/.ewoks/envs``. See :ref:`where things are installed <install_locations>`.
+Without ``--yes``, ``ewoks install`` lists the packages it will install and asks you to confirm the installation. ``--env-root`` creates the workflow environment in the given directory. Without it, ``ewoks install`` creates the workflow environment in ``~/.ewoks/envs``. See :ref:`install directories <install_directories>`.
 
-When the installation is done, three commands are printed: one to start the python interpreter of the new environment, one to execute the :term:`workflow` in it and one to remove the environment. This example output is for pip-venv. The python interpreter is in ``demo/.venv`` for uv and poetry and in ``demo/.pixi/envs/default`` for pixi.
+When the installation is done, three commands are printed: one to start the python interpreter of the new workflow environment, one to execute the :term:`workflow` in it and one to remove the workflow environment. This example output is for pip-venv. The python interpreter is in ``demo/.venv`` for uv and poetry and in ``demo/.pixi/envs/default`` for pixi.
 
 .. code-block:: text
 
@@ -68,7 +68,7 @@ When the installation is done, three commands are printed: one to start the pyth
 Install without ewoks
 +++++++++++++++++++++
 
-``ewoks install`` needs a python environment with :term:`ewoks`. On a machine that has a :term:`package manager` but no :term:`ewoks`, the :ref:`ewoks-install script <install_bootstrap>` creates the environment of the :term:`workflow` instead. For example:
+``ewoks install`` needs a python environment with :term:`ewoks`. On a machine that has a :term:`package manager` but no :term:`ewoks`, the :ref:`ewoks-install script <install_bootstrap>` creates the :term:`workflow environment` instead. For example:
 
 .. code-block:: bash
 
@@ -78,20 +78,21 @@ Execute the workflow
 ++++++++++++++++++++
 
 ``ewoks execute --env`` executes the :term:`workflow` with the python interpreter of the
-environment that ``ewoks install`` created, instead of the current one.
+:term:`workflow environment` that ``ewoks install`` created, instead of the current python
+interpreter.
 
 .. code-block:: bash
 
     ewoks execute --env /tmp/ewoks_envs/demo demo.json --outputs=all
 
-To execute the :term:`workflow`, the environment needs :term:`ewoks`. The environment contains :term:`ewoks` when the :term:`workflow` was converted in an environment with :term:`ewoks`. Otherwise, ``ewoks install`` prints ``the environment has no ewoks`` instead of the command to execute the :term:`workflow`. In that case, run ``ewoks install`` again with ``--with-ewoks`` to add :term:`ewoks` to the environment of the :term:`workflow`.
+To execute the :term:`workflow`, the workflow environment needs :term:`ewoks`. The workflow environment contains :term:`ewoks` when the :term:`workflow` was converted in a python environment with :term:`ewoks`. Otherwise, ``ewoks install`` prints ``the environment has no ewoks`` instead of the command to execute the :term:`workflow`. In that case, run ``ewoks install`` again with ``--with-ewoks`` to add :term:`ewoks` to the workflow environment.
 
 The versions stored in the :term:`workflow` are kept, except when they come from project files that allow other versions: a warning then lists the versions that changed.
 
-Remove the environment
-++++++++++++++++++++++
+Remove the workflow environment
++++++++++++++++++++++++++++++++
 
-The environment is a normal directory, so removing it is enough. ``ewoks install`` prints the command to remove it:
+The files of a :term:`workflow environment` are in normal directories, so removing these directories is enough. ``ewoks install`` prints the command to remove them:
 
 .. code-block:: bash
 
