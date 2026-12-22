@@ -299,7 +299,7 @@ def _absolute_workflow(workflow: str) -> str:
     return workflow
 
 
-def command_in_environment(
+def _command_in_environment(
     location: str, argv: List[str], shell: bool = False
 ) -> Literal[0, 1]:
     """Run the command in another python environment."""
@@ -360,7 +360,7 @@ def main(argv=None, shell: bool = True) -> Union[Any, Literal[0, 1]]:
     cli_args = parser.parse_args(argv[1:])
 
     if getattr(cli_args, "env", None):
-        return command_in_environment(cli_args.env, argv, shell=shell)
+        return _command_in_environment(cli_args.env, argv, shell=shell)
 
     if cli_args.command == "execute":
         return command_execute(cli_args, shell=shell)
