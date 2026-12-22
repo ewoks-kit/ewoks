@@ -45,7 +45,7 @@ test = [
     "testbook",
     "ipykernel",
     "importlib_resources",
-    "pyqt5",
+    "pyqt5 !=5.15.12",
     "defusedxml",
 ]
 dev = [
