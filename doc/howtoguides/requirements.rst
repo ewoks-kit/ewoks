@@ -163,7 +163,7 @@ These options replace the directories above, also with ``--native-dirs``:
 Limitations
 -----------
 
-* ``--in-place`` is only supported by pip-venv and uv. The other package managers only install
+* ``--in-place`` is only supported by pip-venv, uv and poetry. The other package managers only install
   in an environment they created themselves.
 * ``--python-version`` is a request: uv can provide any python version, conda and pixi provide
   the patch versions built by their channel, and pip-venv and poetry can only use the version of
