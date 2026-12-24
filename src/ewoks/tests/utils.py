@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 from typing import Any
+from typing import Dict
 
 
 def has_default_input(node: dict, input_name: str, value: Any) -> bool:
@@ -8,6 +9,14 @@ def has_default_input(node: dict, input_name: str, value: Any) -> bool:
             return default_input["value"] == value
     else:
         return False
+
+
+def bootstrap_distributions(requirements: dict) -> Dict[str, str]:
+    """Versions of the bootstrap distributions of a workflow."""
+    if "bootstrap" in requirements:
+        # Before graph schema 1.5
+        return requirements["bootstrap"]["distributions"]
+    return requirements["python"]["bootstrap"]
 
 
 @contextmanager

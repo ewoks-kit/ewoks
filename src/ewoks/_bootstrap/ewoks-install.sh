@@ -149,8 +149,16 @@ download() {
 # Workflow requirements
 # =============================================================================
 
+# `name version` lines of the bootstrap distributions of a workflow file
+bootstrap_items() {
+    items=$(requirement_items "$1" python.bootstrap)
+    # Before graph schema 1.5
+    [ -n "$items" ] || items=$(requirement_items "$1" bootstrap.distributions)
+    printf '%s\n' "$items"
+}
+
 # `key value` lines of the object at a key path of the requirements of a workflow
-# file: python or bootstrap.distributions. The requirements are JSON, which can be
+# file, for example python or python.bootstrap. The requirements are JSON, which can be
 # embedded in another format like the XML of .ows files, or YAML.
 requirement_items() {
     items=$(json_requirement_items "$1" "$2")
@@ -158,9 +166,10 @@ requirement_items() {
     printf '%s\n' "$items"
 }
 
-# Items in JSON without a JSON parser. For example `bootstrap.distributions` in
+# Items in JSON without a JSON parser: the ones before the first nested object. For
+# example `python.bootstrap` in
 #
-#   "bootstrap": {"distributions": {"ewoks": "7.0.0", "ewokscore": "5.1.0"}}
+#   "python": {"version": "3.12.1", "bootstrap": {"ewoks": "7.0.0", "ewokscore": "5.1.0"}}
 json_requirement_items() {
     q="[\"']"
     s='[[:space:]]*'
@@ -168,11 +177,11 @@ json_requirement_items() {
     old_ifs=$IFS
     IFS=.
     for key in $2; do
-        pattern="$pattern${pattern:+[^{\}]*}${q}$key${q}$s:$s{"
+        pattern="$pattern${pattern:+.*}${q}$key${q}$s:$s{"
     done
     IFS=$old_ifs
     # On one line, with the quotes that XML escapes
-    tr -d '\n\r' <"$1" | sed 's/&quot;/"/g' | sed -n "s/.*$pattern\([^{}]*\)}.*/\1/p" |
+    tr -d '\n\r' <"$1" | sed 's/&quot;/"/g' | sed -n "s/.*$pattern\([^{}]*\)[{}].*/\1/p" |
         awk -v sq="'" '
             {
                 quoted = "[\"" sq "][^\"" sq "]*[\"" sq "]"
@@ -438,7 +447,7 @@ read_workflow_requirements() {
         return
     fi
 
-    pinned=$(requirement_items "$workflow" bootstrap.distributions | sed '/^$/d' | LC_ALL=C sort)
+    pinned=$(bootstrap_items "$workflow" | sed '/^$/d' | LC_ALL=C sort)
     latest=""
     if ! pins ewoks; then
         say "The workflow does not provide the ewoks version: using the latest one"

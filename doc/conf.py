@@ -112,8 +112,8 @@ def _save_demo_workflow(app: Sphinx, exception: Optional[Exception]) -> None:
     graph, _ = get_graph("demo")
     workflow = convert_graph(graph, None)
     requirements = workflow["graph"]["requirements"]
-    names = list(requirements["bootstrap"]["distributions"])
-    requirements["distributions"] = [
+    names = list(requirements["python"]["bootstrap"])
+    requirements["python"]["distributions"] = [
         {"name": name, "version": importlib.metadata.version(name)} for name in names
     ]
     requirements["manager"]["files"] = {}
