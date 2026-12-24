@@ -23,6 +23,7 @@ from typing import Optional
 
 import pytest
 import yaml
+from ewokscore.requirements._utils.advisories import COMPROMISED_CERTIFICATES
 from ewokscore.tests.requirements.utils import PYTHON_MINOR_VERSION
 
 from ...bindings import convert_graph
@@ -215,6 +216,72 @@ def test_native_dirs(
     command = _printed_command(result)
     assert str(bootstrap_python) in command
     assert "--native-dirs" in command
+
+
+def test_allow_insecure(
+    script, workflow, bootstrap_dir, bootstrap_python, failing_install
+):
+    """`ewoks install` gets the flag."""
+    arguments = [str(workflow), *_pip_venv_arguments(), "--allow-insecure"]
+
+    result = _run(script, [*arguments, *failing_install], bootstrap_dir)
+
+    assert "--allow-insecure" in _printed_command(result)
+
+
+@pytest.mark.parametrize(
+    "manager, version, certificate, insecure",
+    [
+        ("pixi", "pixi 0.82.0", "", True),
+        ("pixi", "pixi 0.100.0", "", False),
+        ("conda", "", COMPROMISED_CERTIFICATES[0], True),
+        ("conda", "", COMPROMISED_CERTIFICATES[1], True),
+        ("conda", "", "secure", False),
+    ],
+    ids=["pixi-old", "pixi-new", "emsign", "aaa", "secure"],
+)
+@pytest.mark.parametrize("allow", [False, True])
+def test_insecure_manager(
+    script,
+    workflow,
+    bootstrap_dir,
+    tmp_path,
+    manager,
+    version,
+    certificate,
+    insecure,
+    allow,
+):
+    """The script stops before it creates the bootstrap environment, or only warns."""
+    if " " in sys.executable or " " in str(tmp_path):
+        pytest.skip("the package manager command is split on spaces")
+    certificates = tmp_path / "cacert.pem"
+    certificates.write_text(f"-----BEGIN CERTIFICATE-----\n{certificate}\n")
+    fake_manager = tmp_path / "manager.py"
+    fake_manager.write_text(
+        "import sys\n"
+        f"if '--version' in sys.argv: print({version!r})\n"
+        "elif 'info' in sys.argv: print('{}')\n"
+        f"elif 'config' in sys.argv: print('ssl_verify:', {str(certificates)!r})\n"
+        "else: sys.exit(1)\n"
+    )
+    arguments = [
+        str(workflow),
+        "--package-manager-name",
+        manager,
+        "--package-manager-command",
+        f"{sys.executable} {fake_manager}",
+    ]
+    if allow:
+        arguments.append("--allow-insecure")
+
+    result = _run(script, arguments, bootstrap_dir)
+
+    assert result.returncode != 0
+    stderr = _error_text(result.stderr)
+    assert ("trusts compromised certificates" in stderr) == insecure
+    stopped = "Create the bootstrap environment" not in stderr
+    assert stopped == (insecure and not allow)
 
 
 @pytest.mark.parametrize("after_workflow", [False, True])
@@ -412,6 +479,8 @@ def test_install_prerelease(script, workflow, bootstrap_dir, failing_install, ma
         str(workflow),
         "--package-manager-name",
         manager,
+        # No secure pip exists for Python 3.8 and 3.9
+        "--allow-insecure",
         *failing_install,
     ]
 

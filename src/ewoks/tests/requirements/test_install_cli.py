@@ -289,6 +289,9 @@ def _argv(
         argv += ["--clean"]
     if native_dirs:
         argv += ["--native-dirs"]
+    if sys.version_info < (3, 10):
+        # No secure pip exists for this python
+        argv += ["--allow-insecure"]
     return argv
 
 

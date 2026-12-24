@@ -207,6 +207,7 @@ def command_install(
                 python_version=cli_args.python_version,
                 ensure_ewoks=cli_args.with_ewoks,
                 clean=cli_args.clean,
+                allow_insecure=cli_args.allow_insecure,
                 package_manager_name=cli_args.package_manager_name,
                 package_manager_command=cli_args.package_manager_command,
             )

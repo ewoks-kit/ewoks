@@ -72,6 +72,9 @@ Options of this script and of 'ewoks install':
                            conda and a directory in the current directory for
                            the other package managers. --bootstrap-dir has
                            precedence for the bootstrap environment.
+  --allow-insecure         A flag without a value. Only warn when a package
+                           manager has a known security problem, instead of
+                           stopping.
 '@
 
 $onWindows = ($PSVersionTable.PSEdition -eq "Desktop") -or $IsWindows
@@ -416,6 +419,33 @@ function Install-Manager([string]$manager, [string]$directory) {
 }
 
 # =============================================================================
+# Security problems of package managers, which are the same as in the module
+# ewokscore.requirements._utils.advisories
+# =============================================================================
+
+$securityProblem = "trusts compromised certificates: its downloads can be intercepted (https://discuss.python.org/t/109576)"
+# First lines of the certificates emSign ECC Root CA - G3 and AAA Certificate Services
+$compromisedCertificates = @(
+    "MIICTjCCAdOgAwIBAgIKPPYHqWhwDtqLhDAKBggqhkjOPQQDAzBrMQswCQYDVQQG"
+    "MIIEMjCCAxqgAwIBAgIBATANBgkqhkiG9w0BAQUFADB7MQswCQYDVQQGEwJHQjEb"
+)
+$certificatesAdvice = "With poetry, upgrade it to 2.3 or newer. With mamba, upgrade 'ca-certificates' and the certificates of the operating system. To enable this check, set 'ssl_verify' in the mamba configuration to a certificate file."
+$securePixi = "0.82.1"
+$securePip = "26.2.2"
+$securePipPython = "3.10"
+$securePipSha256 = "fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70"
+
+# Stop because of a security problem, or only warn with --allow-insecure
+function Deny-Insecure([hashtable]$state, [string]$message) {
+    if (-not $state.AllowInsecure) {
+        # The steps without this script have the same problem
+        $state.ExplainFailure = $false
+        throw "$message To install anyway, use --allow-insecure."
+    }
+    Write-Info "Warning: $message"
+}
+
+# =============================================================================
 # Steps of `Invoke-EwoksInstall`, which share the `$state` hashtable
 # =============================================================================
 
@@ -428,6 +458,8 @@ function Read-Arguments([object[]]$arguments) {
         CustomRequirements = @()
         Root = ""
         NativeDirs = $false
+        AllowInsecure = $false
+        ExplainFailure = $true
         Manager = ""
         ManagerCommand = ""
         Workflow = ""
@@ -454,6 +486,11 @@ function Read-Arguments([object[]]$arguments) {
             $state.Forwarded += $arg
         } elseif ($arg.StartsWith("--native-dirs=")) {
             throw "--native-dirs takes no value"
+        } elseif ($arg -eq "--allow-insecure") {
+            # Forwarded by `Invoke-EwoksInstallCommand`
+            $state.AllowInsecure = $true
+        } elseif ($arg.StartsWith("--allow-insecure=")) {
+            throw "--allow-insecure takes no value"
         } elseif ($arg -eq "--bootstrap-requirement") {
             if ($i -ge $arguments.Count) { throw "$arg requires a value" }
             $state.CustomRequirements += [string]$arguments[$i]
@@ -622,6 +659,76 @@ function Initialize-Manager([hashtable]$state) {
     $state.Forwarded += @("--package-manager-command", (Format-Command $executable))
 }
 
+# Refuse a package manager with a known security problem
+function Assert-SecureManager([hashtable]$state) {
+    $manager = $state.Manager
+    if ($manager -eq "pixi") {
+        $output = Get-NativeOutputOrNull ($state.Command + @("--version"))
+        if ($output -match "^pixi (\d+(\.\d+)+)" -and [version]$Matches[1] -lt [version]$securePixi) {
+            Deny-Insecure $state "pixi $($Matches[1]) $securityProblem. Upgrade it to $securePixi or newer."
+        }
+        return
+    }
+    if ($manager -notin @("conda", "poetry")) {
+        return
+    }
+
+    # Their version does not show which certificates they use
+    $file = Get-CertificateFile $state
+    if (-not $file -or $file -match "^<" -or -not (Test-Path -LiteralPath $file -PathType Leaf)) {
+        Write-Info "Warning: cannot check whether $manager trusts compromised certificates. $certificatesAdvice"
+    } elseif (Select-String -LiteralPath $file -SimpleMatch -Pattern $compromisedCertificates -Quiet) {
+        Deny-Insecure $state "$manager $securityProblem. Upgrade the package that provides '$file': certifi, ca-certificates or the certificates of the operating system."
+    }
+}
+
+# File with the certificates that conda, mamba, micromamba or poetry trusts, or $null
+function Get-CertificateFile([hashtable]$state) {
+    $command = $state.Command
+    if ($state.Manager -eq "poetry") {
+        # Poetry prints its python interpreter, before the virtualenv, only for a project
+        $pyproject = "[tool.poetry]`npackage-mode = false`n`n[tool.poetry.dependencies]`npython = `"*`"`n"
+        $project = Join-Path ([System.IO.Path]::GetTempPath()) ([System.IO.Path]::GetRandomFileName())
+        New-Item -ItemType Directory -Path $project -Force | Out-Null
+        [System.IO.File]::WriteAllText((Join-Path $project "pyproject.toml"), $pyproject)
+        # The lines are joined with spaces
+        $output = Get-NativeOutputOrNull ($command + @("-C", $project, "debug", "info"))
+        Remove-Item -LiteralPath $project -Recurse -Force -ErrorAction SilentlyContinue
+        if ($output -match "Executable:\s*(.+?)\s+Virtualenv") {
+            return Get-RequestsCertificates $Matches[1] "True"
+        }
+        return $null
+    }
+
+    $output = Get-NativeOutputOrNull ($command + @("info", "--json"))
+    if (-not $output) {
+        return $null
+    }
+    # Only conda and mamba 1 are python programs
+    $python = ($output | ConvertFrom-Json)."sys.executable"
+    if ($python) {
+        $output = Get-NativeOutputOrNull ($command + @("config", "--show", "ssl_verify"))
+        return Get-RequestsCertificates $python ("$output" -replace "^ssl_verify:\s*", "")
+    }
+
+    $output = Get-NativeOutputOrNull ($command + @("config", "list", "ssl_verify"))
+    # Not a file by default: mamba does not report which file it uses
+    "$output" -replace "^ssl_verify:\s*", ""
+}
+
+# File that the `requests` package of a python interpreter uses
+function Get-RequestsCertificates([string]$python, [string]$sslVerify) {
+    $code = @"
+import sys, requests
+session = requests.Session()
+session.verify = {'True': True, 'False': False}.get(sys.argv[1], sys.argv[1])
+settings = session.merge_environment_settings('https://pypi.org', {}, None, None, None)
+verify = settings['verify']
+print(requests.certs.where() if verify is True else verify)
+"@
+    Get-NativeOutputOrNull @($python, "-c", $code, $sslVerify)
+}
+
 # Set `Python`, `Location` and `Remove` (the directories of the bootstrap
 # environment). The environment is created when it does not exist.
 function New-BootstrapEnvironment([hashtable]$state) {
@@ -773,6 +880,32 @@ function New-Environment([hashtable]$state, [string]$name, [string]$location, [s
     }
 }
 
+# Upgrade the pip of the bootstrap environment when it has a known security problem.
+# The hash makes the download with the old pip secure.
+function Update-InsecurePip([hashtable]$state) {
+    $python = $state.Python
+    $output = Get-NativeOutput @($python, "-m", "pip", "--version")
+    if ($output -notmatch "^pip (\d+(\.\d+)+)" -or [version]$Matches[1] -ge [version]$securePip) {
+        return
+    }
+    $pipProblem = "pip $($Matches[1]) $securityProblem."
+    $pythonVersion = Get-PythonMajorMinor @($python)
+    if ([version]$pythonVersion -lt [version]$securePipPython) {
+        Deny-Insecure $state "$pipProblem No pip version for Python $pythonVersion solves this: use another package manager, for example --package-manager-name uv."
+        return
+    }
+    Write-Info "Upgrade pip to $securePip"
+    $requirement = [System.IO.Path]::GetTempFileName()
+    try {
+        [System.IO.File]::WriteAllText($requirement, "pip==$securePip --hash=sha256:$securePipSha256`n")
+        Invoke-Native @($python, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--force-reinstall", "--require-hashes", "-r", $requirement)
+    } catch {
+        Deny-Insecure $state "$pipProblem The upgrade to pip $securePip failed."
+    } finally {
+        Remove-Item -LiteralPath $requirement -Force -ErrorAction SilentlyContinue
+    }
+}
+
 # Install the requirements in the bootstrap environment unless it has their pinned versions
 function Install-BootstrapRequirements([hashtable]$state) {
     $python = $state.Python
@@ -787,6 +920,10 @@ function Install-BootstrapRequirements([hashtable]$state) {
         if ($installed) {
             return
         }
+    }
+
+    if ($state.Manager -ne "uv") {
+        Update-InsecurePip $state
     }
 
     $requirements = $state.Requirements
@@ -813,6 +950,13 @@ function Install-BootstrapRequirements([hashtable]$state) {
 
 # Print and run `ewoks install` in the bootstrap environment
 function Invoke-EwoksInstallCommand([hashtable]$state) {
+    if ($state.AllowInsecure) {
+        # The ewoks version of the workflow can be older than this option
+        $help = Get-NativeOutput @($state.Python, "-m", "ewoks", "install", "--help")
+        if ($help.Contains("--allow-insecure")) {
+            $state.Forwarded += "--allow-insecure"
+        }
+    }
     $install = @("-m", "ewoks", "install") + $state.Forwarded
     $command = "& " + (Format-Arguments (@($state.Python) + $install))
     Write-Info "Run $command"
@@ -858,11 +1002,12 @@ function Invoke-EwoksInstall([object[]]$arguments) {
 
     try {
         Initialize-Manager $state
+        Assert-SecureManager $state
         New-BootstrapEnvironment $state
         Install-BootstrapRequirements $state
     } catch {
         # An interruption is not caught
-        Write-ManualRoute $state
+        if ($state.ExplainFailure) { Write-ManualRoute $state }
         throw
     }
     Invoke-EwoksInstallCommand $state
