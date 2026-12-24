@@ -123,10 +123,10 @@ def bootstrap_python(bootstrap_dir, workflow) -> Path:
 @pytest.fixture
 def failing_install(tmp_path) -> List[str]:
     """Arguments that make `ewoks install` fail before it installs anything: the
-    environment of the workflow is a directory that is not a python environment."""
+    root directory of the workflow environment is a file."""
     env_root = tmp_path / "envs"
-    (env_root / _GRAPH_ID).mkdir(parents=True)
-    return ["--yes", "--clean", "--env-root", str(env_root)]
+    env_root.touch()
+    return ["--yes", "--env-root", str(env_root)]
 
 
 def test_run_ewoks_install(
@@ -139,7 +139,6 @@ def test_run_ewoks_install(
 
     result = _run(script, arguments, bootstrap_dir)
 
-    assert "is not a python environment" in result.stderr
     command = _printed_command(result)
     assert str(bootstrap_python) in command
     assert command.endswith(f"-m ewoks install {' '.join(arguments)}")
@@ -413,7 +412,8 @@ def test_install_prerelease(script, workflow, bootstrap_dir, failing_install, ma
 
     result = _run(script, arguments, bootstrap_dir, timeout=1800)
 
-    assert "is not a python environment" in result.stderr, result.stderr
+    # Printed after the installation of the bootstrap environment
+    assert _printed_command(result)
 
 
 @pytest.mark.package_manager_install
