@@ -558,8 +558,9 @@ bootstrap_python() {
             )
             ;;
         pixi)
-            set -- "$location/.pixi/envs/default/bin/python"
-            [ -x "$1" ] && printf '%s' "$1"
+            [ -f "$location/pixi.toml" ] || return 1
+            # Without python in the environment, pixi runs the one of the PATH
+            run_manager run --manifest-path "$location/pixi.toml" python -c "import os, sys; print(sys.executable); sys.exit(not os.path.samefile(sys.prefix, os.environ['CONDA_PREFIX']))" 2>/dev/null
             ;;
         *)
             set -- "$location/bin/python"

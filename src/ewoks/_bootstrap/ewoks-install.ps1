@@ -688,18 +688,20 @@ function Get-BootstrapPython([hashtable]$state, [string]$name, [string]$location
             $variables = @{ VIRTUAL_ENV = $null; CONDA_PREFIX = $null }
             return Invoke-WithEnv $variables { Get-NativeOutputOrNull ($command + @("-C", $location, "env", "info", "--executable")) }
         }
+        "pixi" {
+            $manifest = Join-Path $location "pixi.toml"
+            if (-not (Test-Path -LiteralPath $manifest)) {
+                return $null
+            }
+            # Without python in the environment, pixi runs the one of the PATH
+            $code = "import os, sys; print(sys.executable); sys.exit(not os.path.samefile(sys.prefix, os.environ['CONDA_PREFIX']))"
+            return Get-NativeOutputOrNull ($command + @("run", "--manifest-path", $manifest, "python", "-c", $code))
+        }
     }
     if ($onWindows) {
-        $venvPython = Join-Path "Scripts" "python.exe"
-        $prefixPython = "python.exe"
+        $python = Join-Path $location (Join-Path "Scripts" "python.exe")
     } else {
-        $venvPython = Join-Path "bin" "python"
-        $prefixPython = $venvPython
-    }
-    if ($state.Manager -eq "pixi") {
-        $python = Join-Path $location (Join-Path ".pixi/envs/default" $prefixPython)
-    } else {
-        $python = Join-Path $location $venvPython
+        $python = Join-Path $location (Join-Path "bin" "python")
     }
     if (Test-Path -LiteralPath $python -PathType Leaf) {
         return $python
