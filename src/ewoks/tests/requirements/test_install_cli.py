@@ -200,18 +200,17 @@ def test_install_existing_environment(fast_manager_case, env_root):
 
 
 def test_clean_without_environment(fast_manager_case, env_root):
-    """Only a python environment is removed."""
+    """A directory without a python environment is not removed."""
     graph = _graph(REQUIREMENTS)
     location = _location(graph, fast_manager_case, env_root)
     location.mkdir(parents=True)
-    argv = _argv(fast_manager_case, env_root, clean=True) + [json.dumps(graph)]
+    marker = location / "marker.txt"
+    marker.touch()
 
-    result = subprocess.run(  # noqa: S603 - Trusted test command
-        argv, capture_output=True, text=True, check=False
-    )
+    _run_install(graph, fast_manager_case, env_root, clean=True)
 
-    assert "is not a python environment" in result.stdout + result.stderr
-    assert not list(location.iterdir())
+    assert marker.exists()
+    assert_installed(find_environment(location), DISTRIBUTIONS)
 
 
 def test_install_single_workflow_per_name(fast_manager_case, env_root):
