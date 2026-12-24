@@ -81,6 +81,7 @@ ewoks = "ewoks.__main__:main"
 [tool.setuptools.package-data]
 "ewoks.tests.notebooks" = ["*.ipynb"]
 "ewoks._bootstrap" = ["*.sh", "*.ps1"]
+"ewoks.tests.requirements.saved_workflows" = ["*.json", "*.yaml", "*.ows"]
 
 [tool.ruff.lint]
 select = [

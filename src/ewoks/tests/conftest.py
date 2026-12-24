@@ -10,23 +10,31 @@ def pytest_configure(config: pytest.Config) -> None:
         "package_manager_install: installs package managers from the internet, "
         "only runs when selected with '-m package_manager_install'",
     )
+    config.addinivalue_line(
+        "markers",
+        "install_saved_workflows: installs the saved workflows from the internet, "
+        "only runs when selected with '-m install_saved_workflows'",
+    )
 
 
-_PACKAGE_MANAGER_INSTALL = "package_manager_install"
+_OPT_IN_MARKERS = {
+    "package_manager_install": "installs package managers",
+    "install_saved_workflows": "installs the saved workflows",
+}
 
 
 def pytest_collection_modifyitems(
     config: pytest.Config, items: List[pytest.Item]
 ) -> None:
-    """Skip the tests that install package managers unless they are selected."""
-    if _PACKAGE_MANAGER_INSTALL in config.getoption("markexpr", ""):
-        return
-    skip = pytest.mark.skip(
-        reason=f"installs package managers: select with '-m {_PACKAGE_MANAGER_INSTALL}'"
-    )
-    for item in items:
-        if _PACKAGE_MANAGER_INSTALL in item.keywords:
-            item.add_marker(skip)
+    """Skip the tests that install from the internet unless they are selected."""
+    markexpr = config.getoption("markexpr", "")
+    for marker, reason in _OPT_IN_MARKERS.items():
+        if marker in markexpr:
+            continue
+        skip = pytest.mark.skip(reason=f"{reason}: select with '-m {marker}'")
+        for item in items:
+            if marker in item.keywords:
+                item.add_marker(skip)
 
 
 @pytest.fixture
