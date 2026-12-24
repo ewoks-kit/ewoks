@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `ewoks install`, `install_graph` and the `ewoks-install` scripts: stop when a package manager has a known security problem. Add `--allow-insecure` to only warn.
+
 ### Fixed
 
 - `load_graph`: `help(load_graph)` shows its docstring.

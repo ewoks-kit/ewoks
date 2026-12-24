@@ -124,6 +124,9 @@ Options of the script and of ``ewoks install``:
     * - ``--native-dirs``
       - A flag without a value. The :term:`package manager` decides where the environments
         are, instead of ``~/.ewoks``. See :ref:`install directories <install_directories>`.
+    * - ``--allow-insecure``
+      - A flag without a value. Only warn when a :term:`package manager` has a known security
+        problem. See :ref:`insecure package managers <insecure_package_managers>`.
 
 For example, install uv when it is missing and do not ask for confirmation
 

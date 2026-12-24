@@ -69,6 +69,15 @@ def install_arguments(
             ),
         ),
         CLIArg(
+            "allow_insecure",
+            ["--allow-insecure"],
+            action="store_true",
+            help=(
+                "Only warn when the installation needs a package manager with a known "
+                "security problem, instead of stopping."
+            ),
+        ),
+        CLIArg(
             "in_place",
             ["--in-place"],
             action="store_true",

@@ -92,6 +92,46 @@ When the :term:`workflow environment` already exists, ``ewoks install`` adds the
 the packages in it. Use ``--clean`` to remove it first. Only a directory that contains a python
 environment is removed.
 
+.. _insecure_package_managers:
+
+Insecure package managers
+-------------------------
+
+``ewoks install`` checks whether the :term:`package manager` trusts
+`compromised certificates <https://discuss.python.org/t/109576>`_. When it does, an attacker on
+the network can replace the packages that it downloads.
+
+* pip before 26.2.2 and pixi before 0.82.1 trust these certificates.
+* conda, mamba, micromamba and poetry read their certificates from a file. ``ewoks install``
+  asks them for the path of that file, and checks the file. When they do not report a path, it
+  prints a warning and continues.
+* poetry before 2.3 does not report a path: upgrade it.
+* mamba and micromamba report a path only when ``ssl_verify`` is set to a certificate file in
+  their configuration. Otherwise you get the warning: upgrade ``ca-certificates`` and the
+  certificates of the operating system yourself.
+* uv does not trust these certificates.
+
+``ewoks install`` upgrades an old pip in a :term:`workflow environment` before it uses it. It
+stops in the other cases:
+
+* There is no secure pip for Python 3.8 and 3.9. Use uv instead:
+
+  .. code-block:: bash
+
+      ewoks install demo.json --yes --package-manager-name uv
+
+* Upgrade pixi, or the pip of the current python environment (``--in-place``), yourself.
+* For conda, mamba, micromamba and poetry, the message gives the file with the compromised
+  certificates. Upgrade the package that provides it: ``certifi``, ``ca-certificates`` or the
+  certificates of the operating system.
+
+With ``--allow-insecure``, ``ewoks install`` prints a warning in these cases and continues. It
+still upgrades an old pip when that is possible:
+
+.. code-block:: bash
+
+    ewoks install demo.json --yes --allow-insecure
+
 .. _install_directories:
 
 Install directories

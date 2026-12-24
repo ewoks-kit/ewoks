@@ -69,6 +69,9 @@ Options of this script and of 'ewoks install':
                            conda and a directory in the current directory for
                            the other package managers. --bootstrap-dir has
                            precedence for the bootstrap environment.
+  --allow-insecure         A flag without a value. Only warn when a package
+                           manager has a known security problem, instead of
+                           stopping.
 EOF
 }
 
@@ -298,6 +301,40 @@ install_manager() {
 }
 
 # =============================================================================
+# Security problems of package managers, which are the same as in the module
+# ewokscore.requirements._utils.advisories
+# =============================================================================
+
+security_problem="trusts compromised certificates: its downloads can be intercepted (https://discuss.python.org/t/109576)"
+# First lines of the certificates emSign ECC Root CA - G3 and AAA Certificate Services
+compromised_emsign=MIICTjCCAdOgAwIBAgIKPPYHqWhwDtqLhDAKBggqhkjOPQQDAzBrMQswCQYDVQQG
+compromised_aaa=MIIEMjCCAxqgAwIBAgIBATANBgkqhkiG9w0BAQUFADB7MQswCQYDVQQGEwJHQjEb
+certificates_advice="With poetry, upgrade it to 2.3 or newer. With mamba, upgrade 'ca-certificates' and the certificates of the operating system. To enable this check, set 'ssl_verify' in the mamba configuration to a certificate file."
+secure_pixi=0.82.1
+secure_pip=26.2.2
+secure_pip_python=3.10
+secure_pip_sha256=fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70
+
+# The first version is older than the second version
+is_older() {
+    awk -v first="$1" -v second="$2" 'BEGIN {
+        split(first, a, "."); split(second, b, ".")
+        for (i = 1; i <= 3; i++) if (a[i] + 0 != b[i] + 0) exit !(a[i] + 0 < b[i] + 0)
+        exit 1
+    }'
+}
+
+# Stop because of a security problem, or only warn with --allow-insecure
+refuse() {
+    if [ "$allow_insecure" = 0 ]; then
+        # The steps without this script have the same problem
+        explain_failure=0
+        die "$1 To install anyway, use --allow-insecure."
+    fi
+    say "Warning: $1"
+}
+
+# =============================================================================
 # Steps of `main`, which share their variables
 # =============================================================================
 
@@ -308,6 +345,7 @@ parse_arguments() {
     custom_requirements="" # Quoted for the shell
     root=""
     native_dirs=0
+    allow_insecure=0
     manager=""
     manager_command=""
     workflow=""
@@ -337,6 +375,13 @@ parse_arguments() {
                 ;;
             --native-dirs=*)
                 die "--native-dirs takes no value"
+                ;;
+            --allow-insecure)
+                # Forwarded by `run_ewoks_install`
+                allow_insecure=1
+                ;;
+            --allow-insecure=*)
+                die "--allow-insecure takes no value"
                 ;;
             --bootstrap-requirement)
                 [ $# -gt 0 ] || die "$arg requires a value"
@@ -506,6 +551,65 @@ ensure_manager() {
     forwarded="$forwarded --package-manager-command $(quote "$cmd")"
 }
 
+# Refuse a package manager with a known security problem
+check_manager() {
+    case $manager in
+        pixi)
+            manager_version=$(run_manager --version 2>/dev/null | sed -n '1s/^pixi //p')
+            if [ -n "$manager_version" ] && is_older "$manager_version" "$secure_pixi"; then
+                refuse "pixi $manager_version $security_problem. Upgrade it to $secure_pixi or newer."
+            fi
+            return
+            ;;
+        conda | poetry) ;;
+        *) return ;;
+    esac
+
+    # Their version does not show which certificates they use
+    certificates=$(certificate_file)
+    if [ ! -f "$certificates" ]; then
+        say "Warning: cannot check whether $manager trusts compromised certificates. $certificates_advice"
+    elif grep -qF -e "$compromised_emsign" -e "$compromised_aaa" "$certificates"; then
+        refuse "$manager $security_problem. Upgrade the package that provides '$certificates': certifi, ca-certificates or the certificates of the operating system."
+    fi
+}
+
+# File with the certificates that conda, mamba, micromamba or poetry trusts, or nothing
+certificate_file() {
+    if [ "$manager" = poetry ]; then
+        # Poetry prints its python interpreter, before the virtualenv, only for a project
+        project=$(mktemp -d)
+        printf '[tool.poetry]\npackage-mode = false\n\n[tool.poetry.dependencies]\npython = "*"\n' >"$project/pyproject.toml"
+        manager_python=$(run_manager -C "$project" debug info 2>/dev/null | sed -n -e '/^Virtualenv/q' -e 's/^Executable: *//p')
+        rm -rf "$project"
+        [ -z "$manager_python" ] || requests_certificates "$manager_python" True
+        return
+    fi
+
+    # Only conda and mamba 1 are python programs
+    manager_python=$(run_manager info --json 2>/dev/null | sed -n 's/^ *"sys.executable": "\(.*\)".*/\1/p' | sed -n 1p)
+    if [ -n "$manager_python" ]; then
+        ssl_verify=$(run_manager config --show ssl_verify 2>/dev/null | sed -n 's/^ssl_verify: //p')
+        requests_certificates "$manager_python" "$ssl_verify"
+        return
+    fi
+
+    # Not a file by default: mamba does not report which file it uses
+    run_manager config list ssl_verify 2>/dev/null | sed -n 's/^ssl_verify: //p'
+}
+
+# File that the `requests` package of a python interpreter uses
+requests_certificates() {
+    "$1" -c "
+import sys, requests
+session = requests.Session()
+session.verify = {'True': True, 'False': False}.get(sys.argv[1], sys.argv[1])
+settings = session.merge_environment_settings('https://pypi.org', {}, None, None, None)
+verify = settings['verify']
+print(requests.certs.where() if verify is True else verify)
+" "$2" 2>/dev/null || true
+}
+
 # Set `python`, `location` and `remove` (the directories of the bootstrap
 # environment, quoted for the shell). The environment is created when it does not exist.
 create_bootstrap_environment() {
@@ -627,11 +731,33 @@ $pinned
 EOF
 }
 
+# Upgrade the pip of the bootstrap environment when it has a known security problem.
+# The hash makes the download with the old pip secure.
+upgrade_insecure_pip() {
+    pip_version=$("$python" -m pip --version | sed 's/^pip \([^ ]*\).*/\1/')
+    if ! is_older "$pip_version" "$secure_pip"; then
+        return
+    fi
+    pip_python=$(python_major_minor "$python")
+    if is_older "$pip_python" "$secure_pip_python"; then
+        refuse "pip $pip_version $security_problem. No pip version for Python $pip_python solves this: use another package manager, for example --package-manager-name uv."
+        return
+    fi
+    say "Upgrade pip $pip_version to $secure_pip"
+    pip_requirement=$(mktemp)
+    printf 'pip==%s --hash=sha256:%s\n' "$secure_pip" "$secure_pip_sha256" >"$pip_requirement"
+    "$python" -m pip install --quiet --disable-pip-version-check --force-reinstall --require-hashes -r "$pip_requirement" >&2 ||
+        refuse "pip $pip_version $security_problem. The upgrade to pip $secure_pip failed."
+    rm -f "$pip_requirement"
+}
+
 # Install the requirements in the bootstrap environment unless it has their pinned versions
 install_bootstrap_requirements() {
     if [ -n "$pinned" ] && [ -z "$latest" ] && pinned_installed; then
         return
     fi
+
+    [ "$manager" = uv ] || upgrade_insecure_pip
 
     say "Install $requirements in $location"
     if [ "$manager" = uv ]; then
@@ -655,6 +781,10 @@ install_bootstrap_requirements() {
 
 # Print and run `ewoks install` in the bootstrap environment
 run_ewoks_install() {
+    # The ewoks version of the workflow can be older than this option
+    if [ "$allow_insecure" = 1 ] && "$python" -m ewoks install --help | grep -q -e --allow-insecure; then
+        forwarded="$forwarded --allow-insecure"
+    fi
     eval "set -- \"\$python\" -m ewoks install $forwarded"
     say "Run $(quote_all "$@")"
 
@@ -700,6 +830,7 @@ main() {
 
     explain_failure=1
     ensure_manager
+    check_manager
     create_bootstrap_environment
     install_bootstrap_requirements
     run_ewoks_install

@@ -346,6 +346,7 @@ def install_graph(
     package_manager_name: Optional[str] = None,
     package_manager_command: Union[None, str, Tuple[str, ...]] = None,
     load_options: Optional[dict] = None,
+    allow_insecure: bool = False,
 ) -> Environment:
     """Install the requirements of a workflow in a python environment.
 
@@ -373,6 +374,9 @@ def install_graph(
                                     backslash on Windows. Requires
                                     `package_manager_name`.
     :param load_options: options of `load_graph`.
+    :param allow_insecure: only warn when the installation needs a package manager
+                           with a known security problem, instead of raising an
+                           exception.
     :raises ValueError: `in_place` with an environment name, root or `clean`
     :raises AbortException: installation not confirmed
     """
@@ -405,6 +409,7 @@ def install_graph(
         python_version=python_version,
         extra_distributions=("ewoks",) if ensure_ewoks else tuple(),
         clean=clean,
+        allow_insecure=allow_insecure,
         confirm=None if skip_prompt else _confirm_installation,
     )
 
